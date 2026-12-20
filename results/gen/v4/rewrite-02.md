@@ -1,0 +1,1 @@
+"The root cause analysis found two reasons why the backfill job slowed down. First, the job used the customer ID as the partition key, so a few partitions received much more data than the others. Second, the configuration did not run enough consumers in parallel. Together, these two problems made the consumer lag grow during the peak ingestion periods."

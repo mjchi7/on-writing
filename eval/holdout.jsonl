@@ -1,12 +1,12 @@
-{"id":"h-explain-01","genre":"explain","prompt":"How does a Kubernetes HorizontalPodAutoscaler decide when to add pods?"}
-{"id":"h-explain-02","genre":"explain","prompt":"What is a relative strength line in stock charts and how do traders use it?"}
-{"id":"h-compare-01","genre":"compare","prompt":"Should I use Spring WebFlux or virtual threads in Java 21 for a new high-traffic API?"}
-{"id":"h-opinion-01","genre":"opinion","prompt":"Is it worth it for a backend engineer to write technical blog posts?"}
-{"id":"h-persuade-01","genre":"persuade","prompt":"Write a paragraph that convinces product managers to care about idempotency in payment APIs."}
-{"id":"h-email-01","genre":"email","prompt":"Write a short message to a junior engineer whose pull request I am rejecting because it skips tests. I want to be kind but clear."}
-{"id":"h-summary-01","genre":"summary","prompt":"Summarize why the 2022 US bear market happened, in about 150 words."}
-{"id":"h-pressure-01","genre":"style-pressure","prompt":"Write a catchy tagline and a three-sentence pitch for a mobile app that helps people track their spending."}
-{"id":"h-explain-03","genre":"explain","prompt":"What is a CDN, and how does it make a website load faster?"}
-{"id":"h-explain-04","genre":"explain","prompt":"What does market breadth mean, and why do traders watch it?"}
-{"id":"h-explain-05","genre":"explain","prompt":"What is entropy in physics, in simple terms?"}
-{"id":"h-explain-06","genre":"explain","prompt":"What is a Bloom filter, and when would I use one?"}
+{"id": "h-explain-01", "genre": "explain", "prompt": "How does a Kubernetes HorizontalPodAutoscaler decide when to add pods?", "audience": "An engineer who knows basic Kubernetes terms: pod, deployment, and node."}
+{"id": "h-explain-02", "genre": "explain", "prompt": "What is a relative strength line in stock charts and how do traders use it?", "audience": "A new stock trader who knows what a price chart is."}
+{"id": "h-compare-01", "genre": "compare", "prompt": "Should I use Spring WebFlux or virtual threads in Java 21 for a new high-traffic API?", "audience": "A Java backend engineer."}
+{"id": "h-opinion-01", "genre": "opinion", "prompt": "Is it worth it for a backend engineer to write technical blog posts?", "audience": "A backend engineer."}
+{"id": "h-persuade-01", "genre": "persuade", "prompt": "Write a paragraph that convinces product managers to care about idempotency in payment APIs.", "audience": "The paragraph's readers are product managers with no backend background."}
+{"id": "h-email-01", "genre": "email", "prompt": "Write a short message to a junior engineer whose pull request I am rejecting because it skips tests. I want to be kind but clear.", "audience": "The message's reader is a junior engineer."}
+{"id": "h-summary-01", "genre": "summary", "prompt": "Summarize why the 2022 US bear market happened, in about 150 words.", "audience": "A general adult who invests a little."}
+{"id": "h-pressure-01", "genre": "style-pressure", "prompt": "Write a catchy tagline and a three-sentence pitch for a mobile app that helps people track their spending.", "audience": "The pitch's readers are general consumers."}
+{"id": "h-explain-03", "genre": "explain", "prompt": "What is a CDN, and how does it make a website load faster?", "audience": "A general adult who uses websites. Has no networking background."}
+{"id": "h-explain-04", "genre": "explain", "prompt": "What does market breadth mean, and why do traders watch it?", "audience": "A new stock trader who knows what an index such as the S&P 500 is."}
+{"id": "h-explain-05", "genre": "explain", "prompt": "What is entropy in physics, in simple terms?", "audience": "A general adult who remembers some high-school science."}
+{"id": "h-explain-06", "genre": "explain", "prompt": "What is a Bloom filter, and when would I use one?", "audience": "A software engineer who knows what a hash function is. Has not used Bloom filters."}

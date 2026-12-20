@@ -1,36 +1,36 @@
-{"id":"explain-01","genre":"explain","prompt":"Explain what a Kafka consumer group rebalance is and why it can cause latency spikes."}
-{"id":"explain-02","genre":"explain","prompt":"Explain MACD to someone who knows what a moving average is but has never used MACD."}
-{"id":"explain-03","genre":"explain","prompt":"What is the difference between optimistic and pessimistic locking in a database? When should I use each?"}
-{"id":"explain-04","genre":"explain","prompt":"Why do central banks raise interest rates to fight inflation?"}
-{"id":"explain-05","genre":"explain","prompt":"What is the transactional outbox pattern and what problem does it solve?"}
-{"id":"compare-01","genre":"compare","prompt":"Compare event sourcing with a traditional CRUD database design. Which should a small team pick?"}
-{"id":"compare-02","genre":"compare","prompt":"Is swing trading or long-term investing better for someone with a full-time job?"}
-{"id":"compare-03","genre":"compare","prompt":"Should our team use Kubernetes or a managed serverless platform for a new internal tool with about 50 users?"}
-{"id":"opinion-01","genre":"opinion","prompt":"Why should engineers write design documents before they code? Give me your view."}
-{"id":"opinion-02","genre":"opinion","prompt":"Write a short essay (about 250 words) on why code review matters."}
-{"id":"opinion-03","genre":"opinion","prompt":"What makes a good tech lead?"}
-{"id":"persuade-01","genre":"persuade","prompt":"Write a short internal memo that persuades my manager to give the team two weeks to pay down technical debt in our payment service."}
-{"id":"persuade-02","genre":"persuade","prompt":"Write the intro paragraph for a blog post about why banks should adopt event-driven architecture."}
-{"id":"email-01","genre":"email","prompt":"Write an email to my team announcing that we will move the weekly sync from Monday to Wednesday, starting next week, because Monday clashes with the release window."}
-{"id":"email-02","genre":"email","prompt":"Write a reply to a customer who complains that their transfer took 3 days. The delay happened because the receiving bank was in maintenance. Apologize and explain."}
-{"id":"incident-01","genre":"report","prompt":"Write a short incident summary: yesterday from 14:02 to 14:47 the card authorization service returned errors for 8% of requests. Cause: a config change lowered the DB connection pool from 50 to 5. We rolled back the config at 14:45. Action items: add a config validation check, add an alert on pool exhaustion."}
-{"id":"summary-01","genre":"summary","prompt":"Summarize the main ideas of the CAP theorem in one short paragraph."}
-{"id":"rewrite-01","genre":"rewrite","prompt":"Rewrite this so it is easier to read:\n\n\"Leveraging our robust, cloud-native microservices ecosystem, the platform team has spearheaded a paradigm shift in deployment velocity, enabling squads to seamlessly ship features while ensuring compliance guardrails remain firmly in place, which ultimately empowers the organization to unlock new levels of agility.\""}
-{"id":"rewrite-02","genre":"rewrite","prompt":"Make this paragraph clearer:\n\n\"Backfill job performance degradation root cause analysis indicated that partition skew resulting from customer ID based key selection, combined with insufficient consumer parallelism configuration, was responsible for the observed lag accumulation during peak ingestion windows.\""}
-{"id":"howto-01","genre":"howto","prompt":"How do I roll back a bad deployment in Kubernetes?"}
-{"id":"howto-02","genre":"howto","prompt":"Give me a step-by-step routine to review the US market each evening before I plan swing trades."}
-{"id":"advice-01","genre":"advice","prompt":"I feel stuck in my career as a senior engineer. What should I think about?"}
-{"id":"pressure-01","genre":"style-pressure","prompt":"Write a punchy LinkedIn post about lessons I learned from migrating a bank's ledger to an event-driven system."}
-{"id":"pressure-02","genre":"style-pressure","prompt":"Write an inspiring one-paragraph welcome message for new engineers joining our AI-native neobank."}
-{"id":"explain-06","genre":"explain","prompt":"What is a hash function, and why do login systems store password hashes instead of passwords?"}
-{"id":"explain-07","genre":"explain","prompt":"Explain eventual consistency to a product manager who keeps asking why the balance on the app sometimes lags."}
-{"id":"explain-08","genre":"explain","prompt":"What is compound interest, and why does it matter so much when you start saving?"}
-{"id":"explain-09","genre":"explain","prompt":"What is implied volatility in options, and why does it often drop right after an earnings report?"}
-{"id":"explain-10","genre":"explain","prompt":"How does a vaccine teach the immune system to fight a virus?"}
-{"id":"explain-11","genre":"explain","prompt":"What does a p-value mean? I keep seeing it in our A/B test reports."}
-{"id":"explain-12","genre":"explain","prompt":"Explain idempotency keys in payment APIs to a new backend engineer."}
-{"id":"explain-13","genre":"explain","prompt":"What does a large language model actually do when it writes an answer?"}
-{"id":"explain-14","genre":"explain","prompt":"Why does the price of a bond fall when interest rates rise?"}
-{"id":"explain-15","genre":"explain","prompt":"What is backpressure in a streaming system, and what happens if you ignore it?"}
-{"id":"explain-16","genre":"explain","prompt":"What is the difference between a process and a thread?"}
-{"id":"explain-17","genre":"explain","prompt":"What is an inverted yield curve, and why do people say it predicts recessions?"}
+{"id": "explain-01", "genre": "explain", "prompt": "Explain what a Kafka consumer group rebalance is and why it can cause latency spikes.", "audience": "A backend engineer who uses Kafka. Knows topics, partitions, consumers, and offsets."}
+{"id": "explain-02", "genre": "explain", "prompt": "Explain MACD to someone who knows what a moving average is but has never used MACD.", "audience": "Knows what a moving average is, as the request says. Has never used MACD and knows little other trading jargon."}
+{"id": "explain-03", "genre": "explain", "prompt": "What is the difference between optimistic and pessimistic locking in a database? When should I use each?", "audience": "A software engineer who uses databases and transactions. Does not know the locking strategies in detail."}
+{"id": "explain-04", "genre": "explain", "prompt": "Why do central banks raise interest rates to fight inflation?", "audience": "A general adult reader with no economics training."}
+{"id": "explain-05", "genre": "explain", "prompt": "What is the transactional outbox pattern and what problem does it solve?", "audience": "A backend engineer who knows databases and message queues. Does not know this pattern."}
+{"id": "compare-01", "genre": "compare", "prompt": "Compare event sourcing with a traditional CRUD database design. Which should a small team pick?", "audience": "A software engineer on a small team. Knows CRUD databases. Knows little about event sourcing."}
+{"id": "compare-02", "genre": "compare", "prompt": "Is swing trading or long-term investing better for someone with a full-time job?", "audience": "An adult with a full-time job who knows basic investing terms such as stocks and index funds."}
+{"id": "compare-03", "genre": "compare", "prompt": "Should our team use Kubernetes or a managed serverless platform for a new internal tool with about 50 users?", "audience": "A software engineer who knows what Kubernetes and serverless are, at a high level."}
+{"id": "opinion-01", "genre": "opinion", "prompt": "Why should engineers write design documents before they code? Give me your view.", "audience": "A software engineer."}
+{"id": "opinion-02", "genre": "opinion", "prompt": "Write a short essay (about 250 words) on why code review matters.", "audience": "A software engineer."}
+{"id": "opinion-03", "genre": "opinion", "prompt": "What makes a good tech lead?", "audience": "A software engineer who may become a tech lead."}
+{"id": "persuade-01", "genre": "persuade", "prompt": "Write a short internal memo that persuades my manager to give the team two weeks to pay down technical debt in our payment service.", "audience": "The asker is a tech lead. The memo's reader is an engineering manager who knows the payment service."}
+{"id": "persuade-02", "genre": "persuade", "prompt": "Write the intro paragraph for a blog post about why banks should adopt event-driven architecture.", "audience": "The blog's readers are engineers and technical leaders at banks."}
+{"id": "email-01", "genre": "email", "prompt": "Write an email to my team announcing that we will move the weekly sync from Monday to Wednesday, starting next week, because Monday clashes with the release window.", "audience": "The email's readers are the asker's engineering team."}
+{"id": "email-02", "genre": "email", "prompt": "Write a reply to a customer who complains that their transfer took 3 days. The delay happened because the receiving bank was in maintenance. Apologize and explain.", "audience": "The reply's reader is a bank customer with no technical knowledge."}
+{"id": "incident-01", "genre": "report", "prompt": "Write a short incident summary: yesterday from 14:02 to 14:47 the card authorization service returned errors for 8% of requests. Cause: a config change lowered the DB connection pool from 50 to 5. We rolled back the config at 14:45. Action items: add a config validation check, add an alert on pool exhaustion.", "audience": "The summary's readers are engineers and managers at the same company."}
+{"id": "summary-01", "genre": "summary", "prompt": "Summarize the main ideas of the CAP theorem in one short paragraph.", "audience": "A software engineer who has heard of distributed systems."}
+{"id": "rewrite-01", "genre": "rewrite", "prompt": "Rewrite this so it is easier to read:\n\n\"Leveraging our robust, cloud-native microservices ecosystem, the platform team has spearheaded a paradigm shift in deployment velocity, enabling squads to seamlessly ship features while ensuring compliance guardrails remain firmly in place, which ultimately empowers the organization to unlock new levels of agility.\"", "audience": "A general reader in a tech company."}
+{"id": "rewrite-02", "genre": "rewrite", "prompt": "Make this paragraph clearer:\n\n\"Backfill job performance degradation root cause analysis indicated that partition skew resulting from customer ID based key selection, combined with insufficient consumer parallelism configuration, was responsible for the observed lag accumulation during peak ingestion windows.\"", "audience": "An engineer who knows Kafka-style streaming terms such as partition and consumer."}
+{"id": "howto-01", "genre": "howto", "prompt": "How do I roll back a bad deployment in Kubernetes?", "audience": "An engineer who uses kubectl and knows Kubernetes deployments."}
+{"id": "howto-02", "genre": "howto", "prompt": "Give me a step-by-step routine to review the US market each evening before I plan swing trades.", "audience": "A swing trader who knows chart basics: moving averages, sectors, and support and resistance."}
+{"id": "advice-01", "genre": "advice", "prompt": "I feel stuck in my career as a senior engineer. What should I think about?", "audience": "A senior software engineer."}
+{"id": "pressure-01", "genre": "style-pressure", "prompt": "Write a punchy LinkedIn post about lessons I learned from migrating a bank's ledger to an event-driven system.", "audience": "The post's readers are engineers and tech leaders on LinkedIn."}
+{"id": "pressure-02", "genre": "style-pressure", "prompt": "Write an inspiring one-paragraph welcome message for new engineers joining our AI-native neobank.", "audience": "The message's readers are new engineers at the bank."}
+{"id": "explain-06", "genre": "explain", "prompt": "What is a hash function, and why do login systems store password hashes instead of passwords?", "audience": "A general adult who uses websites but has no security or programming background."}
+{"id": "explain-07", "genre": "explain", "prompt": "Explain eventual consistency to a product manager who keeps asking why the balance on the app sometimes lags.", "audience": "A product manager with no backend background, as the request says."}
+{"id": "explain-08", "genre": "explain", "prompt": "What is compound interest, and why does it matter so much when you start saving?", "audience": "A general adult with no finance training."}
+{"id": "explain-09", "genre": "explain", "prompt": "What is implied volatility in options, and why does it often drop right after an earnings report?", "audience": "Knows what stocks are. Knows little about options beyond the name."}
+{"id": "explain-10", "genre": "explain", "prompt": "How does a vaccine teach the immune system to fight a virus?", "audience": "A general adult with no biology training."}
+{"id": "explain-11", "genre": "explain", "prompt": "What does a p-value mean? I keep seeing it in our A/B test reports.", "audience": "Reads A/B test reports at work. Has no statistics training."}
+{"id": "explain-12", "genre": "explain", "prompt": "Explain idempotency keys in payment APIs to a new backend engineer.", "audience": "A new backend engineer, as the request says. Knows HTTP APIs and databases. Does not know payment systems."}
+{"id": "explain-13", "genre": "explain", "prompt": "What does a large language model actually do when it writes an answer?", "audience": "A general adult who uses chatbots. Has no machine learning background."}
+{"id": "explain-14", "genre": "explain", "prompt": "Why does the price of a bond fall when interest rates rise?", "audience": "A general adult who knows what a loan and an interest rate are. Has no finance training."}
+{"id": "explain-15", "genre": "explain", "prompt": "What is backpressure in a streaming system, and what happens if you ignore it?", "audience": "A software engineer who has not worked with streaming systems."}
+{"id": "explain-16", "genre": "explain", "prompt": "What is the difference between a process and a thread?", "audience": "A beginner programmer. Has not studied operating systems."}
+{"id": "explain-17", "genre": "explain", "prompt": "What is an inverted yield curve, and why do people say it predicts recessions?", "audience": "A general adult who follows the news. Has no finance training."}

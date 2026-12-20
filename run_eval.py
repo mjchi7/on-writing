@@ -46,6 +46,11 @@ def load_cases(sets):
     return cases
 
 
+def reader(case):
+    """The audience field tells the judges who reads the text. The writer never sees it."""
+    return case.get("audience", "Not given. Assume the reader knows only what the request says.")
+
+
 def ask(model, system, user, max_tokens=16000, effort=None):
     kwargs = dict(model=model, max_tokens=max_tokens,
                   messages=[{"role": "user", "content": user}])
@@ -112,7 +117,7 @@ def cmd_judge(a):
         cond, cid = item
         text = (RES / "gen" / cond / f"{cid}.md").read_text()
         user = (f"Response id: x\n\n### USER REQUEST\n{cases[cid]['prompt']}\n\n"
-                f"### RESPONSE TEXT\n{text}")
+                f"### READER\n{reader(cases[cid])}\n\n### RESPONSE TEXT\n{text}")
         j = parse_json(ask(a.judge_model, rubric, user))
         return {"cond": cond, "case": cid, **j}
 
@@ -130,8 +135,9 @@ def cmd_judge(a):
 
 
 PAIR_PROMPT = """Two responses to the request below follow. Read each one as a cold reader: an intelligent
-adult who knows only what the request says about the person who asked, has no other background in the
-topic, and has not seen any earlier conversation. Do not use your own knowledge to fill gaps. A term
+adult who knows only what the READER line and the request say, has no other background in the
+topic, and has not seen any earlier conversation. Too many definitions of terms that this reader
+already knows also make a text slower to read. Do not use your own knowledge to fill gaps. A term
 used before the text explains it, or a skipped step in an argument, stops this reader.
 Decide which response this reader would rather receive. Judge these things, in this order:
 1. Easy to follow: the reader can follow it in one read, with no stuck points.
@@ -150,7 +156,8 @@ def cmd_pairwise(a):
         order = [a.a, a.b]
         rnd.shuffle(order)
         texts = [(RES / "gen" / o / f"{c['id']}.md").read_text() for o in order]
-        user = (f"### USER REQUEST\n{c['prompt']}\n\n### RESPONSE A\n{texts[0]}\n\n"
+        user = (f"### USER REQUEST\n{c['prompt']}\n\n### READER\n{reader(c)}\n\n"
+                f"### RESPONSE A\n{texts[0]}\n\n"
                 f"### RESPONSE B\n{texts[1]}")
         j = parse_json(ask(a.judge_model, PAIR_PROMPT, user))
         win = "tie" if j["winner"] == "tie" else order["AB".index(j["winner"])]

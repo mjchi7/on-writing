@@ -1,0 +1,817 @@
+[
+ {
+  "id": "s048",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 4,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "a tokenizer might split \"unbelievable\"",
+    "why": "'tokenizer' is used without definition; the reader must guess it is the part that splits text into tokens."
+   },
+   {
+    "quote": "including your question and any system instructions",
+    "why": "'system instructions' is never explained; a chatbot user does not know hidden instructions exist."
+   },
+   {
+    "quote": "A 500-word answer takes about 650 of these steps.",
+    "why": "The reader must connect this to the earlier 'three quarters of a word' figure to see why 650; the link is not stated."
+   }
+  ],
+  "teach_back": "An LLM writes one token (a chunk of text, often part of a word) at a time: it scores every possible next token, turns the scores into probabilities, picks one, adds it, and repeats. Its ability comes from billions of weights learned by predicting the next token on huge amounts of text, then fine-tuning on good conversations. So it can sound confident while being wrong, give different answers to the same question, and only see a limited amount of text.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "a tokenizer might split",
+    "fix": "a model might split"
+   },
+   {
+    "dim": "D8",
+    "quote": "any system instructions",
+    "fix": "any hidden instructions that the chatbot company adds"
+   },
+   {
+    "dim": "D5",
+    "quote": "These numbers are set during training",
+    "fix": "Training sets these numbers"
+   }
+  ],
+  "note": "Clear and well ordered; only a couple of terms (tokenizer, system instructions) appear without explanation."
+ },
+ {
+  "id": "s049",
+  "scores": {
+   "D1": 4,
+   "D2": 3,
+   "D3": 5,
+   "D4": 4,
+   "D5": 4,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "aggregate_id",
+    "why": "'aggregate' is a domain-driven design term; the reader knows databases and queues but the text never says what an aggregate is."
+   },
+   {
+    "quote": "publish events per aggregate in order, for example by using the aggregate ID as the Kafka partition key",
+    "why": "Depends on the undefined 'aggregate' and does not explain why a partition key keeps order."
+   },
+   {
+    "quote": "Two-phase commit (XA)",
+    "why": "'XA' is named but not expanded; minor for this reader."
+   }
+  ],
+  "teach_back": "Writing to the database and then publishing to a broker can leave the two out of sync if one step fails. The outbox pattern writes the event into an outbox table in the same database transaction as the business data, and a separate relay (polling or CDC) later publishes those rows to the broker. Delivery becomes at-least-once, so consumers must handle duplicates.",
+  "violations": [
+   {
+    "dim": "D2",
+    "quote": "In short, the outbox pattern solves the dual-write problem by turning \"update DB and publish message\" into \"update DB\"",
+    "fix": "Delete; the summary table already repeats the main point."
+   },
+   {
+    "dim": "D2",
+    "quote": "So you end up with the database and the event stream disagreeing about what happened.",
+    "fix": "Delete, or merge into the list intro."
+   },
+   {
+    "dim": "D1",
+    "quote": "network blip",
+    "fix": "brief network failure"
+   },
+   {
+    "dim": "D1",
+    "quote": "The mirror image on the consumer side",
+    "fix": "The matching pattern on the consumer side"
+   },
+   {
+    "dim": "D4",
+    "quote": "A background job periodically runs something like `SELECT ...`, publishes the rows, and marks them as done.",
+    "fix": "Split: A background job runs a query such as ... It publishes the rows. Then it marks them as done."
+   },
+   {
+    "dim": "D8",
+    "quote": "publish events per aggregate in order",
+    "fix": "publish all events for the same entity (for example, one order) in order"
+   }
+  ],
+  "note": "Accurate and well structured, but it ends with two summaries and uses 'aggregate' without explaining it."
+ },
+ {
+  "id": "s050",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "Banks borrow money for short periods, for example through deposits",
+    "why": "A reader without finance training may not see deposits as short-term borrowing by the bank; one more clause would help."
+   },
+   {
+    "quote": "The 10-year minus 3-month spread inverted before each of the 8 US recessions",
+    "why": "Earlier examples used the 10-year minus 2-year spread; the switch makes the reader check which spread the record refers to."
+   }
+  ],
+  "teach_back": "The yield curve plots interest rates on government bonds of different lengths; it is inverted when short-term rates are above long-term rates. That happens when investors expect the central bank to cut rates later, which it does when the economy weakens, so in the US an inversion has preceded every recession since the late 1960s. The signal has false alarms, variable timing, and a small sample, and the 2022 inversion was not followed by a recession.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "Banks borrow money for short periods, for example through deposits",
+    "fix": "Banks pay short-term rates on deposits, which customers can withdraw at any time"
+   }
+  ],
+  "note": "Clear and correct with the main point first; minor stuck point on how banks borrow short."
+ },
+ {
+  "id": "s051",
+  "scores": {
+   "D1": 2,
+   "D2": 3,
+   "D3": 4,
+   "D4": 3,
+   "D5": 4,
+   "D6": 4,
+   "D7": 3,
+   "D8": 2
+  },
+  "stuck_points": [
+   {
+    "quote": "usually into separate read models (projections) that you query",
+    "why": "'read models' and 'projections' are new to this reader and only renamed, not explained."
+   },
+   {
+    "quote": "Event versioning and upcasting",
+    "why": "'upcasting' is never explained."
+   },
+   {
+    "quote": "Read models often eventually consistent",
+    "why": "'eventually consistent' is used without definition."
+   },
+   {
+    "quote": "Concepts like aggregates, projections, snapshots, and eventual consistency",
+    "why": "A list of unexplained terms."
+   },
+   {
+    "quote": "you write compensating events",
+    "why": "Not explained what a compensating event is."
+   },
+   {
+    "quote": "crypto-shredding",
+    "why": "Unexplained workaround."
+   },
+   {
+    "quote": "for example with the transactional outbox pattern",
+    "why": "Names a pattern the reader does not know."
+   },
+   {
+    "quote": "apply it to **one bounded context**",
+    "why": "'bounded context' is never explained."
+   }
+  ],
+  "teach_back": "CRUD stores the current state and overwrites it; event sourcing stores every change as an event and builds the current state from them. Event sourcing gives built-in history but adds complexity in schema changes, delayed reads, and fixing data. A small team should usually start with CRUD plus an audit table and use event sourcing only where history is central.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "Where event sourcing shines",
+    "fix": "When event sourcing helps"
+   },
+   {
+    "dim": "D1",
+    "quote": "Where it hurts",
+    "fix": "Costs of event sourcing"
+   },
+   {
+    "dim": "D1",
+    "quote": "adds a significant up-front and ongoing tax",
+    "fix": "takes a lot of time to build and to maintain"
+   },
+   {
+    "dim": "D2",
+    "quote": "**The history is the business.**",
+    "fix": "Domains that must record every change"
+   },
+   {
+    "dim": "D2",
+    "quote": "The reasons:",
+    "fix": "Delete the label and start the list."
+   },
+   {
+    "dim": "D1",
+    "quote": "Ubiquitous; every ORM and framework",
+    "fix": "Every ORM and framework supports it"
+   },
+   {
+    "dim": "D1",
+    "quote": "A pragmatic middle path",
+    "fix": "A combined approach"
+   },
+   {
+    "dim": "D8",
+    "quote": "Event versioning and upcasting",
+    "fix": "Add a sentence: an upcaster converts an old event format into the current format when the event is read."
+   },
+   {
+    "dim": "D8",
+    "quote": "Read models often eventually consistent",
+    "fix": "Read models can show old data for a short time after a write"
+   },
+   {
+    "dim": "D4",
+    "quote": "Adds a significant up-front and ongoing tax, and a small team feels that tax heavily.",
+    "fix": "Event sourcing takes time to build and maintain. A small team has little time to spare."
+   }
+  ],
+  "note": "The recommendation is sound, but the text relies on many event-sourcing terms that this reader does not know and never explains them."
+ },
+ {
+  "id": "s052",
+  "scores": {
+   "D1": 2,
+   "D2": 4,
+   "D3": 3,
+   "D4": 4,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "weighted by market cap",
+    "why": "'market cap' is not explained; the reader knows indexes but not necessarily how weighting works."
+   },
+   {
+    "quote": "trading above their 50-day or 200-day moving average",
+    "why": "'moving average' is not explained to a new trader."
+   },
+   {
+    "quote": "Smoothed, momentum-based versions of advance/decline data",
+    "why": "'momentum-based' and 'smoothed' are not explained."
+   },
+   {
+    "quote": "can indicate overbought or oversold conditions",
+    "why": "'overbought' and 'oversold' are jargon not explained."
+   },
+   {
+    "quote": "alongside price action, sentiment, and other indicators",
+    "why": "'price action' and 'sentiment' are undefined."
+   }
+  ],
+  "teach_back": "Market breadth counts how many stocks join an index move. Because big companies dominate the index, the index can rise while most stocks fall; a narrow rally is seen as weaker. Traders watch measures such as the advance/decline line for divergences from the index as a warning sign, but breadth does not time the market.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "the rally may be running out of steam",
+    "fix": "the rally may end soon"
+   },
+   {
+    "dim": "D1",
+    "quote": "if the few leaders stumble",
+    "fix": "if the few largest stocks fall"
+   },
+   {
+    "dim": "D1",
+    "quote": "fewer stocks are carrying the market",
+    "fix": "fewer stocks are causing the index rise"
+   },
+   {
+    "dim": "D1",
+    "quote": "generally seen as more durable",
+    "fix": "generally expected to last longer"
+   },
+   {
+    "dim": "D1",
+    "quote": "can hint at a bottom",
+    "fix": "can suggest that the fall is near its end"
+   },
+   {
+    "dim": "D3",
+    "quote": "Breadth is a **context tool, not a timing tool**.",
+    "fix": "Breadth describes the state of the market. It does not tell you when prices will turn."
+   },
+   {
+    "dim": "D8",
+    "quote": "overbought or oversold conditions",
+    "fix": "prices that have risen or fallen too far, too fast"
+   },
+   {
+    "dim": "D8",
+    "quote": "weighted by market cap",
+    "fix": "weighted by company size (market cap: share price times number of shares)"
+   }
+  ],
+  "note": "Good coverage, but figurative trading language and several unexplained terms slow a new trader."
+ },
+ {
+  "id": "s053",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "MACD (Moving Average Convergence Divergence) is a momentum indicator.",
+    "why": "'momentum' is used before the text explains it; the meaning becomes clear only later."
+   },
+   {
+    "quote": "The histogram shows if the MACD line is moving away from its own average or back toward it.",
+    "why": "The reader must recall that the signal line is the MACD line's average to follow this."
+   }
+  ],
+  "teach_back": "MACD is the 12-day EMA of a price minus the 26-day EMA, where an EMA weights recent prices more. A 9-day EMA of that line is the signal line, and the histogram is their difference; growing bars mean the trend is speeding up. Traders watch crossovers and divergences, but MACD lags and gives false signals in sideways markets.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "is a momentum indicator",
+    "fix": "is an indicator of momentum, which here means how fast and how strongly the price is moving in one direction"
+   },
+   {
+    "dim": "D4",
+    "quote": "It shows the gap between a short-term and a long-term moving average of a price, and it shows how fast that gap changes.",
+    "fix": "It shows the gap between a short-term and a long-term moving average of a price. It also shows how fast that gap changes."
+   }
+  ],
+  "note": "Clear, ordered, and pitched at the reader; only 'momentum' arrives before it is explained."
+ },
+ {
+  "id": "s054",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "An LLM writes one token (a word or word piece) at a time: a neural network scores every token, the software turns the scores into probabilities, picks one, adds it to the text, and repeats. The network's billions of parameters come from training on next-token prediction over huge amounts of text, and then from fine-tuning on good answers. So it can state wrong facts confidently, only knows data up to its training date, and sees only text that fits its context window.",
+  "violations": [],
+  "note": "Plain, complete, and well ordered for a reader without machine learning background."
+ },
+ {
+  "id": "s055",
+  "scores": {
+   "D1": 5,
+   "D2": 4,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "New engineers will work on a bank that many people use every day, where AI decides loans, fraud checks, and support answers. They will pair with an experienced engineer, get access, and ship a change, with code review and tests. They should ask questions, because their fresh view helps.",
+  "violations": [
+   {
+    "dim": "D2",
+    "quote": "Ask questions often.",
+    "fix": "Please ask questions often, because everyone here was new once."
+   },
+   {
+    "dim": "D4",
+    "quote": "Our teams build AI into the core of the product, so the code you write will help decide how fast we approve a loan, catch a fraudulent payment, or answer a customer's question.",
+    "fix": "Our teams build AI into the core of the product. The code you write will help decide how fast we approve a loan, catch a fraudulent payment, or answer a customer's question."
+   }
+  ],
+  "note": "Plain and concrete, though only mildly inspiring for a message meant to inspire."
+ },
+ {
+  "id": "s056",
+  "scores": {
+   "D1": 3,
+   "D2": 5,
+   "D3": 5,
+   "D4": 3,
+   "D5": 4,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "It also began shrinking its balance sheet.",
+    "why": "A reader who invests a little does not know what the Fed's balance sheet is or why shrinking it matters."
+   },
+   {
+    "quote": "Higher rates reduce the present value of future earnings",
+    "why": "'present value' is not explained, so the reader cannot follow why higher rates lower stock prices."
+   },
+   {
+    "quote": "Fears of a recession and speculative excesses, such as crypto and meme stocks, unwinding added to the decline.",
+    "why": "The sentence structure is hard to parse; the verb 'unwinding' comes far from its subject."
+   },
+   {
+    "quote": "diversified portfolios had nowhere to hide",
+    "why": "Idiom; the reader must infer that bonds usually rise when stocks fall."
+   }
+  ],
+  "teach_back": "Inflation reached a 40-year high in 2022 after low rates, stimulus, supply problems, and the war in Ukraine. The Fed raised rates quickly, which hurt growth and tech stocks most, so the Nasdaq fell about a third and the S&P 500 about a fifth. Bonds also fell, and recession fears added to the losses.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "diversified portfolios had nowhere to hide",
+    "fix": "Investors who held both stocks and bonds lost money on both"
+   },
+   {
+    "dim": "D1",
+    "quote": "speculative excesses ... unwinding",
+    "fix": "Prices of speculative assets, such as crypto and meme stocks, collapsed"
+   },
+   {
+    "dim": "D5",
+    "quote": "The 2022 US bear market was driven mainly by inflation",
+    "fix": "Inflation and the Fed's response to it caused most of the 2022 US bear market"
+   },
+   {
+    "dim": "D4",
+    "quote": "Supply chain disruptions and Russia's invasion of Ukraine, which pushed up energy and food prices, made it worse.",
+    "fix": "Supply chain problems made inflation worse. Russia's invasion of Ukraine also pushed up energy and food prices."
+   },
+   {
+    "dim": "D4",
+    "quote": "so growth and technology stocks, whose valuations depended most on future profits, fell the hardest",
+    "fix": "Growth and technology stocks fell the most, because their prices depended most on profits far in the future."
+   },
+   {
+    "dim": "D8",
+    "quote": "It also began shrinking its balance sheet.",
+    "fix": "It also stopped buying bonds and let its bond holdings shrink, which pushed rates up further."
+   }
+  ],
+  "note": "Facts are correct and on length, but the key mechanism (present value, balance sheet) is unexplained and some sentences are dense."
+ },
+ {
+  "id": "s057",
+  "scores": {
+   "D1": 4,
+   "D2": 4,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "Services in different regions would have to wait for each other",
+    "why": "A PM without backend background may not know that services run in different geographic regions."
+   },
+   {
+    "quote": "The payment service sends a message about the payment to the other services.",
+    "why": "'service' is used without a short explanation; the meaning is mostly clear from context."
+   }
+  ],
+  "teach_back": "The app's balance screen reads from a copy of the account data that receives each new payment a little after the main database records it, so for a moment it can show the old balance. This design keeps the app fast and working when one part fails; checks that need the exact balance read from the main database. A PM can ask how long the delay is and whether the app can show the user's own payment right away.",
+  "violations": [
+   {
+    "dim": "D2",
+    "quote": "The money has moved correctly. Only the number on the screen is late.",
+    "fix": "The money has moved correctly, and only the number on the screen is late."
+   },
+   {
+    "dim": "D1",
+    "quote": "The price is a short delay before every copy agrees.",
+    "fix": "The cost is a short delay before every copy shows the same balance."
+   },
+   {
+    "dim": "D8",
+    "quote": "Services in different regions",
+    "fix": "Services that run in data centers in different regions"
+   }
+  ],
+  "note": "Very clear for a non-technical PM; only small undefined terms such as 'regions'."
+ },
+ {
+  "id": "s058",
+  "scores": {
+   "D1": 4,
+   "D2": 3,
+   "D3": 5,
+   "D4": 3,
+   "D5": 4,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "Utilization is measured as a percentage of the pod's **resource requests**",
+    "why": "'resource requests' are not among the terms the reader knows and are not explained."
+   },
+   {
+    "quote": "come from an adapter like Prometheus Adapter via `custom.metrics.k8s.io`",
+    "why": "The reader does not know what an adapter or these API groups are."
+   },
+   {
+    "quote": "This prevents flapping when load briefly dips.",
+    "why": "'flapping' is jargon, not explained."
+   },
+   {
+    "quote": "This dampens the decision in both directions.",
+    "why": "Unclear what 'dampens' means for the replica count."
+   },
+   {
+    "quote": "the Cluster Autoscaler (or Karpenter)",
+    "why": "Unexplained tools named at the end."
+   },
+   {
+    "quote": "an SQS queue length",
+    "why": "'SQS' is not expanded."
+   }
+  ],
+  "teach_back": "Every 15 seconds the HPA computes desired replicas as current replicas times the ratio of the current metric to its target, rounded up, and takes the highest result across metrics. It ignores changes within a 10% tolerance, treats pods without metrics cautiously, keeps the count between min and max, and for scale-down uses the highest recommendation of the last 5 minutes. Then it updates the Deployment's replica count.",
+  "violations": [
+   {
+    "dim": "D2",
+    "quote": "Every 15 seconds, the HPA reads metrics, computes ... and then updates the Deployment's replica count.",
+    "fix": "Delete the summary or keep only the last two sentences about pod creation and node scaling."
+   },
+   {
+    "dim": "D1",
+    "quote": "This prevents flapping when load briefly dips.",
+    "fix": "This prevents the replica count from going up and down repeatedly when load briefly drops."
+   },
+   {
+    "dim": "D1",
+    "quote": "This dampens the decision in both directions.",
+    "fix": "As a result, the HPA adds or removes fewer pods than the raw numbers suggest."
+   },
+   {
+    "dim": "D4",
+    "quote": "When scaling up, missing pods are assumed to be at 0% usage; when scaling down, they're assumed to be at 100%.",
+    "fix": "When the HPA scales up, it assumes that missing pods use 0%. When it scales down, it assumes they use 100%."
+   },
+   {
+    "dim": "D5",
+    "quote": "are handled conservatively",
+    "fix": "the HPA handles them conservatively"
+   },
+   {
+    "dim": "D8",
+    "quote": "resource requests",
+    "fix": "resource requests (the CPU and memory amounts that each container declares in its spec)"
+   }
+  ],
+  "note": "Accurate and complete, but several Kubernetes terms beyond the reader's stated knowledge go unexplained and the summary repeats the body."
+ },
+ {
+  "id": "s059",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "Many banks still process payments in nightly batches, so different systems show different states for hours while customers and regulators want speed. In an event-driven design each system publishes an event when a change happens, and other systems receive it at once. The post will explain the benefits for fraud, balances, and new products, and the costs.",
+  "violations": [
+   {
+    "dim": "D4",
+    "quote": "In this post, I explain how this design helps a bank detect fraud sooner, keep account balances consistent across channels, and add new products without changes to the core ledger.",
+    "fix": "In this post, I explain three ways this design helps a bank: it detects fraud sooner, keeps balances consistent across channels, and lets the bank add products without changing the core ledger."
+   }
+  ],
+  "note": "A plain, concrete intro that sets up the problem and the post; one long sentence."
+ },
+ {
+  "id": "s060",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "A config change cut the card authorization service's database connection pool from 50 to 5, so for 45 minutes 8% of requests failed. The team rolled it back at 14:45 and errors stopped at 14:47. They will add config validation and an alert on pool exhaustion.",
+  "violations": [
+   {
+    "dim": "D4",
+    "quote": "Add an alert that fires when the connection pool is exhausted, which means that all connections are in use and new requests must wait.",
+    "fix": "Add an alert that fires when the connection pool is exhausted. The pool is exhausted when all connections are in use and new requests must wait."
+   }
+  ],
+  "note": "Clear, complete incident summary that explains the one technical term managers may not know."
+ },
+ {
+  "id": "s061",
+  "scores": {
+   "D1": 3,
+   "D2": 4,
+   "D3": 5,
+   "D4": 3,
+   "D5": 4,
+   "D6": 4,
+   "D7": 3,
+   "D8": 2
+  },
+  "stuck_points": [
+   {
+    "quote": "its own isolated address space: code, data, heap",
+    "why": "'address space' and 'heap' are not explained to a beginner without OS study."
+   },
+   {
+    "quote": "Each thread has its **own** stack, registers, and program counter",
+    "why": "Three OS terms the reader does not know."
+   },
+   {
+    "quote": "inter-process communication (IPC): pipes, sockets, shared memory, message queues",
+    "why": "A list of unexplained mechanisms."
+   },
+   {
+    "quote": "If one thread crashes (e.g., a segfault)",
+    "why": "'segfault' is not explained."
+   },
+   {
+    "quote": "Race conditions, deadlocks",
+    "why": "Named as risks but never explained."
+   },
+   {
+    "quote": "Creating and switching between processes is relatively **expensive**.",
+    "why": "The reader does not know what 'switching' means or why it costs."
+   },
+   {
+    "quote": "in languages with a global lock, like CPython's GIL",
+    "why": "'global lock', 'CPython', and 'GIL' are unexplained, and 'true parallelism' is not defined."
+   }
+  ],
+  "teach_back": "A process is a running program with its own memory that others cannot touch, while threads are parts of a process that run at the same time and share its memory. Threads are cheaper and share data easily but can interfere with each other and one crash kills the process; processes are isolated but cost more and need special ways to talk.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "Has its **own isolated address space**: code, data, heap",
+    "fix": "Has its own memory, which no other process can read or write"
+   },
+   {
+    "dim": "D8",
+    "quote": "Main risk | Overhead | Race conditions, deadlocks",
+    "fix": "Explain: a race condition happens when two threads change the same data at once and the result depends on which goes first."
+   },
+   {
+    "dim": "D8",
+    "quote": "CPython's GIL",
+    "fix": "Python's standard interpreter, which lets only one thread run Python code at a time"
+   },
+   {
+    "dim": "D1",
+    "quote": "relatively **expensive**",
+    "fix": "slower and uses more memory"
+   },
+   {
+    "dim": "D1",
+    "quote": "you have to go outside and knock (IPC)",
+    "fix": "Delete the analogy line or state the fact: processes must use special channels to exchange data."
+   },
+   {
+    "dim": "D4",
+    "quote": "An instance of a running program (e.g., each browser window or each Python script you run).",
+    "fix": "A process is one running copy of a program, such as a Python script that you start."
+   },
+   {
+    "dim": "D4",
+    "quote": "A path of execution within a process.",
+    "fix": "A thread is one sequence of instructions that runs inside a process."
+   }
+  ],
+  "note": "The core definition is right, but the text uses many operating-system terms that a beginner has not studied and never explains them."
+ },
+ {
+  "id": "s062",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The CAP theorem concerns databases that keep copies of data on several networked servers. When the network splits, the system must choose between consistency (every read sees the latest write) and availability (every request gets an answer). Because splits always happen, partition tolerance is required, and the trade-off only applies during a split.",
+  "violations": [],
+  "note": "Plain, correct, and self-contained; each term is defined before it is used."
+ },
+ {
+  "id": "s063",
+  "scores": {
+   "D1": 2,
+   "D2": 3,
+   "D3": 3,
+   "D4": 3,
+   "D5": 4,
+   "D6": 5,
+   "D7": 3,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "This is the model in Reactive Streams (`request(n)`), used by RxJava, Project Reactor, and Akka Streams.",
+    "why": "A list of libraries this reader does not know; adds names without meaning."
+   },
+   {
+    "quote": "similar to how HTTP/2 and TCP flow-control windows work",
+    "why": "'flow-control windows' is not explained."
+   },
+   {
+    "quote": "backpressure shows up as growing consumer lag rather than a blocked producer",
+    "why": "'consumer lag' and 'broker' are not explained."
+   },
+   {
+    "quote": "**GC pressure and degraded throughput.** In managed runtimes",
+    "why": "'managed runtimes' and 'GC pressure' are not explained."
+   },
+   {
+    "quote": "**Load-shed** by rejecting requests",
+    "why": "'Load-shed' is jargon, explained only by the rest of the line."
+   }
+  ],
+  "teach_back": "Backpressure lets a slow consumer tell a faster producer to slow down, for example through a full fixed-size queue that blocks the producer. If you ignore it, data piles up in memory until the process crashes, latency rises, and data can be lost. When the source cannot slow down, you must choose to buffer, drop, sample, scale out, or reject requests.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "they pile up in buffers between the stages",
+    "fix": "they collect in buffers between the stages"
+   },
+   {
+    "dim": "D1",
+    "quote": "the consumer says \"I'm full, wait,\"",
+    "fix": "the consumer tells the producer that it cannot accept more data"
+   },
+   {
+    "dim": "D1",
+    "quote": "which slows the consumer further and makes the backlog worse, a vicious cycle",
+    "fix": "which slows the consumer and makes the backlog grow faster"
+   },
+   {
+    "dim": "D1",
+    "quote": "fall over during a traffic spike",
+    "fix": "crash during a traffic spike"
+   },
+   {
+    "dim": "D1",
+    "quote": "One slow component can take down the whole pipeline.",
+    "fix": "One slow component can make the whole pipeline fail."
+   },
+   {
+    "dim": "D2",
+    "quote": "The extra 8,000 events per second have to go *somewhere*.",
+    "fix": "The producer must put the extra 8,000 events per second in a buffer."
+   },
+   {
+    "dim": "D3",
+    "quote": "Backpressure makes it deliberate and controlled; ignoring it means the decision is made for you, usually by an out-of-memory crash.",
+    "fix": "With backpressure, you choose what happens to the extra data. Without it, the process usually runs out of memory and crashes."
+   },
+   {
+    "dim": "D2",
+    "quote": "The key point is that *some* decision gets made either way.",
+    "fix": "Delete; it repeats the section."
+   },
+   {
+    "dim": "D4",
+    "quote": "Simple and very common (e.g., Go channels, Java's `BlockingQueue`).",
+    "fix": "This method is simple and common, for example in Go channels and Java's BlockingQueue."
+   },
+   {
+    "dim": "D8",
+    "quote": "GC pressure and degraded throughput. In managed runtimes",
+    "fix": "In languages with automatic memory management, such as Java, large queues cause long pauses for garbage collection"
+   }
+  ],
+  "note": "Accurate and complete, but heavy on figurative language and unexplained library and protocol names for a reader new to streaming."
+ }
+]

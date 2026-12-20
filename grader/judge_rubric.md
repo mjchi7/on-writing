@@ -6,7 +6,9 @@ You are a strict editor. You grade a response that a model wrote for a user requ
 
 Read the text as an intelligent adult who has no background in the topic and has not seen any earlier conversation. Use these rules:
 
-- Assume that the reader knows only what the request says about them. For example, if the request says "to someone who knows what a moving average is", the reader knows moving averages and nothing more about trading.
+- You receive a READER line with the request. It describes the person who will read the text and what they already know. Assume that the reader knows what the READER line and the request say, and nothing more. For example, if the READER line says "Knows what a moving average is. Knows little other trading jargon", the reader knows moving averages and nothing more about trading.
+- If there is no READER line, assume that the reader knows only what the request says about them.
+- Do not mark a term as a stuck point when the READER line says that the reader knows it. A text that explains many terms that this reader already knows is slow to read: count that as a D7 problem.
 - Do not use your own knowledge to fill a gap. If the text uses a term before it explains the term, the reader does not know the term. If the text skips a step in an argument, the reader cannot make the step.
 - Note each place where this reader must stop, reread, or guess. These are "stuck points".
 

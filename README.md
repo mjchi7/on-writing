@@ -16,6 +16,7 @@ Three versions of the prompt were tested against a baseline with no style prompt
 | v1: your seven rules plus plain-language rules | 4.73 to 4.83 | 0.05 | not tested |
 | v2: v1 plus a rule against choppy text | 4.83 to 4.86 | 0.08 | baseline won, 17 to 14 |
 | v3: v2 plus rules for depth, examples, and persuasive text | 4.82 to 4.86 | 0.08 | v3 won, 23 to 9 |
+| v4: v3 plus a rule to explain each term at first use (round 5) | 4.75 (8 scores) | 0.08 | v4 won, 29 to 19 (v3 won 37 to 11 with the same judge) |
 
 The results show three things:
 
@@ -53,6 +54,40 @@ What round 4 shows:
 
 The baseline won 5 cases: two "inspiring" or "catchy" requests, one customer email, one rewrite where the baseline used fewer technical terms, and the idempotency-key explanation, where the baseline gave more code.
 
+### Round 5: explain each term, and an audience for each case
+
+Round 4 showed that v3 often used terms that it did not explain. Round 5 tested two changes:
+
+- **Prompt v4** (`prompt/plain_writing_v4.md`) adds a section "Explain each term at first use". It tells Claude to decide from the request what the reader knows, to explain each term or acronym that the reader may not know, to explain terms in order, and to leave out terms that the answer does not need.
+- **An `audience` field for each case.** Each case in `eval/` now says who reads the text and what they already know. Only the judges see this field, as a READER line. The writer sees only the request, as in real use, so the writer must guess the reader from the request. The judges do not count a term as a stuck point when the reader knows it. They also count too many definitions of known terms as a problem, because the definitions slow the reader down.
+
+All three versions were judged again with the audience-aware judges.
+
+| Measure | Baseline | v3 | v4 |
+|---|---|---|---|
+| D8 easy to follow, concept explanations | 2.78 | 3.65 | 3.96 |
+| Stuck points per answer, concept explanations | 5.4 | 2.7 | 1.7 |
+| Rubric mean, D1 to D8, all requests | 4.01 | 4.75 | 4.75 |
+| Words per answer | 396 | 423 | 496 |
+| Rule hits per 100 words | 0.70 | 0.06 | 0.08 |
+
+Blind A/B results, 48 pairs each:
+
+| Pair | All 48 | 23 concept explanations | 25 other requests |
+|---|---|---|---|
+| v3 against baseline | v3 37, baseline 11 | v3 22, baseline 1 | v3 15, baseline 10 |
+| v4 against baseline | v4 29, baseline 19 | v4 20, baseline 3 | v4 9, baseline 16 |
+| v4 against v3 | v4 30, v3 18 | v4 16, v3 7 | v4 14, v3 11 |
+
+What round 5 shows:
+
+1. The new rule works for concept explanations. Stuck points fell from 2.7 to 1.7 per answer, and v4 beat v3 in 16 of 23 explanations.
+2. The new rule also makes Claude define terms that an expert reader already knows. For example, v4 defined Kafka topics and partitions for a Kafka user, containers for an engineer who uses Kubernetes, and "technical debt" for an engineering manager. The A/B reader marked these answers down. As a result, v4 lost to the baseline on the 25 requests that are not concept explanations (9 to 16).
+3. v4 is about 17% longer than v3, mostly because of the definitions.
+4. The two results disagree. v4 beats v3 when the reader compares them directly, but v3 beats the baseline by more than v4 does. So `PROMPT.md` stays on v3 for now.
+
+The next step is a v5 that keeps the rule but limits it. One option: treat each term that the request uses as known, and define terms only when the request asks to explain a concept or shows that the reader is new to the topic.
+
 v3 still loses in some cases. A reader preferred the baseline for "inspiring" or "catchy" text, for some emails where the baseline sounded warmer, and for one-paragraph summaries.
 
 ## Limits of these results
@@ -65,9 +100,9 @@ v3 still loses in some cases. A reader preferred the baseline for "inspiring" or
 
 | Path | What it is |
 |---|---|
-| `PROMPT.md` | The current prompt (same as `prompt/plain_writing_v3.md`) |
+| `PROMPT.md` | The current prompt (same as `prompt/plain_writing_v3.md`). v4 is in `prompt/` but is not the default yet |
 | `prompt/` | All versions, so you can compare them |
-| `eval/cases.jsonl` | 36 requests used to tune the prompt (17 ask to explain a concept) |
+| `eval/cases.jsonl` | 36 requests used to tune the prompt (17 ask to explain a concept). Each has an `audience` field that only the judges see |
 | `eval/holdout.jsonl` | 12 requests kept apart to check for overfitting (6 ask to explain a concept) |
 | `grader/check.py` | Rule checker in code. It counts contrasts, rhetorical questions, decorative words, long sentences, passive voice, and more. It also reports the reading grade level and acronyms that the text does not explain |
 | `grader/judge_rubric.md` | Rubric for a model judge: eight scores from 1 to 5, read as a cold reader, with stuck points and a teach-back |
@@ -104,8 +139,8 @@ python3 grader/check.py --json some_answer.md
 
 Ideas for the next round:
 
-- Add a rule to the prompt: explain each technical term the first time you use it, unless the request shows that the reader knows it. Then check whether D8 goes up without making the text too long for expert readers.
-- Add an "audience" field to each case, so that the cold reader knows when the person who asks is an expert.
+- Write v5: limit the term rule from v4 so that Claude does not define terms that the request already uses. Check that v5 keeps v4's gain on concept explanations and wins back the other requests.
+- v4 used more [placeholders] in emails and posts. A reader found them hard to use. Check whether the placeholder rule needs a limit too.
 
 - Add 10 to 20 new requests from your real use, such as Slack replies, design reviews, and trading notes.
 - Add a rule against short punchlines, such as "The cost is real."

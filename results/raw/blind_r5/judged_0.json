@@ -1,0 +1,730 @@
+[
+ {
+  "id": "s000",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "such as logos, CSS stylesheets, and JavaScript files",
+    "why": "A reader with no networking background does not know what CSS or JavaScript files are; the examples do not help them picture static files."
+   },
+   {
+    "quote": "If the page needs five sequential round trips",
+    "why": "The text does not say what 'sequential' means here or why the trips cannot happen at the same time."
+   }
+  ],
+  "teach_back": "A CDN is a set of servers in many cities that keep copies of a website's files, so your browser fetches them from a nearby server instead of a distant origin server. Because each page load needs several back-and-forth trips, cutting the distance cuts the wait a lot. The CDN saves a copy the first time someone asks for a file and serves that copy to later visitors until the copy expires.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "such as logos, CSS stylesheets, and JavaScript files",
+    "fix": "such as logos, page styling files, and program files that run in the browser"
+   }
+  ],
+  "note": "Clear, well ordered, and concrete; only a couple of web terms go unexplained for this reader."
+ },
+ {
+  "id": "s001",
+  "scores": {
+   "D1": 4,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "A tech lead is a senior engineer who sets the technical direction of a team, while a manager handles careers and pay. Good tech leads make and explain decisions, understand how the system fits together, keep coding a little, grow other engineers, explain trade-offs to the business, and protect quality. A good test is whether the team works well when the lead is away for two weeks.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "They translate between the team and the business.",
+    "fix": "They explain the team's work to business people, and business needs to the team."
+   }
+  ],
+  "note": "Direct and concrete with good examples; only a light metaphor or two."
+ },
+ {
+  "id": "s002",
+  "scores": {
+   "D1": 4,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "Reactive Streams `request(n)`, Kafka consumers",
+    "why": "A reader new to streaming does not know Reactive Streams or Kafka; the examples name tools instead of showing the idea."
+   },
+   {
+    "quote": "Apache Flink between tasks",
+    "why": "Flink is never explained, so the example does not help."
+   },
+   {
+    "quote": "Kafka topics, where consumer lag grows",
+    "why": "'Topics' and 'consumer lag' are not explained anywhere."
+   },
+   {
+    "quote": "for example more consumer instances or more partitions",
+    "why": "'Partitions' is not explained, so the reader cannot see how it adds capacity."
+   },
+   {
+    "quote": "Monitor the queue depth or the consumer lag",
+    "why": "'Consumer lag' is used as if known; the reader must guess it means how far the consumer is behind."
+   }
+  ],
+  "teach_back": "Backpressure is a signal from a slow consumer to a faster producer to slow down, so data does not pile up in a buffer between them. Without it, the buffer grows until the process runs out of memory, delays get longer, or a full buffer silently drops data. Systems apply it by making the producer wait, letting the consumer pull data, dropping data on purpose, buffering on disk, or rejecting requests at the entry point.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "data piles up between the two parts",
+    "fix": "data collects in a buffer between the two parts"
+   },
+   {
+    "dim": "D8",
+    "quote": "Kafka topics, where consumer lag grows",
+    "fix": "Kafka topics, where unprocessed records collect on disk and the consumer falls further behind"
+   },
+   {
+    "dim": "D8",
+    "quote": "more consumer instances or more partitions",
+    "fix": "more consumer instances, or more partitions (separate slices of the stream that different consumers can read in parallel)"
+   },
+   {
+    "dim": "D4",
+    "quote": "The buffer has a size limit. The producer waits when the buffer is full.",
+    "fix": "Because the buffer has a size limit, the producer waits when the buffer is full."
+   }
+  ],
+  "note": "The core explanation is excellent, but the table and tips use streaming tool names and terms that this reader has never met."
+ },
+ {
+  "id": "s003",
+  "scores": {
+   "D1": 3,
+   "D2": 3,
+   "D3": 3,
+   "D4": 4,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "effect size** and **confidence interval**",
+    "why": "Both terms are used as must-check items before the text explains them; confidence interval is only explained loosely at the end, and effect size never."
+   },
+   {
+    "quote": "The test may just be too small (underpowered)",
+    "why": "'Too small' is not linked to sample size or traffic, so the reader cannot tell what to change."
+   },
+   {
+    "quote": "use a method designed for continuous monitoring (sequential testing",
+    "why": "Sequential testing is named but not explained."
+   },
+   {
+    "quote": "or apply a correction",
+    "why": "The reader does not know what a correction is or how to apply one."
+   },
+   {
+    "quote": "It isn't the probability that your hypothesis is true",
+    "why": "'Your hypothesis' was never introduced; the reader does not know which hypothesis is meant."
+   },
+   {
+    "quote": "**The p-value:** how confident can we be that this isn't just noise?",
+    "why": "This framing contradicts the earlier warning that the p-value is not the chance the result is real, so the reader is confused."
+   }
+  ],
+  "teach_back": "A p-value says how likely you would be to see a difference this big from random chance if A and B were really the same. Teams usually call p below 0.05 significant, but a small p-value does not mean a big or important effect, and a large one does not prove no difference. Checking results early or looking at many metrics makes false winners more likely.",
+  "violations": [
+   {
+    "dim": "D3",
+    "quote": "The 0.05 cutoff is a convention, not a law of nature.",
+    "fix": "The 0.05 cutoff is a common convention that teams chose; you can choose a different one."
+   },
+   {
+    "dim": "D2",
+    "quote": "Not quite.",
+    "fix": "(delete)"
+   },
+   {
+    "dim": "D2",
+    "quote": "These come up constantly in A/B test discussions:",
+    "fix": "People often misread p-values in these ways:"
+   },
+   {
+    "dim": "D3",
+    "quote": "Statistical significance and practical significance are different things.",
+    "fix": "A significant result can still be too small to matter to the business."
+   },
+   {
+    "dim": "D1",
+    "quote": "your false-positive rate goes way above 5%",
+    "fix": "your false-positive rate rises well above 5%"
+   },
+   {
+    "dim": "D1",
+    "quote": "P-values naturally bounce around early on.",
+    "fix": "Early in a test, the p-value changes a lot from day to day."
+   },
+   {
+    "dim": "D1",
+    "quote": "a confidence interval that stays clearly in positive territory",
+    "fix": "a confidence interval in which every value is above zero"
+   },
+   {
+    "dim": "D1",
+    "quote": "more chances for a fluke",
+    "fix": "more chances that one result looks significant by chance"
+   },
+   {
+    "dim": "D6",
+    "quote": "how confident can we be that this isn't just noise?",
+    "fix": "how surprising would this result be if there were no real difference?"
+   },
+   {
+    "dim": "D8",
+    "quote": "Always look at the **effect size** and **confidence interval**",
+    "fix": "Always look at the size of the difference (effect size) and the range in which the true difference probably lies (confidence interval)"
+   }
+  ],
+  "note": "Good core definition, but several statistical terms go unexplained, the closing summary contradicts the earlier warning, and the tone uses punchy asides and idioms."
+ },
+ {
+  "id": "s004",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [
+   {
+    "quote": "today our models [example, such as \"check every card payment for fraud in under 100 ms\" or \"answer [percentage] of support questions\"]",
+    "why": "A nested placeholder inside a placeholder is hard to parse on first read."
+   }
+  ],
+  "teach_back": "The message welcomes new engineers to a bank that runs in an app and uses AI in its product. It says that changes are reviewed and tested carefully but released often, and that a buddy will help in the first week. It invites them to ask questions.",
+  "violations": [
+   {
+    "dim": "D4",
+    "quote": "AI is part of the product from the start: today our models [example, ...]",
+    "fix": "AI has been part of the product from the start. For example, today our models [example]."
+   },
+   {
+    "dim": "D6",
+    "quote": "We're glad you're here, and we look forward to what you'll build.",
+    "fix": "(keep, but add one concrete sentence about why the work matters to customers to meet the 'inspiring' request)"
+   }
+  ],
+  "note": "Plain and concrete, but heavy placeholders make it a template and it is more informative than inspiring."
+ },
+ {
+  "id": "s005",
+  "scores": {
+   "D1": 3,
+   "D2": 3,
+   "D3": 5,
+   "D4": 3,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "Without idempotency, each of those moments",
+    "why": "'Idempotency' is used two sentences before the text defines it, so the reader does not yet know what is missing."
+   },
+   {
+    "quote": "using a unique key so that repeating the same request",
+    "why": "The reader does not know what a key is, who creates it, or how it stops a second charge."
+   },
+   {
+    "quote": "networks fail constantly at scale",
+    "why": "'At scale' is jargon; the reader does not know what scale means here."
+   },
+   {
+    "quote": "chargebacks with fees attached",
+    "why": "A PM may not know what a chargeback is or who pays the fee."
+   }
+  ],
+  "teach_back": "Payment systems often receive the same request twice, for example from a double tap or a retry after a dropped connection. Idempotency means each request carries a unique key so a repeat gives the same result instead of a second charge. Product managers should ask for it early and put it in acceptance criteria, because duplicate charges cost money and trust.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "Without idempotency, each of those moments can turn into a duplicate charge",
+    "fix": "Idempotency means that the app attaches a unique ID to each payment request, so the server can recognize a repeat and skip the second charge. Without it, each of those moments can become a duplicate charge."
+   },
+   {
+    "dim": "D1",
+    "quote": "than to bolt on after an incident",
+    "fix": "than to add after an incident"
+   },
+   {
+    "dim": "D1",
+    "quote": "duplicate charges are some of the most damaging bugs a product can ship",
+    "fix": "duplicate charges cost the company money and customers"
+   },
+   {
+    "dim": "D2",
+    "quote": "because the alternative is discovering its absence through your customers' bank accounts",
+    "fix": "because otherwise customers find the duplicate charges on their bank statements before you do"
+   },
+   {
+    "dim": "D4",
+    "quote": "Idempotency, which means using a unique key so that repeating the same request produces the same result instead of a second charge, is what lets your engineers retry safely when networks fail, and networks fail constantly at scale.",
+    "fix": "Idempotency lets engineers safely resend a request when the network fails. Network failures are common when many people use a product."
+   },
+   {
+    "dim": "D4",
+    "quote": "or a server times out after the charge went through but before it could respond",
+    "fix": "or the server charges the card but the connection drops before the app gets the answer"
+   }
+  ],
+  "note": "The persuasive case is strong, but the key term is used before it is defined, the definition is buried in a long sentence, and the close relies on a dramatic punchline."
+ },
+ {
+  "id": "s006",
+  "scores": {
+   "D1": 3,
+   "D2": 3,
+   "D3": 3,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "as long as they're used for the right-sized problems",
+    "why": "The reader does not learn what 'right-sized' means until the caveats section much later."
+   }
+  ],
+  "teach_back": "Design documents make engineers think a problem through, catch mistakes when they are cheap to fix, and bring in feedback from other teams before code exists. They also record why decisions were made. They should be short and used only for large or hard-to-reverse work.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "one of the highest-leverage habits an engineering team can have",
+    "fix": "one of the habits that saves an engineering team the most time for the effort"
+   },
+   {
+    "dim": "D2",
+    "quote": "Here's why I think they're worth it.",
+    "fix": "(delete)"
+   },
+   {
+    "dim": "D1",
+    "quote": "saves future engineers from re-litigating the same decision",
+    "fix": "saves future engineers from arguing the same decision again"
+   },
+   {
+    "dim": "D4",
+    "quote": "Code shows *what* the system does; it rarely shows *why*.",
+    "fix": "Code shows what the system does. It rarely shows why the authors built it that way."
+   },
+   {
+    "dim": "D1",
+    "quote": "people will stop writing them or route around them",
+    "fix": "people will stop writing them or skip the review"
+   },
+   {
+    "dim": "D3",
+    "quote": "treat them as a tool for thinking and collaboration rather than bureaucracy",
+    "fix": "use them to think through the design and to collect feedback"
+   },
+   {
+    "dim": "D2",
+    "quote": "## Bottom line",
+    "fix": "(cut the section, or keep only new information)"
+   },
+   {
+    "dim": "D3",
+    "quote": "A design doc should cover the key decisions and risks, not every function signature.",
+    "fix": "A design doc should cover the key decisions and risks. Leave details such as function signatures to the code."
+   }
+  ],
+  "note": "Sound, complete argument, but it leans on stock phrases, a set-up line, and a closing section that repeats the body."
+ },
+ {
+  "id": "s007",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "final balance = starting amount × (1 + rate) ^ years",
+    "why": "The '^' symbol and '1.07^30' are not explained; a reader with no math background may not read them as 'to the power of'."
+   },
+   {
+    "quote": "So 40 years gives about four doublings",
+    "why": "40 years appears without a link to the earlier example, so the reader pauses to see why."
+   }
+  ],
+  "teach_back": "Compound interest means you earn interest on your earlier interest as well as on what you put in, so the balance grows faster each year. Because the last years add the most money, starting early matters a lot: someone who invests for 10 years early can end with more than someone who invests for 30 years later. Fees, inflation, and uneven returns reduce the real result.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "(1 + rate) ^ years",
+    "fix": "(1 + rate) to the power of years, which means you multiply by (1 + rate) once for each year"
+   }
+  ],
+  "note": "Excellent worked examples and correct numbers; only the exponent notation may stop this reader."
+ },
+ {
+  "id": "s008",
+  "scores": {
+   "D1": 3,
+   "D2": 4,
+   "D3": 3,
+   "D4": 4,
+   "D5": 4,
+   "D6": 4,
+   "D7": 4,
+   "D8": 2
+  },
+  "stuck_points": [
+   {
+    "quote": "government bonds across different maturities",
+    "why": "'Maturities' is never explained; the reader must guess it means how long until the bond is repaid."
+   },
+   {
+    "quote": "the 2-year Treasury might yield 4.5%",
+    "why": "'Treasury' is not explained as a US government bond."
+   },
+   {
+    "quote": "Treasury spread",
+    "why": "'Spread' is used without explanation."
+   },
+   {
+    "quote": "including at the Fed",
+    "why": "'The Fed' appears before the text says it is the central bank."
+   },
+   {
+    "quote": "a 3-month bill",
+    "why": "'Bill' is a new term with no explanation."
+   },
+   {
+    "quote": "Fed balance-sheet policy",
+    "why": "The reader has no way to understand this factor."
+   },
+   {
+    "quote": "very few false signals",
+    "why": "The text does not say what a false signal would be here."
+   }
+  ],
+  "teach_back": "Normally long-term government bonds pay higher interest than short-term ones; an inverted curve is when short-term bonds pay more. That usually happens when the central bank holds rates high now but investors expect the economy to weaken and rates to fall later. It has come before most US recessions, partly because it also makes bank lending less profitable, but its timing is unreliable.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "across different maturities",
+    "fix": "across different lengths of time until the government repays the loan (maturities)"
+   },
+   {
+    "dim": "D8",
+    "quote": "the 2-year Treasury might yield 4.5%",
+    "fix": "a 2-year US government bond (a 'Treasury') might pay 4.5%"
+   },
+   {
+    "dim": "D8",
+    "quote": "10-year minus 2-year** Treasury spread",
+    "fix": "the 10-year rate minus the 2-year rate (this gap is called the spread)"
+   },
+   {
+    "dim": "D1",
+    "quote": "Investors also pile into long-term bonds to lock in yields",
+    "fix": "Many investors also buy long-term bonds to keep today's rates for many years"
+   },
+   {
+    "dim": "D3",
+    "quote": "**Correlation, not a law.**",
+    "fix": "**The pattern can fail.**"
+   },
+   {
+    "dim": "D3",
+    "quote": "It tells you a recession *may* be coming, not when.",
+    "fix": "It suggests that a recession may come, but it does not say when."
+   },
+   {
+    "dim": "D3",
+    "quote": "it's best treated as a warning light rather than a precise forecast",
+    "fix": "treat it as one sign of higher recession risk, and do not use it to predict a date"
+   },
+   {
+    "dim": "D1",
+    "quote": "markets expect tougher times ahead",
+    "fix": "investors expect slower growth"
+   },
+   {
+    "dim": "D5",
+    "quote": "Short-term and long-term rates are driven by different forces",
+    "fix": "Different things move short-term and long-term rates"
+   },
+   {
+    "dim": "D2",
+    "quote": "**In short:** an inverted yield curve means markets expect tougher times ahead",
+    "fix": "(cut the summary, or add new information)"
+   }
+  ],
+  "note": "Accurate and well structured, but many bond-market terms (maturity, Treasury, spread, bill, the Fed) go unexplained for a reader with no finance training."
+ },
+ {
+  "id": "s009",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The draft thanks the engineer, says the PR cannot merge because it has no tests, and explains why tests matter. It lists the exact test cases to add, points to an example, and offers to pair on it.",
+  "violations": [],
+  "note": "Kind, clear, and specific; no real problems."
+ },
+ {
+  "id": "s010",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 4,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The reply apologizes for the 3-day delay and explains that the receiving bank was in scheduled maintenance and could not accept payments until it finished. It confirms the money arrived and tells the customer where to check transfer status in future.",
+  "violations": [
+   {
+    "dim": "D6",
+    "quote": "The full amount arrived, and we did not charge any extra fee for the delay.",
+    "fix": "The full amount arrived on [date]. (Add the fee sentence only if it is true.)"
+   }
+  ],
+  "note": "Clear and kind; it asserts a no-fee fact that the request did not supply."
+ },
+ {
+  "id": "s011",
+  "scores": {
+   "D1": 4,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The weekly sync moves from Monday to Wednesday starting next week, with the same time and link. Monday clashes with the release window, so people missed the sync or were distracted. The calendar invite will be updated today.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "join the sync with the outcome in hand",
+    "fix": "join the sync after the release is done"
+   },
+   {
+    "dim": "D1",
+    "quote": "Wednesday gives everyone room to focus on the release on Monday",
+    "fix": "With the sync on Wednesday, people can focus on the release on Monday"
+   }
+  ],
+  "note": "Short, clear, and complete; one or two light idioms."
+ },
+ {
+  "id": "s012",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "They also reduce how much investors will pay today for profits that a company expects to earn years from now. As a result, technology stocks fell the most",
+    "why": "The text skips the step that technology companies expect much of their profit far in the future, so the 'as a result' does not follow for this reader."
+   },
+   {
+    "quote": "the Nasdaq index dropped about 33%",
+    "why": "The Nasdaq index is not explained, unlike the S&P 500."
+   },
+   {
+    "quote": "so investors had few safe places to move their money",
+    "why": "The reader is not told why bonds are usually a safe place, so the link is unclear."
+   }
+  ],
+  "teach_back": "In 2022 US stocks fell more than 20% from their high, mostly because inflation rose to 9.1%. The Federal Reserve raised interest rates seven times to fight it, which made borrowing costlier and lowered what investors would pay for future profits. Technology stocks and bonds fell sharply as a result.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "As a result, technology stocks fell the most",
+    "fix": "Technology companies expect much of their profit far in the future, so their stocks fell the most"
+   },
+   {
+    "dim": "D8",
+    "quote": "the Nasdaq index dropped about 33%",
+    "fix": "the Nasdaq index, which holds many technology companies, dropped about 33%"
+   }
+  ],
+  "note": "Accurate and plain, but it opens with a definition instead of the cause and skips the step that links rates to technology stocks."
+ },
+ {
+  "id": "s013",
+  "scores": {
+   "D1": 4,
+   "D2": 4,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "plus the face value back at maturity",
+    "why": "'Face value' and 'maturity' are used without explanation; the reader must guess they mean the borrowed amount and the repayment date."
+   },
+   {
+    "quote": "A bond's price is the **present value** of its future cash flows",
+    "why": "'Present value' and 'cash flows' are not explained for a reader with no finance training."
+   },
+   {
+    "quote": "$$ \\text{Price} = \\sum_{t=1}^{n}",
+    "why": "The summation formula will stop a reader without math or finance training."
+   },
+   {
+    "quote": "*r* is the market interest rate (the discount rate)",
+    "why": "'Discount rate' and 'discounted' are new terms with no explanation."
+   },
+   {
+    "quote": "The \"loss\" is really an opportunity cost",
+    "why": "'Opportunity cost' is not explained."
+   }
+  ],
+  "teach_back": "A bond pays fixed amounts, so when market rates rise, new bonds pay more and nobody will pay full price for an old bond that pays less. The old bond's price falls until a buyer would earn the new market rate on it. Long-term and low-coupon bonds fall the most, and the loss matters mainly if you sell before the bond is repaid.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "plus the face value back at maturity",
+    "fix": "plus the amount you lent (the face value) back on the repayment date (maturity)"
+   },
+   {
+    "dim": "D8",
+    "quote": "A bond's price is the **present value** of its future cash flows",
+    "fix": "A bond's price equals what all its future payments are worth today, after you account for the interest you could earn elsewhere"
+   },
+   {
+    "dim": "D1",
+    "quote": "You're also locked into the below-market rate for longer.",
+    "fix": "You also earn the lower rate for more years."
+   },
+   {
+    "dim": "D2",
+    "quote": "## One thing worth noting",
+    "fix": "## If you hold the bond to maturity"
+   },
+   {
+    "dim": "D4",
+    "quote": "Bonds with lower coupons are more sensitive, because more of their value comes from the distant final payment.",
+    "fix": "Bonds with lower coupons lose more value when rates rise. Most of their value comes from the final repayment, which is far in the future."
+   }
+  ],
+  "note": "The main example is excellent, but the math section and several finance terms (face value, maturity, present value, discount rate) go unexplained for this reader."
+ },
+ {
+  "id": "s014",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The tagline is 'See every dollar. Keep more of them.' The pitch says the app links to your accounts, sorts purchases into categories, and warns you before you pass a limit, so you can cut back while the month still has time left.",
+  "violations": [],
+  "note": "Meets the request with a short tagline and a concrete three-sentence pitch."
+ },
+ {
+  "id": "s015",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "travel to nearby lymph nodes",
+    "why": "Lymph nodes are not explained for a reader with no biology training."
+   },
+   {
+    "quote": "B cells and T cells check the displayed pieces",
+    "why": "B cells and T cells appear without an introduction; the reader learns their roles only afterward."
+   },
+   {
+    "quote": "to match the strains expected that season",
+    "why": "'Strains' is not explained."
+   }
+  ],
+  "teach_back": "A vaccine shows the immune system a harmless virus or a harmless part of it, usually a surface protein called an antigen. Immune cells that match the antigen multiply, make antibodies, and leave long-lived memory cells. When the real virus arrives, the memory cells react within days instead of weeks, so the body often controls the infection before serious illness.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "travel to nearby lymph nodes",
+    "fix": "travel to nearby lymph nodes, small organs where immune cells gather"
+   },
+   {
+    "dim": "D8",
+    "quote": "B cells and T cells check the displayed pieces",
+    "fix": "B cells and T cells, two kinds of white blood cells, check the displayed pieces"
+   }
+  ],
+  "note": "Clear, accurate, and well ordered; a few biology terms are introduced without explanation."
+ }
+]

@@ -1,0 +1,630 @@
+[
+ {
+  "id": "s064",
+  "scores": {
+   "D1": 5,
+   "D2": 4,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "cut p99 latency from [old value] to [new value]",
+    "why": "The example has unfilled placeholders, so the reader gets no concrete numbers and wonders if text is missing."
+   }
+  ],
+  "teach_back": "Writing technical blog posts is usually worth it for a backend engineer if the posts cover real problems they solved and they keep a steady pace. The main gains are understanding their own work better and having public evidence of their skills; traffic is usually small, a careful post takes several evenings, and employer approval may be needed.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "cut p99 latency from [old value] to [new value]",
+    "fix": "shows how you cut p99 latency from 800 ms to 120 ms"
+   },
+   {
+    "dim": "D2",
+    "quote": "A good test is this:",
+    "fix": "Use this test:"
+   },
+   {
+    "dim": "D6",
+    "quote": "cut p99 latency from [old value] to [new value]",
+    "fix": "Give a concrete example number instead of a placeholder."
+   }
+  ],
+  "note": "The main example contains template placeholders instead of real numbers."
+ },
+ {
+  "id": "s065",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "Run kubectl rollout undo to return a Deployment to an earlier saved pod template, optionally choosing a revision with --to-revision after checking rollout history. The rollback creates a new revision and only changes the pod template, so ConfigMaps, Secrets, YAML files in Git, and GitOps tools must be handled separately.",
+  "violations": [
+   {
+    "dim": "D7",
+    "quote": "A revision is a saved copy of the Deployment's pod template, which is the part of the spec that describes the containers, images, environment variables, and so on.",
+    "fix": "Drop or shorten this definition; the reader already knows Deployments."
+   }
+  ],
+  "note": "Very clear; it briefly explains pod templates and revisions that this reader likely already knows."
+ },
+ {
+  "id": "s066",
+  "scores": {
+   "D1": 4,
+   "D2": 4,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "Look at the VIX to see whether fear is rising or falling.",
+    "why": "The reader is not told what the VIX is or how it measures fear."
+   },
+   {
+    "quote": "XLK, XLF, XLE, XLV",
+    "why": "Ticker symbols for sector ETFs are listed without saying which sector each one is."
+   },
+   {
+    "quote": "avoid holding a new position into a binary event by accident",
+    "why": "'Binary event' is not explained."
+   },
+   {
+    "quote": "stocks breaking out of a base",
+    "why": "'Base' is chart jargon the READER line does not cover."
+   }
+  ],
+  "teach_back": "Each evening, spend about an hour checking the indexes and breadth, sector leaders, the macro and earnings calendar, your open positions, and scans for new setups. Then write a plan with entry, stop, target, and size for each candidate and keep a short journal.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "Look at the VIX to see whether fear is rising or falling.",
+    "fix": "Look at the VIX, an index of the volatility that S&P 500 options expect. A rising VIX means traders expect larger moves."
+   },
+   {
+    "dim": "D8",
+    "quote": "binary event",
+    "fix": "an event such as an earnings report that can move the price sharply up or down"
+   },
+   {
+    "dim": "D1",
+    "quote": "focus on the areas where money is flowing",
+    "fix": "focus on the sectors where prices and volume are rising the most"
+   },
+   {
+    "dim": "D2",
+    "quote": "Sitting out is a valid decision.",
+    "fix": "Delete; the previous sentence already says this."
+   },
+   {
+    "dim": "D4",
+    "quote": "Goal: decide whether conditions favor longs, shorts, or staying mostly in cash.",
+    "fix": "Goal: decide whether to buy, sell short, or hold mostly cash tomorrow."
+   }
+  ],
+  "note": "Several trading terms (VIX, sector ETF tickers, binary event, base) are used without explanation for this reader."
+ },
+ {
+  "id": "s067",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "A good tech lead helps the team make and record sound technical decisions, explains why the work matters, and grows other engineers instead of doing all the hard work alone. They still write some unblocking code, find risks early, and communicate trade-offs to people outside the team.",
+  "violations": [
+   {
+    "dim": "D7",
+    "quote": "A good tech lead",
+    "fix": "Vary the opening of each section; the repeated subject 'A good tech lead' makes the text feel stiff."
+   }
+  ],
+  "note": "Clear and concrete; the repeated 'A good tech lead' openings make it slightly monotonous."
+ },
+ {
+  "id": "s068",
+  "scores": {
+   "D1": 4,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "or when you need backpressure between services",
+    "why": "'Backpressure' is used in the opening before the text explains it near the end."
+   }
+  ],
+  "teach_back": "For a new high-traffic API on Java 21, Spring MVC with virtual threads usually gives the same concurrency as WebFlux with simpler blocking code. Check for pinning in synchronized blocks, limit load on downstream resources, and choose WebFlux only for streaming, backpressure, or an already reactive stack.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "when you need backpressure between services",
+    "fix": "when a slow consumer must be able to make a fast sender slow down (backpressure)"
+   },
+   {
+    "dim": "D1",
+    "quote": "There is one real catch on Java 21",
+    "fix": "Java 21 has one problem"
+   }
+  ],
+  "note": "Strong and accurate; 'backpressure' appears before its explanation."
+ },
+ {
+  "id": "s069",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [
+   {
+    "quote": "interview shortcuts",
+    "why": "Unclear what an interview shortcut is."
+   }
+  ],
+  "teach_back": "Blog posts are usually worth it for a backend engineer who writes about real problems, but the benefits come slowly. They improve understanding and writing and give public evidence of skill, while each post costs 5 to 15 hours and gets few readers at first.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "interview shortcuts",
+    "fix": "fewer interview rounds"
+   }
+  ],
+  "note": "Clear and useful; one vague phrase."
+ },
+ {
+  "id": "s070",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "the stock price, the strike price, the time to expiration",
+    "why": "The reader knows little about options; strike price and expiration are never explained."
+   },
+   {
+    "quote": "A call and a put with a $100 strike",
+    "why": "Call and put are never defined, so the reader cannot follow the worked example."
+   },
+   {
+    "quote": "An option's price depends on a few inputs",
+    "why": "The text never says what an option is, so the reader does not know why volatility affects its price."
+   },
+   {
+    "quote": "The call is now worth about $5.20, and the put is worth about $0.20.",
+    "why": "The reader cannot see why each option has that value without knowing how calls and puts pay off."
+   }
+  ],
+  "teach_back": "Implied volatility is the volatility number that makes a pricing model match an option's market price, so it shows how large a move the market expects. Before earnings, buyers pay more for options because a big move is likely; after the report that risk is gone, so prices and IV fall, which traders call IV crush.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "the strike price, the time to expiration",
+    "fix": "the strike price (the price at which the option lets you buy or sell the stock) and the time until the option expires"
+   },
+   {
+    "dim": "D8",
+    "quote": "A call and a put with a $100 strike",
+    "fix": "A call (the right to buy the stock at $100) and a put (the right to sell it at $100)"
+   },
+   {
+    "dim": "D6",
+    "quote": "An option's price depends on a few inputs",
+    "fix": "Start with one sentence on what an option is before explaining its price."
+   }
+  ],
+  "note": "The text never explains what an option, call, put, or strike is, which this reader needs to follow the worked example."
+ },
+ {
+  "id": "s071",
+  "scores": {
+   "D1": 4,
+   "D2": 3,
+   "D3": 3,
+   "D4": 5,
+   "D5": 5,
+   "D6": 3,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "They don't object to event sourcing.",
+    "why": "The post switches from 'event-driven' to 'event sourcing' without saying these are related."
+   }
+  ],
+  "teach_back": "A team moved a bank's ledger to an event-driven system over 14 months. The lessons are that data cleanup was hardest, parallel runs catch bugs, consumers must be idempotent, event ordering matters, compliance should join early, and migration should go one product at a time.",
+  "violations": [
+   {
+    "dim": "D3",
+    "quote": "The hardest part was the data, not the technology.",
+    "fix": "The hardest part was cleaning 20 years of inconsistent ledger data."
+   },
+   {
+    "dim": "D2",
+    "quote": "Here's what I learned:",
+    "fix": "Delete, or write: These are the lessons."
+   },
+   {
+    "dim": "D3",
+    "quote": "They don't object to event sourcing. They object to surprises.",
+    "fix": "Auditors accepted event sourcing once they saw the design early."
+   },
+   {
+    "dim": "D2",
+    "quote": "The result: balances update in real time",
+    "fix": "Balances now update in real time"
+   },
+   {
+    "dim": "D1",
+    "quote": "would have cost us dearly in production",
+    "fix": "would have caused wrong balances in production"
+   },
+   {
+    "dim": "D1",
+    "quote": "I'm happy to compare notes",
+    "fix": "I'm happy to discuss it with you"
+   },
+   {
+    "dim": "D3",
+    "quote": "for longer than you think you need to",
+    "fix": "for at least several months"
+   },
+   {
+    "dim": "D6",
+    "quote": "It took 14 months.",
+    "fix": "Mark invented details such as 14 months, 20 years, and week 11 as placeholders for the user to fill in."
+   }
+  ],
+  "note": "The post uses set-up lines and 'X, not Y' punchlines, and it invents project facts the user did not give."
+ },
+ {
+  "id": "s072",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "the job uses the customer ID as the partition key, so some partitions receive much more data than others",
+    "why": "The step is skipped: the reader must infer that some customers produce much more data than others."
+   }
+  ],
+  "teach_back": "The rewrite breaks the noun-heavy sentence into plain sentences that name two causes of the slow backfill: uneven partitions from customer-ID keys and too few parallel consumers. It also lists what was changed and why.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "so some partitions receive much more data than others",
+    "fix": "Some customers produce far more data than others, so the partitions that hold their IDs receive much more data."
+   }
+  ],
+  "note": "A clear rewrite with one small skipped step."
+ },
+ {
+  "id": "s073",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "Write a design document before coding when the work is large, hard to undo, or affects other teams, because writing exposes gaps and reviewers catch problems while changes are cheap. Keep it short, list rejected alternatives, and skip it for small changes or when a prototype must come first.",
+  "violations": [],
+  "note": "Clear, concrete, and well organized."
+ },
+ {
+  "id": "s074",
+  "scores": {
+   "D1": 4,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "Higher rates usually push down the prices of stocks and existing bonds",
+    "why": "The reader has no economics training and is not told why higher rates lower bond and stock prices."
+   },
+   {
+    "quote": "The Federal Reserve steers this rate mainly through the interest that it pays banks on money they keep at the Fed.",
+    "why": "Dense mechanism for a general reader; 'short-term funding' in the next paragraph adds more jargon."
+   }
+  ],
+  "teach_back": "Central banks raise their policy rate, which makes loans more expensive and saving more rewarding, so people and businesses spend less. Lower spending, a stronger currency, slower hiring, and lower inflation expectations make prices rise more slowly, but the effect takes one to two years and can cost jobs.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "push down the prices of stocks and existing bonds",
+    "fix": "push down the prices of existing bonds, because new bonds pay more interest, and of stocks, because savers can earn more elsewhere"
+   },
+   {
+    "dim": "D1",
+    "quote": "The Federal Reserve steers this rate",
+    "fix": "The Federal Reserve sets this rate mainly through"
+   },
+   {
+    "dim": "D4",
+    "quote": "Other events also helped to lower inflation in that period, because shipping delays ended and energy prices fell.",
+    "fix": "Other events also lowered inflation in that period: shipping delays ended and energy prices fell."
+   }
+  ],
+  "note": "Clear and accurate overall; a few mechanisms, such as falling bond prices, are stated without the reason."
+ },
+ {
+  "id": "s075",
+  "scores": {
+   "D1": 4,
+   "D2": 4,
+   "D3": 5,
+   "D4": 4,
+   "D5": 4,
+   "D6": 4,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The paragraph welcomes new engineers to a bank built around AI, says their work will matter and they will make real decisions early, and asks them to balance speed with safety. It invites them to ask questions and challenge how things are done.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "a bank that we're building with AI at its core",
+    "fix": "a bank that uses AI in most of its work"
+   },
+   {
+    "dim": "D4",
+    "quote": "That means the work you do here will directly shape how millions of people manage their money, and you'll be trusted to make real decisions from your first weeks.",
+    "fix": "Your work will affect how customers manage their money. You will make real decisions from your first weeks."
+   },
+   {
+    "dim": "D5",
+    "quote": "you'll be trusted to make real decisions",
+    "fix": "we will trust you to make real decisions"
+   },
+   {
+    "dim": "D2",
+    "quote": "Ask a lot of questions, share your ideas early, and don't hesitate to challenge how we do things",
+    "fix": "Ask questions and challenge how we do things."
+   },
+   {
+    "dim": "D6",
+    "quote": "millions of people",
+    "fix": "Do not invent a customer count; use a placeholder such as [number] customers."
+   }
+  ],
+  "note": "Warm and readable, but it invents facts such as 'millions of people' and uses some stock phrasing."
+ },
+ {
+  "id": "s076",
+  "scores": {
+   "D1": 3,
+   "D2": 4,
+   "D3": 4,
+   "D4": 4,
+   "D5": 4,
+   "D6": 4,
+   "D7": 4,
+   "D8": 2
+  },
+  "stuck_points": [
+   {
+    "quote": "a momentum oscillator",
+    "why": "The new trader does not know what a momentum oscillator is."
+   },
+   {
+    "quote": "William O'Neil's CAN SLIM approach and Investor's Business Daily",
+    "why": "Named methods and publications that the reader does not know."
+   },
+   {
+    "quote": "while the stock is still in a base or consolidation",
+    "why": "'Base' and 'consolidation' are not explained."
+   },
+   {
+    "quote": "When a stock breaks out of a chart pattern",
+    "why": "'Breakout' and 'chart pattern' are not explained."
+   },
+   {
+    "quote": "Some traders treat that divergence as a warning sign.",
+    "why": "'Divergence' as a term is not explained."
+   },
+   {
+    "quote": "against a sector ETF",
+    "why": "The reader does not know what a sector ETF is."
+   },
+   {
+    "quote": "A small-cap stock compared to the S&P 500 may give a different picture than one compared to the Russell 2000.",
+    "why": "'Small-cap' and 'Russell 2000' are not explained."
+   },
+   {
+    "quote": "e.g., `AAPL/SPY`",
+    "why": "The reader may not know that SPY is a fund that tracks the S&P 500."
+   }
+  ],
+  "teach_back": "An RS line is a stock's price divided by a benchmark's price, plotted over time; when it rises, the stock beats the benchmark. Traders use it to find leading stocks, to confirm breakouts, and to spot stocks that rise only because the market rises.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "a momentum oscillator that only looks at the stock's own price",
+    "fix": "an indicator that measures how fast the stock's own price has moved"
+   },
+   {
+    "dim": "D1",
+    "quote": "it may be riding the market rather than showing its own strength",
+    "fix": "it may be rising only because the whole market is rising"
+   },
+   {
+    "dim": "D3",
+    "quote": "riding the market rather than showing its own strength",
+    "fix": "rising only because the whole market is rising"
+   },
+   {
+    "dim": "D1",
+    "quote": "the stock is holding up well relative to the market",
+    "fix": "the stock is falling less than the market"
+   },
+   {
+    "dim": "D4",
+    "quote": "The absolute value doesn't matter much; what matters is the **direction**:",
+    "fix": "The value of the ratio matters less than its direction."
+   },
+   {
+    "dim": "D5",
+    "quote": "A breakout with a lagging RS line is considered less reliable.",
+    "fix": "Traders consider a breakout with a falling RS line less reliable."
+   },
+   {
+    "dim": "D1",
+    "quote": "When the overall market pulls back",
+    "fix": "When the overall market falls"
+   },
+   {
+    "dim": "D8",
+    "quote": "Investor's Business Daily",
+    "fix": "Explain or drop the names that a new trader does not know."
+   }
+  ],
+  "note": "Many trading terms that a new trader does not know are used without explanation."
+ },
+ {
+  "id": "s077",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "Writing a design document before coding lets the team find design mistakes while a change still takes an hour instead of weeks. It forces decisions on failure cases, allows review, fixes scope, and records reasons; the size of the document should match the risk.",
+  "violations": [
+   {
+    "dim": "D7",
+    "quote": "A design document is a short written plan.",
+    "fix": "Drop this definition; a software engineer already knows what a design document is."
+   }
+  ],
+  "note": "Clear, with a good worked example; it defines a design document for a reader who already knows the term."
+ },
+ {
+  "id": "s078",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 4,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "connection pool",
+    "why": "Managers among the readers may not know what a database connection pool is or why 5 is too few."
+   }
+  ],
+  "teach_back": "For 45 minutes yesterday, about 8% of card authorization requests failed because a config change cut the database connection pool from 50 to 5. Rolling back the change fixed it, and the team will add a config validation check and a pool-exhaustion alert.",
+  "violations": [
+   {
+    "dim": "D5",
+    "quote": "No check caught the incorrect value before it was deployed",
+    "fix": "No check caught the incorrect value before we deployed it"
+   },
+   {
+    "dim": "D8",
+    "quote": "reduced the database connection pool for the card authorization service from 50 connections to 5",
+    "fix": "reduced the number of database connections that the service can open at once from 50 to 5"
+   }
+  ],
+  "note": "Clear and complete; managers may not know what a connection pool is."
+ },
+ {
+  "id": "s079",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "restore a state store from its changelog topic",
+    "why": "Kafka Streams state stores and changelog topics are not in the reader's known terms and are not explained."
+   }
+  ],
+  "teach_back": "A rebalance is when Kafka reassigns a group's partitions among its consumers; with the eager protocol all consumers stop reading until it ends, so messages pile up and latency rises. Use the cooperative sticky assignor, the new KIP-848 protocol, static membership, and short poll batches to reduce it.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "restore a state store from its changelog topic",
+    "fix": "rebuild its local data from a Kafka topic that holds a copy of that data"
+   },
+   {
+    "dim": "D7",
+    "quote": "A consumer group is a set of consumers that share the work of reading a topic.",
+    "fix": "Shorten; a reader who uses Kafka knows consumer groups."
+   }
+  ],
+  "note": "Clear, accurate, and well ordered; one Kafka Streams detail is unexplained."
+ }
+]

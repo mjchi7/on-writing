@@ -1,0 +1,614 @@
+[
+ {
+  "id": "s080",
+  "scores": {
+   "D1": 4,
+   "D2": 4,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The memo asks the manager for two weeks of full-team time to fix the riskiest debt in the payment service. It backs the request with incident counts, slower delivery and outdated dependencies, lists a short set of fixes, states the roadmap cost, and promises progress updates and metrics.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "building it on the current foundation",
+    "fix": "building it on the current code"
+   },
+   {
+    "dim": "D1",
+    "quote": "A few tips for making it land:",
+    "fix": "A few tips to make the memo more persuasive:"
+   },
+   {
+    "dim": "D4",
+    "quote": "The goal is to reduce incident risk, speed up future feature work, and lower our compliance exposure.",
+    "fix": "The goal is to reduce incidents and compliance risk. It will also make later feature work faster."
+   },
+   {
+    "dim": "D2",
+    "quote": "**Lead with numbers.** Incident counts, hours lost, and delivery delays persuade far more than \"the code is messy.\"",
+    "fix": "Start with numbers such as incident counts, hours lost and delivery delays, because they persuade a manager."
+   }
+  ],
+  "note": "A clear, well-structured memo; only a few idioms such as 'making it land' and 'foundation'."
+ },
+ {
+  "id": "s081",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The author moved a bank ledger from nightly batches to events and lists five lessons: design events first, make consumers idempotent, run old and new ledgers in parallel, support event replay, and involve auditors early. Reconciliation between ledgers was the hardest part.",
+  "violations": [],
+  "note": "Plain and correct, but less 'punchy' than the user asked, and it relies on many placeholders."
+ },
+ {
+  "id": "s082",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 4,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The tagline is 'Know where every dollar went.' The pitch says the app sorts each card purchase into a category, shows daily spending against the monthly budget each evening, and warns before a category goes over its limit.",
+  "violations": [
+   {
+    "dim": "D4",
+    "quote": "Connect your bank card once, and the app sorts each purchase into a category, such as groceries, rent, or takeout, as soon as you pay.",
+    "fix": "Connect your bank card once. The app then sorts each purchase into a category, such as groceries or rent, as soon as you pay."
+   }
+  ],
+  "note": "The tagline is clear but only moderately catchy, and the first pitch sentence carries an inserted list."
+ },
+ {
+  "id": "s083",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "PostgreSQL's `SERIALIZABLE` level detects some conflicts for you and makes the transaction fail",
+    "why": "The last caveat brings in isolation levels with no explanation of what SERIALIZABLE does or how it relates to the two lock types."
+   }
+  ],
+  "teach_back": "Pessimistic locking locks a row when it is read, so other writers wait; optimistic locking reads without a lock and rejects a write if a version number changed. Use pessimistic locking when conflicts are frequent or retries are costly, and optimistic locking when conflicts are rare or the read-to-write time is long.",
+  "violations": [
+   {
+    "dim": "D4",
+    "quote": "No row locks held between read and write, so no deadlocks from this pattern",
+    "fix": "No. The pattern holds no row locks between the read and the write."
+   },
+   {
+    "dim": "D8",
+    "quote": "The isolation level matters as well. For example, PostgreSQL's `SERIALIZABLE` level detects some conflicts for you",
+    "fix": "Explain in one sentence what an isolation level is before the example."
+   }
+  ],
+  "note": "Very clear and complete; only the final caveat on isolation levels arrives without explanation."
+ },
+ {
+  "id": "s084",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 4,
+   "D6": 5,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The memo asks the manager for two weeks in which the team works only on payment-service debt. It gives evidence of incidents and slow changes, lists specific fixes, states the expected results and the feature delay, and asks for approval by a date.",
+  "violations": [
+   {
+    "dim": "D7",
+    "quote": "Technical debt is code that works today but makes each new change slower and riskier.",
+    "fix": "Remove the definition; the manager already knows the term."
+   },
+   {
+    "dim": "D5",
+    "quote": "Each change will go through the normal review and release process.",
+    "fix": "We will send each change through the normal review and release process."
+   }
+  ],
+  "note": "Clear and persuasive; the definition of technical debt is unnecessary for this manager."
+ },
+ {
+  "id": "s085",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "Kafka consumers also pull events, so the broker never pushes more than a consumer asks for.",
+    "why": "The term 'broker' is never explained, and Kafka is only named earlier as a disk buffer."
+   },
+   {
+    "quote": "The problem is a gap that lasts",
+    "why": "'Gap' is not defined; the reader must guess it means the difference between the producer rate and the consumer rate."
+   }
+  ],
+  "teach_back": "Backpressure happens when a stage receives data faster than it can process it, and also names the ways the slow stage makes the fast stage send less. If you ignore it, buffers grow until the process runs out of memory, drops data, or falls so far behind that old events are deleted. Systems handle it by blocking the producer, letting the consumer pull data, dropping data on purpose, or adding capacity.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "so the broker never pushes more than a consumer asks for",
+    "fix": "so the Kafka server that stores the events never sends more than a consumer asks for"
+   },
+   {
+    "dim": "D8",
+    "quote": "The problem is a gap that lasts, or a burst that is larger than the buffer.",
+    "fix": "The problem starts when the producer stays faster than the consumer for a long time, or when a burst is larger than the buffer."
+   },
+   {
+    "dim": "D4",
+    "quote": "This keeps memory use fixed and loses no data. The cost is that the producer slows down too, so the slowdown moves to the stage before it.",
+    "fix": "This keeps memory use fixed and loses no data. However, the producer slows down too, and then the stage before it must wait."
+   }
+  ],
+  "note": "Thorough and accurate with good numbers; a few undefined terms such as 'broker' and 'gap'."
+ },
+ {
+  "id": "s086",
+  "scores": {
+   "D1": 4,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "The yield is the yearly interest rate that a buyer of the bond earns at today's market price.",
+    "why": "The reader does not know that bonds are resold at changing prices, so 'today's market price' is unclear."
+   },
+   {
+    "quote": "That buying raises the price of long-term bonds and lowers their yield.",
+    "why": "The text never explains why a higher price means a lower yield, so the key step of the mechanism is missing."
+   }
+  ],
+  "teach_back": "An inverted yield curve is when short-term government bonds pay more than long-term ones. It appears when the central bank holds rates high and investors expect a slowdown that will force rate cuts later. In the US it came before most recessions since the 1970s, but the sample is small, the timing is wide, and the 2022 to 2024 inversion has not been followed by a recession.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "That buying raises the price of long-term bonds and lowers their yield.",
+    "fix": "The bond pays a fixed amount of interest, so when buyers pay a higher price, the interest is a smaller share of what they paid. That means a lower yield."
+   },
+   {
+    "dim": "D1",
+    "quote": "Lenders want extra pay to lock up their money for a longer time",
+    "fix": "Lenders want a higher rate when they lend their money for a longer time"
+   }
+  ],
+  "note": "Clear overall, but it skips the inverse link between bond price and yield, which the mechanism depends on."
+ },
+ {
+  "id": "s087",
+  "scores": {
+   "D1": 5,
+   "D2": 4,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "but adding it after launch means changes to every client and every payment flow",
+    "why": "A reader with no backend background may not know that 'client' means the apps that call the API."
+   },
+   {
+    "quote": "If our payment API is not idempotent",
+    "why": "The term is used one sentence before it is defined."
+   }
+  ],
+  "teach_back": "If a payment request is sent twice, for example after a lost connection, a non-idempotent API charges the customer twice. An idempotency key lets the server recognize a repeat and return the first result. Building this in early is cheap and avoids refunds, chargeback fees and lost trust.",
+  "violations": [
+   {
+    "dim": "D2",
+    "quote": "Worse, the customer learns that our checkout can take their money twice.",
+    "fix": "The customer also loses trust in our checkout, because it charged them twice."
+   },
+   {
+    "dim": "D8",
+    "quote": "changes to every client and every payment flow",
+    "fix": "changes to every app that sends payments, and to every payment flow"
+   }
+  ],
+  "note": "A strong concrete scenario; small issues are the dramatic 'Worse,' line and the unexplained word 'client'."
+ },
+ {
+  "id": "s088",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "S = k ln W",
+    "why": "'ln' is not explained, and a reader with some high-school science may not know the natural logarithm."
+   },
+   {
+    "quote": "oil and water separate into two layers, which looks more ordered, but the total entropy still rises",
+    "why": "The text gives no reason why the entropy rises, so the reader cannot follow the claim."
+   }
+  ],
+  "teach_back": "Entropy counts how many arrangements of a system's tiny parts produce the same visible state. States with more arrangements are far more likely, so isolated systems move toward high entropy, which is the second law. That is why ink spreads, coffee cools and heat flows from hot to cold.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "Ludwig Boltzmann connected the two definitions with the formula S = k ln W.",
+    "fix": "Boltzmann showed that entropy grows with the logarithm of the number of microstates: S = k ln W, where ln is the natural logarithm."
+   },
+   {
+    "dim": "D8",
+    "quote": "For example, oil and water separate into two layers, which looks more ordered, but the total entropy still rises.",
+    "fix": "Give the reason in one sentence, or use an example that the text can explain."
+   }
+  ],
+  "note": "Excellent coin example and clear structure; the Boltzmann formula and the oil-and-water caveat are left unexplained."
+ },
+ {
+  "id": "s089",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "many traders would take this as a sign to sell or to tighten a stop-loss",
+    "why": "'Stop-loss' is trading jargon that the reader does not know."
+   },
+   {
+    "quote": "such as volume or support and resistance levels",
+    "why": "'Support and resistance levels' is unexplained jargon."
+   },
+   {
+    "quote": "the recent gain in momentum is larger than the average gain",
+    "why": "'Momentum' is never defined, so this explanation of the crossover is hard to follow."
+   }
+  ],
+  "teach_back": "MACD is the fast 12-period EMA minus the slow 26-period EMA; its sign shows trend direction and its size shows trend strength. The signal line is a 9-period EMA of MACD, and crossings of the two lines are read as buy or sell signals, with the histogram showing the gap between them. MACD lags price and gives many false signals in sideways markets.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "tighten a stop-loss",
+    "fix": "move up the price at which an automatic sell order triggers (a stop-loss)"
+   },
+   {
+    "dim": "D8",
+    "quote": "support and resistance levels",
+    "fix": "price levels where the price has often stopped falling or rising before"
+   },
+   {
+    "dim": "D4",
+    "quote": "When the MACD line crosses above the signal line, the recent gain in momentum is larger than the average gain.",
+    "fix": "When the MACD line crosses above the signal line, the gap between the EMAs is growing faster than it did on average over recent periods."
+   }
+  ],
+  "note": "Clear core explanation and good worked example, but several trading terms such as 'stop-loss' and 'momentum' are not explained."
+ },
+ {
+  "id": "s090",
+  "scores": {
+   "D1": 2,
+   "D2": 3,
+   "D3": 5,
+   "D4": 3,
+   "D5": 4,
+   "D6": 4,
+   "D7": 3,
+   "D8": 2
+  },
+  "stuck_points": [
+   {
+    "quote": "antigens, distinctive molecular features",
+    "why": "'Molecular features' is abstract for a reader with no biology training."
+   },
+   {
+    "quote": "specialized immune cells called *antigen-presenting cells* (like dendritic cells)",
+    "why": "Names two cell types without explaining them."
+   },
+   {
+    "quote": "carry it to the lymph nodes",
+    "why": "Lymph nodes are never explained."
+   },
+   {
+    "quote": "only the few whose receptors happen to match",
+    "why": "'Receptors' is never explained."
+   },
+   {
+    "quote": "B cells turn into plasma cells",
+    "why": "'Plasma cells' is new jargon with no explanation."
+   },
+   {
+    "quote": "can't replicate",
+    "why": "'Replicate' is unexplained; the reader may not know it means to copy itself."
+   },
+   {
+    "quote": "Killer (cytotoxic) T cells",
+    "why": "'Cytotoxic' adds jargon without help."
+   }
+  ],
+  "teach_back": "A vaccine shows the immune system a harmless version or piece of a virus. Matching B and T cells multiply, B cells make antibodies, and some cells stay as memory cells. When the real virus arrives, memory cells respond in days instead of weeks.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "giving your immune system a safe preview of a virus",
+    "fix": "showing your immune system a harmless piece or version of a virus"
+   },
+   {
+    "dim": "D1",
+    "quote": "**Building an army.**",
+    "fix": "The matching cells multiply."
+   },
+   {
+    "dim": "D2",
+    "quote": "These are the real payoff of vaccination.",
+    "fix": "These memory cells give the long-term protection."
+   },
+   {
+    "dim": "D1",
+    "quote": "a vaccine shows your immune system a \"wanted poster\" of a virus",
+    "fix": "a vaccine shows your immune system a harmless part of a virus"
+   },
+   {
+    "dim": "D2",
+    "quote": "**In short:** a vaccine shows your immune system",
+    "fix": "Remove the closing summary, which repeats the text."
+   },
+   {
+    "dim": "D1",
+    "quote": "ramping them up takes one to two weeks",
+    "fix": "multiplying them takes one to two weeks"
+   },
+   {
+    "dim": "D4",
+    "quote": "Without vaccination, your immune system has to start from scratch: finding the right cells and ramping them up takes one to two weeks, during which the virus can multiply and make you sick.",
+    "fix": "Without a vaccine, the immune system needs one to two weeks to find and multiply the right cells. During that time, the virus can multiply and make you sick."
+   },
+   {
+    "dim": "D8",
+    "quote": "carry it to the lymph nodes",
+    "fix": "carry it to the lymph nodes, small organs where immune cells meet"
+   }
+  ],
+  "note": "Accurate but full of metaphors and unexplained biology terms such as lymph nodes, receptors and plasma cells."
+ },
+ {
+  "id": "s091",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "Some systems add a second source of delay. The app records each transaction as an event, and a separate job reads those events and recalculates the balance.",
+    "why": "'Event' and 'job' are not explained for a reader with no backend background, and the text does not say whether this app works this way."
+   },
+   {
+    "quote": "They also make the app fail more often, because one slow or broken server then blocks every user.",
+    "why": "The step from 'all copies must agree' to 'one broken server blocks every user' is skipped."
+   }
+  ],
+  "teach_back": "The app reads the balance from copies of the main database, and a copy can be a few seconds behind, so the screen briefly shows an old balance. Engineers accept this because it keeps the app fast and available, while the payment step checks the real balance. The team can hide the lag, for example by sending a user's reads to the main database right after their own change.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "The app records each transaction as an event, and a separate job reads those events",
+    "fix": "In some systems, a separate program reads a list of transactions and recalculates the balance from it."
+   },
+   {
+    "dim": "D4",
+    "quote": "Read your own writes: after a user makes a change, send that user's reads to the main database for a few seconds",
+    "fix": "Split the name from the description, or give the description its own column."
+   }
+  ],
+  "note": "A clear explanation with a strong example; the second delay source and the availability argument skip small steps."
+ },
+ {
+  "id": "s092",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "With a vaccine, memory cells already exist in large numbers.",
+    "why": "Earlier the text says only 'a smaller group remains as memory cells', so 'large numbers' seems to contradict it."
+   }
+  ],
+  "teach_back": "A vaccine puts a virus antigen into the body in a harmless form. B and T cells that fit the antigen multiply, make antibodies, and leave memory cells behind. When the real virus arrives, the memory cells respond within days, so the illness is stopped early or is milder.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "memory cells already exist in large numbers",
+    "fix": "memory cells already exist in much larger numbers than before the vaccine"
+   }
+  ],
+  "note": "Plain and well explained, with terms defined; one small inconsistency about how many memory cells remain."
+ },
+ {
+  "id": "s093",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "Higher rates make future company profits worth less today",
+    "why": "The reader who invests a little may not see why higher rates lower the value of future profits."
+   }
+  ],
+  "teach_back": "Stocks fell in 2022 because inflation hit a 40-year high and the Fed raised rates quickly from near zero to above 4%. Higher rates lowered what investors would pay for stocks, especially growth and tech stocks. Bonds fell too, and recession fears, a strong dollar and the crypto collapse added to the selling.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "Higher rates make future company profits worth less today, so investors paid less for stocks.",
+    "fix": "When rates rise, investors can earn more from safe bonds, so they pay less for profits that companies will earn years from now."
+   }
+  ],
+  "note": "Accurate and concise; one causal step about rates and stock values is compressed."
+ },
+ {
+  "id": "s094",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "A Bloom filter is a bit array with k hash functions that says whether an item is definitely not in a set or probably in it. It uses little memory, about 9.6 bits per item for a 1% false positive rate. Use it to skip slow lookups for missing items, but not when you need exact answers, deletes, or the items themselves.",
+  "violations": [],
+  "note": "Clear, correct and well ordered, with a good worked example and sizing math."
+ },
+ {
+  "id": "s095",
+  "scores": {
+   "D1": 3,
+   "D2": 3,
+   "D3": 2,
+   "D4": 4,
+   "D5": 4,
+   "D6": 4,
+   "D7": 3,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "avoid owning critical-path work",
+    "why": "'Critical-path work' is not explained."
+   },
+   {
+    "quote": "**Multiplying the team**",
+    "why": "The heading is a metaphor; the reader must guess what it means."
+   }
+  ],
+  "teach_back": "A good tech lead combines technical judgment with making the team more effective. They delegate, mentor, communicate in both directions, make and explain decisions, and own outcomes. Common failures are staying the best individual coder, losing touch with code, deciding everything personally, and avoiding conflict.",
+  "violations": [
+   {
+    "dim": "D3",
+    "quote": "Delegates meaningful work**, including interesting and challenging problems, not just the leftovers.",
+    "fix": "Delegates interesting and challenging problems as well as routine work."
+   },
+   {
+    "dim": "D3",
+    "quote": "help people develop their judgment rather than just handing them answers",
+    "fix": "help people develop their own judgment"
+   },
+   {
+    "dim": "D3",
+    "quote": "they focus on fixing it and learning from it, not on blame",
+    "fix": "they focus on fixing it and learning from it"
+   },
+   {
+    "dim": "D3",
+    "quote": "A good tech lead is measured less by the code they write and more by what the team accomplishes.",
+    "fix": "A good tech lead is judged mainly by what the team accomplishes."
+   },
+   {
+    "dim": "D3",
+    "quote": "even with incomplete information, rather than letting debates drag on",
+    "fix": "even with incomplete information, so that debates end in time"
+   },
+   {
+    "dim": "D1",
+    "quote": "The role sits between engineering and leadership",
+    "fix": "The role includes both engineering work and leadership work"
+   },
+   {
+    "dim": "D1",
+    "quote": "which erodes technical credibility and judgment",
+    "fix": "which weakens technical credibility and judgment"
+   },
+   {
+    "dim": "D2",
+    "quote": "## In short",
+    "fix": "Remove the closing summary, which repeats the earlier sections."
+   },
+   {
+    "dim": "D1",
+    "quote": "shielding the team from unnecessary interruptions",
+    "fix": "keeping unnecessary interruptions away from the team"
+   },
+   {
+    "dim": "D4",
+    "quote": "**Stays hands-on enough to stay credible**, reviewing code, writing some of it, and understanding the system's real pain points.",
+    "fix": "Stays hands-on: reviews code, writes some code, and knows where the system causes problems."
+   }
+  ],
+  "note": "Generic bolded-fragment lists with many 'not X but Y' contrasts, metaphors and a repetitive closing summary."
+ }
+]

@@ -1,0 +1,603 @@
+[
+ {
+  "id": "s032",
+  "scores": {
+   "D1": 5,
+   "D2": 4,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "At many banks, systems such as fraud checks and mobile apps get payment data hours late because a nightly batch job copies it. In event-driven architecture, each service publishes a short message (an event) the moment something happens, and other services receive and act on it right away. The post will explain how this works and how a bank can adopt it safely.",
+  "violations": [
+   {
+    "dim": "D2",
+    "quote": "At many banks, they don't.",
+    "fix": "At many banks, these systems receive the payment hours later."
+   }
+  ],
+  "note": "A clear, concrete intro; only one short sentence reads as a set-up for effect."
+ },
+ {
+  "id": "s033",
+  "scores": {
+   "D1": 3,
+   "D2": 3,
+   "D3": 5,
+   "D4": 4,
+   "D5": 4,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "The key is that *n* is an exponent, so time has an outsized effect.",
+    "why": "A reader with no finance or math training may not know what an exponent does, so the reason time matters is not shown."
+   },
+   {
+    "quote": "r is the annual rate",
+    "why": "The text does not say that r is a decimal (0.07, not 7), so the reader cannot use the formula."
+   },
+   {
+    "quote": "assuming 7% annual returns",
+    "why": "The text moves from interest to investment returns without saying that the same idea applies to stock returns."
+   },
+   {
+    "quote": "Time in the market matters more than the size of early contributions.",
+    "why": "'Time in the market' is investor jargon that the text never explains."
+   },
+   {
+    "quote": "Compounding only works if dividends and interest stay invested.",
+    "why": "'Dividends' is never explained for this reader."
+   }
+  ],
+  "teach_back": "Compound interest pays interest on your original money and on the interest already earned, so growth speeds up over time. Because of this, money invested early grows much more than money invested later; someone who invests for 10 years from age 25 can end with more than someone who invests three times as much from 35. Money roughly doubles every 72 divided by the rate years.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "Your gains start generating their own gains.",
+    "fix": "Each year, you also earn interest on the interest from earlier years."
+   },
+   {
+    "dim": "D1",
+    "quote": "Over decades it becomes enormous",
+    "fix": "After 30 years, the compound total is more than twice the simple total."
+   },
+   {
+    "dim": "D1",
+    "quote": "so time has an outsized effect",
+    "fix": "so each extra year multiplies the total again"
+   },
+   {
+    "dim": "D1",
+    "quote": "can eat a large share of your final balance",
+    "fix": "can reduce your final balance by a large share"
+   },
+   {
+    "dim": "D1",
+    "quote": "**time is the most powerful ingredient**, and it's the one you can't get back",
+    "fix": "The number of years you stay invested has the largest effect on the result."
+   },
+   {
+    "dim": "D2",
+    "quote": "The bottom line:",
+    "fix": "Delete the closing line; it repeats the section on starting early."
+   },
+   {
+    "dim": "D8",
+    "quote": "Time in the market matters more than the size of early contributions.",
+    "fix": "The number of years your money stays invested matters more than the size of your first contributions."
+   },
+   {
+    "dim": "D8",
+    "quote": "r is the annual rate",
+    "fix": "r is the annual rate as a decimal, for example 0.07 for 7%"
+   }
+  ],
+  "note": "Correct and useful, but decorative phrases and a slogan ending add noise, and a few finance terms (dividends, time in the market, exponent) go unexplained for a reader with no training."
+ },
+ {
+  "id": "s034",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 4,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The rewrite says in plain words that the platform team built a new deployment process, that teams can ship faster, and that compliance checks still apply. The notes explain that empty buzzwords were removed, the long sentence was split, and a real number would make the claim stronger.",
+  "violations": [
+   {
+    "dim": "D6",
+    "quote": "Product teams can now ship features faster and with less manual work.",
+    "fix": "Product teams can now ship features faster. (Add 'with less manual work' only if the author confirms it.)"
+   }
+  ],
+  "note": "The rewrite adds 'less manual work', a claim the original does not make."
+ },
+ {
+  "id": "s035",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "INSERT INTO outbox (id, aggregate_id, event_type, payload, created_at)",
+    "why": "The column name 'aggregate_id' is never explained; the reader must guess that it holds the order ID."
+   }
+  ],
+  "teach_back": "A service often must save data and publish an event, but the database and broker cannot share one transaction, so a crash can lose or fake an event. The outbox pattern writes the event into an outbox table in the same transaction as the data, and a relay later publishes it to the broker by polling or by reading the transaction log. Consumers must handle duplicates, and teams must handle ordering, table cleanup, and a short delay.",
+  "violations": [
+   {
+    "dim": "D7",
+    "quote": "A database transaction is a group of changes that the database applies all together or not at all.",
+    "fix": "Delete this sentence; the reader already knows databases."
+   },
+   {
+    "dim": "D8",
+    "quote": "aggregate_id",
+    "fix": "order_id (or add: 'aggregate_id holds the ID of the order that the event is about')"
+   }
+  ],
+  "note": "Clear and complete; it briefly explains a database transaction to a reader who already knows databases and leaves one column name unexplained."
+ },
+ {
+  "id": "s036",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "every event schema change needs an upcaster or a versioned handler",
+    "why": "'Upcaster' is never explained."
+   },
+   {
+    "quote": "Options are an audit table that triggers fill",
+    "why": "The reader must reread to see that 'triggers' means database triggers that fill the table, not a verb."
+   },
+   {
+    "quote": "temporal tables in SQL Server, MariaDB, or with a PostgreSQL extension",
+    "why": "'Temporal tables' are not explained."
+   },
+   {
+    "quote": "You can also add the transactional outbox pattern",
+    "why": "The outbox pattern is named but not explained."
+   }
+  ],
+  "teach_back": "For most small teams, a normal CRUD design that stores current state is the better choice because it is simpler and widely supported. Event sourcing stores every change as an event and rebuilds state by replaying events, which gives full history but makes queries, schema changes, and consistency harder. Use it only for parts of a system where the business truly needs full history.",
+  "violations": [
+   {
+    "dim": "D4",
+    "quote": "Options are an audit table that triggers fill, or temporal tables",
+    "fix": "One option is an audit table that database triggers fill on every change. Another option is temporal tables, which keep old row versions automatically."
+   },
+   {
+    "dim": "D8",
+    "quote": "needs an upcaster or a versioned handler",
+    "fix": "needs code that converts old events to the new shape (an upcaster) or a handler for each version"
+   },
+   {
+    "dim": "D8",
+    "quote": "You can also add the transactional outbox pattern to publish events to other services",
+    "fix": "You can also write events to an 'outbox' table in the same transaction and publish them to other services from there"
+   }
+  ],
+  "note": "Strong answer with the recommendation first, but a few terms (upcaster, temporal tables, outbox pattern) are dropped in without explanation."
+ },
+ {
+  "id": "s037",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "In one step, it can add 4 pods or double the current count",
+    "why": "'One step' is not defined; the reader does not know how long a step is (one 15-second check)."
+   },
+   {
+    "quote": "the HPA reads pod usage from the Metrics API",
+    "why": "The Metrics API is named without a short explanation of what it is, though the next sentence partly helps."
+   }
+  ],
+  "teach_back": "The HPA checks a metric such as CPU every 15 seconds and sets replicas to ceil(current replicas x current value / target). Extra rules smooth the result: a 10% tolerance, min and max limits, a 5-minute window before scaling down, and caution with pods that are not ready. CPU scaling depends on CPU requests, and new pods may need the Cluster Autoscaler to add nodes.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "In one step, it can add 4 pods or double the current count",
+    "fix": "In each 15-second period, it can add 4 pods or double the current count"
+   }
+  ],
+  "note": "Very clear with a worked formula; only the length of a scale-up 'step' is left vague."
+ },
+ {
+  "id": "s038",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "Here is the problem and the fix in Python:",
+    "why": "The code shows only the fix; the reader does not see the version without the lock."
+   },
+   {
+    "quote": "for t in threads:\n    t.join()",
+    "why": "A beginner does not know what start() and join() do; the text never says."
+   }
+  ],
+  "teach_back": "A process is a running program with its own memory; a thread runs inside a process and shares its memory with the other threads. Threads are cheaper and share data quickly, but two threads that change the same data can lose updates (a race condition), which a lock prevents. Processes are isolated, so one crash usually does not affect others.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "Here is the problem and the fix in Python:",
+    "fix": "Here is the fix in Python. Without the 'with lock' line, the final count can be lower than 400000."
+   }
+  ],
+  "note": "Clear beginner explanation; the code example leaves start/join unexplained and shows only the fixed version."
+ },
+ {
+  "id": "s039",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "First name what 'stuck' means for you, because no promotion, boredom, a bad team, low pay, and burnout need different fixes. Then learn the main paths after senior (staff, manager, specialist, new domain), find out what your company rewards, test the market, and try a one-to-three-month experiment before a big change.",
+  "violations": [
+   {
+    "dim": "D4",
+    "quote": "Enjoy helping people grow and from fixing team problems",
+    "fix": "Enjoy helping people grow and fixing team problems"
+   }
+  ],
+  "note": "Practical and well ordered; one grammar slip in the table and a slightly list-heavy layout."
+ },
+ {
+  "id": "s040",
+  "scores": {
+   "D1": 3,
+   "D2": 4,
+   "D3": 5,
+   "D4": 3,
+   "D5": 4,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "using the configured assignor",
+    "why": "'Assignor' is used without explanation."
+   },
+   {
+    "quote": "With the classic **eager** protocol",
+    "why": "'Eager' is named but only explained by the steps that follow; the reader must infer it."
+   },
+   {
+    "quote": "missed heartbeats past `session.timeout.ms`",
+    "why": "Heartbeats are not explained for this reader."
+   },
+   {
+    "quote": "Long GC pauses can cause missed heartbeats",
+    "why": "'GC' is an unexplained acronym."
+   },
+   {
+    "quote": "a state store may need restoring from a changelog topic",
+    "why": "State store and changelog topic are Kafka Streams terms the reader may not know."
+   },
+   {
+    "quote": "KIP-848, `group.protocol=consumer`, GA in Kafka 4.0",
+    "why": "KIP and GA are unexplained acronyms."
+   }
+  ],
+  "teach_back": "A rebalance happens when consumers join or leave a group or partitions change, and Kafka must reassign partitions. With the older eager protocol, every consumer gives up all partitions and waits for the whole group to rejoin, so consumption stops; slow members, repeated rebalances, warm-up, and reprocessing make the pause longer. Cooperative rebalancing, static membership, and tuned timeouts reduce the impact.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "Stop-the-world pauses",
+    "fix": "Pauses in which the whole group stops consuming"
+   },
+   {
+    "dim": "D1",
+    "quote": "so one sluggish consumer stalls the whole group",
+    "fix": "so the slowest consumer decides how long the whole group waits"
+   },
+   {
+    "dim": "D1",
+    "quote": "so the coordinator kicks it out",
+    "fix": "so the coordinator removes it from the group"
+   },
+   {
+    "dim": "D1",
+    "quote": "so that brief hiccups don't cause evictions",
+    "fix": "so that short delays don't cause evictions"
+   },
+   {
+    "dim": "D1",
+    "quote": "throughput stays depressed for a while",
+    "fix": "throughput stays lower for a while"
+   },
+   {
+    "dim": "D6",
+    "quote": "the default `StickyAssignor` in older clients",
+    "fix": "the `StickyAssignor` (the default in older clients was RangeAssignor)"
+   },
+   {
+    "dim": "D4",
+    "quote": "Common triggers:",
+    "fix": "These events trigger a rebalance:"
+   },
+   {
+    "dim": "D2",
+    "quote": "In short, a rebalance is Kafka's way of keeping partition ownership consistent",
+    "fix": "Delete the closing summary; it repeats the sections above."
+   },
+   {
+    "dim": "D8",
+    "quote": "Long GC pauses",
+    "fix": "Long garbage-collection (GC) pauses"
+   }
+  ],
+  "note": "Accurate in most places, but dense with figurative words, fragments, and unexplained terms (assignor, GC, KIP, state store), and it wrongly calls StickyAssignor the old default."
+ },
+ {
+  "id": "s041",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "the stock price, the strike price, the time to expiry",
+    "why": "'Strike price' is not tied to 'a set price' from the previous paragraph; the reader must guess."
+   },
+   {
+    "quote": "expected 1-standard-deviation move",
+    "why": "A reader with no options or statistics background does not know standard deviation; the 'two out of three' line comes after the formula."
+   },
+   {
+    "quote": "plus a little time value at the lower IV",
+    "why": "'Time value' is never explained."
+   },
+   {
+    "quote": "far more than the $6 premium collected",
+    "why": "'Premium' is used without explanation."
+   }
+  ],
+  "teach_back": "Implied volatility is the size of future price moves that option prices imply, found by running a pricing model backward from the option's market price. Before earnings, traders pay more for options because a big move is likely, so IV rises; after the report the uncertainty is gone, so IV and option prices fall. A buyer can guess the direction right and still lose money if the move is smaller than the price already assumed.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "the stock price, the strike price",
+    "fix": "the stock price, the strike price (the set price in the option)"
+   },
+   {
+    "dim": "D8",
+    "quote": "expected 1-standard-deviation move",
+    "fix": "expected move, which the stock stays within in about two out of three cases"
+   },
+   {
+    "dim": "D8",
+    "quote": "plus a little time value at the lower IV",
+    "fix": "plus a little extra value for the time left before expiry"
+   },
+   {
+    "dim": "D8",
+    "quote": "the $6 premium collected",
+    "fix": "the $6 the seller received for the option (the premium)"
+   }
+  ],
+  "note": "Strong, correct worked example, but several options terms (strike price, standard deviation, time value, premium) appear without explanation for a reader who knows little about options."
+ },
+ {
+  "id": "s042",
+  "scores": {
+   "D1": 4,
+   "D2": 5,
+   "D3": 4,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The reviewer thanks the junior engineer, says the PR cannot be approved because it has no tests, and explains why the team requires tests. It asks for tests on the main path and some edge cases and offers help.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "The approach looks solid",
+    "fix": "The approach makes sense"
+   },
+   {
+    "dim": "D3",
+    "quote": "That applies to everyone on the team, not just you.",
+    "fix": "Everyone on the team follows this rule."
+   }
+  ],
+  "note": "Kind and clear; one mild decorative word and one 'not just you' contrast."
+ },
+ {
+  "id": "s043",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "For most people with full-time jobs, long-term investing in index funds is the better choice. Swing trading needs attention during work hours, price gaps can skip past stop-loss orders, most active traders earn less than the market, and short-term gains are taxed at higher US rates. If you still want to swing trade, use a small share of your money, set orders in advance, and compare results with an index fund.",
+  "violations": [],
+  "note": "Clear, factual, answer first, and every term is explained in place."
+ },
+ {
+  "id": "s044",
+  "scores": {
+   "D1": 4,
+   "D2": 4,
+   "D3": 4,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "a blocked virtual thread unmounts from its carrier thread",
+    "why": "'Carrier thread' and 'unmounts' are not explained; a Java engineer may not know virtual thread internals."
+   },
+   {
+    "quote": "(semaphores, pool sizing, bulkheads)",
+    "why": "'Bulkheads' is jargon listed without explanation."
+   },
+   {
+    "quote": "can behave badly when you have a million threads",
+    "why": "Earlier the text says 'hundreds of thousands'; the reader may wonder which figure applies."
+   }
+  ],
+  "teach_back": "For a new high-traffic API on Java 21+, use Spring MVC with virtual threads by default: the code is simpler, I/O throughput is similar, and blocking libraries such as JDBC work. Choose WebFlux for streaming, backpressure, or a team already fluent in Reactor. Watch for pinning, database connection limits, and ThreadLocal caching.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "have a real learning curve",
+    "fix": "take time to learn"
+   },
+   {
+    "dim": "D1",
+    "quote": "or you'll just move the bottleneck",
+    "fix": "or the database connection pool becomes the new limit"
+   },
+   {
+    "dim": "D2",
+    "quote": "**Downstream limits don't disappear.**",
+    "fix": "**Downstream limits still apply.**"
+   },
+   {
+    "dim": "D3",
+    "quote": "Virtual threads help with waiting, not computing.",
+    "fix": "Virtual threads help only when requests wait on I/O."
+   },
+   {
+    "dim": "D4",
+    "quote": "Reactor's operators (`flatMap`, `switchIfEmpty`, backpressure, schedulers) have a real learning curve, and mistakes are easy to make and hard to spot.",
+    "fix": "Reactor's operators, such as `flatMap` and `switchIfEmpty`, take time to learn. Mistakes with them are easy to make and hard to find."
+   },
+   {
+    "dim": "D8",
+    "quote": "unmounts from its carrier thread",
+    "fix": "is removed from the OS thread that runs it (the carrier thread)"
+   }
+  ],
+  "note": "Sound recommendation, but some idioms, one empty contrast, and unexplained terms (carrier thread, bulkheads) slow the read."
+ },
+ {
+  "id": "s045",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "Feeling stuck has different causes, so first name the exact problem: no learning, no promotion, a bad team, or tiredness with engineering. Then pick a direction (staff, management, or sideways), test it with a small project, ask what the next level needs at your company, compare staying with moving, and check for burnout.",
+  "violations": [],
+  "note": "Plain, well ordered questions with concrete next steps; no notable problems."
+ },
+ {
+  "id": "s046",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The weekly sync moves from Monday to Wednesday starting next week because Monday overlaps the release window. The time and link stay the same, and people should report conflicts by a given day.",
+  "violations": [],
+  "note": "Short, clear, and complete."
+ },
+ {
+  "id": "s047",
+  "scores": {
+   "D1": 4,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "Code review finds defects early, when they are cheap to fix, spreads knowledge of the code across the team, keeps code consistent, and improves design. It also has costs, so teams should keep changes small, review quickly, and automate style checks.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "with fresh eyes",
+    "fix": "without the author's assumptions"
+   }
+  ],
+  "note": "Concrete and plain; one idiom."
+ }
+]

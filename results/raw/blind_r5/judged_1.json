@@ -1,0 +1,806 @@
+[
+ {
+  "id": "s016",
+  "scores": {
+   "D1": 5,
+   "D2": 3,
+   "D3": 4,
+   "D4": 4,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "In an isolated system",
+    "why": "The text never says what an isolated system is, so the reader cannot tell when the law applies."
+   },
+   {
+    "quote": "Another way to think about it: entropy measures how spread out or diluted energy is",
+    "why": "The text does not connect 'number of arrangements' to 'spread-out energy'; the reader sees two definitions with no link."
+   },
+   {
+    "quote": "can do useful work",
+    "why": "'Useful work' is not explained, so the reader cannot see why spread-out energy is less useful."
+   },
+   {
+    "quote": "S = k \\ln W",
+    "why": "'ln' is not explained for a reader with only high-school science."
+   },
+   {
+    "quote": "We remember the past and not the future, and eggs break but don't unbreak, because the universe began in a very low-entropy state",
+    "why": "The step from a low-entropy start to memory of the past is skipped."
+   }
+  ],
+  "teach_back": "Entropy counts how many ways the small parts of a system can be arranged while it looks the same from outside. Systems tend to move to states with more arrangements, such as gas that spreads through a box, so in an isolated system total entropy does not go down. Entropy can fall in one place only if it rises more somewhere else, as in a refrigerator.",
+  "violations": [
+   {
+    "dim": "D2",
+    "quote": "Why? Not because some force pushes it",
+    "fix": "The gas spreads because there are many more ways for the molecules to be spread out than to be on one side."
+   },
+   {
+    "dim": "D2",
+    "quote": "The spread-out state has **higher entropy**.",
+    "fix": "Merge into the previous paragraph: 'So the spread-out state has higher entropy.'"
+   },
+   {
+    "dim": "D2",
+    "quote": "## Can entropy ever go down?",
+    "fix": "## When entropy goes down in one place"
+   },
+   {
+    "dim": "D4",
+    "quote": "As energy spreads out, as heat dissipating into the environment, entropy rises",
+    "fix": "When energy spreads out, for example as heat that escapes into the air, entropy rises."
+   },
+   {
+    "dim": "D8",
+    "quote": "In an isolated system",
+    "fix": "In an isolated system, which exchanges no energy or matter with its surroundings,"
+   }
+  ],
+  "note": "The text gives two definitions of entropy (arrangements and spread-out energy) without linking them, and leaves terms like 'isolated system' and 'useful work' unexplained."
+ },
+ {
+  "id": "s017",
+  "scores": {
+   "D1": 4,
+   "D2": 4,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "Avoid caching \"one-hit wonders\" by only caching items that have been requested before.",
+    "why": "The text does not say how a Bloom filter records 'requested before', so the reader must work out the mechanism."
+   },
+   {
+    "quote": "alternatives worth looking at include **counting Bloom filters**, **cuckoo filters**, and **xor filters**",
+    "why": "Cuckoo and xor filters are named with no description, so the reader cannot judge them."
+   }
+  ],
+  "teach_back": "A Bloom filter is a bit array plus k hash functions. To add an item you set the k bits its hashes point to; to check an item you look at those bits, and any 0 means it was never added, while all 1s means it was probably added. It saves a lot of memory and is used as a cheap check in front of an expensive lookup, such as a disk read.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "one-hit wonders",
+    "fix": "items that are requested only once"
+   },
+   {
+    "dim": "D2",
+    "quote": "The key trade-off: it can give",
+    "fix": "It can give false positives ... but never false negatives."
+   },
+   {
+    "dim": "D8",
+    "quote": "alternatives worth looking at include **counting Bloom filters**, **cuckoo filters**, and **xor filters**",
+    "fix": "Add one sentence on what cuckoo and xor filters do differently."
+   }
+  ],
+  "note": "Clear and correct; a few named alternatives and the CDN use case lack a short explanation."
+ },
+ {
+  "id": "s018",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "A hash function turns any input into a short fixed-length string, and nobody can practically turn the hash back into the input. A login system stores only the hash of each password and compares hashes at login, so a thief who copies the database does not get the passwords. Real systems add a random salt per user and use slow hash functions like bcrypt so that guessing is expensive.",
+  "violations": [
+   {
+    "dim": "D4",
+    "quote": "Because each user has a different salt, two users with the password \"summer2024\" get different hashes.",
+    "fix": "This sentence is fine; the paragraph is long. Split the salt definition into its own short paragraph."
+   }
+  ],
+  "note": "Clear and complete; the long paragraphs on salt and speed are slightly dense and stiff."
+ },
+ {
+  "id": "s019",
+  "scores": {
+   "D1": 5,
+   "D2": 4,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "Code review means a second engineer reads a change before it is merged. It costs two people's time but finds bugs the author misses, spreads knowledge of each part of the system, and keeps code consistent. It works best with small changes, fast responses, and automated formatting checks.",
+  "violations": [
+   {
+    "dim": "D2",
+    "quote": "The first benefit is ... The second benefit is ... The third benefit is",
+    "fix": "Keep the three points, but vary the openings, for example 'Review also spreads knowledge.'"
+   }
+  ],
+  "note": "Plain and useful; the numbered 'first/second/third benefit' openings make it a little mechanical."
+ },
+ {
+  "id": "s020",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The rewrite says the platform team made deployments faster, teams can release features easily while compliance controls still apply, and the company can respond to change faster. It also points out that the original has no facts and suggests adding real numbers.",
+  "violations": [],
+  "note": "Clear rewrite with a useful suggestion to add numbers; no real problems."
+ },
+ {
+  "id": "s021",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "CPU utilization is a percentage of the pod's CPU request",
+    "why": "The reader knows pods but the text never says what a CPU request is, and the whole CPU section depends on it."
+   },
+   {
+    "quote": "It collects usage from the kubelet on each node.",
+    "why": "'kubelet' is not explained."
+   },
+   {
+    "quote": "An adapter provides that API, for example the Prometheus Adapter or KEDA.",
+    "why": "The reader does not know what an adapter, Prometheus, or KEDA is."
+   },
+   {
+    "quote": "Then it recomputes with conservative values for the others",
+    "why": "'Conservative values' and '0% of the target' need a sentence on why these choices dampen scaling."
+   }
+  ],
+  "teach_back": "The HPA checks a metric such as average CPU every 15 seconds and sets the replica count to ceil(current replicas x current value / target). Extra rules keep it from changing too often: a 10% tolerance, a 300-second window before scaling down, and limits on how fast the count can change. It only adds pods, so a separate tool must add nodes.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "pod's CPU request",
+    "fix": "pod's CPU request (the amount of CPU that the pod reserves in its spec)"
+   },
+   {
+    "dim": "D8",
+    "quote": "the kubelet on each node",
+    "fix": "the kubelet, the agent that runs pods on each node"
+   },
+   {
+    "dim": "D4",
+    "quote": "If a container has no CPU request, the HPA cannot compute utilization for that pod. Then it does not scale on CPU.",
+    "fix": "If a container has no CPU request, the HPA cannot compute its utilization, so it does not scale on CPU."
+   }
+  ],
+  "note": "Accurate and well ordered, but the key term 'CPU request' and several component names are used without explanation."
+ },
+ {
+  "id": "s022",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "Percent above the 200-day average",
+    "why": "The reader knows indexes but not moving averages; the text never explains a 200-day moving average."
+   },
+   {
+    "quote": "McClellan Oscillator | A short-term measure built from moving averages of daily advances minus declines",
+    "why": "Too compressed to understand for a new trader."
+   },
+   {
+    "quote": "breadth weakened for months before the index peaks in 2000 and 2007",
+    "why": "Wrong tense and no detail; the reader cannot see what happened."
+   },
+   {
+    "quote": "Some include preferred shares, funds, and very small companies",
+    "why": "'Preferred shares' is not explained."
+   }
+  ],
+  "teach_back": "Market breadth measures how many stocks join a market move. If an index rises because only a few large stocks rose, breadth is weak, and traders see that as a less healthy rise. Traders track measures like the advance-decline line and warn when the index makes new highs but breadth does not.",
+  "violations": [
+   {
+    "dim": "D4",
+    "quote": "before the index peaks in 2000 and 2007",
+    "fix": "before the index peaked in 2000 and in 2007"
+   },
+   {
+    "dim": "D8",
+    "quote": "200-day moving average",
+    "fix": "200-day moving average (the average closing price over the last 200 trading days)"
+   },
+   {
+    "dim": "D8",
+    "quote": "A short-term measure built from moving averages of daily advances minus declines",
+    "fix": "Drop this row, or explain it in a sentence with an example."
+   }
+  ],
+  "note": "Clear main idea and good example, but terms like the 200-day moving average and the McClellan Oscillator are not explained for a new trader."
+ },
+ {
+  "id": "s023",
+  "scores": {
+   "D1": 5,
+   "D2": 4,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 2
+  },
+  "stuck_points": [
+   {
+    "quote": "memory address space",
+    "why": "The beginner does not know what an address space is."
+   },
+   {
+    "quote": "Each thread has its own stack and its own CPU register values",
+    "why": "'Stack' and 'CPU register' are not explained for someone who has not studied operating systems."
+   },
+   {
+    "quote": "All threads in a process share the heap",
+    "why": "'Heap' is not explained."
+   },
+   {
+    "quote": "without a lock",
+    "why": "A lock is used before the text says what it is."
+   },
+   {
+    "quote": "because the CPU must change the memory mapping",
+    "why": "'Memory mapping' is not explained."
+   },
+   {
+    "quote": "the kernel creates both processes and threads with the same system call, `clone()`",
+    "why": "'Kernel' and 'system call' are new to this reader."
+   },
+   {
+    "quote": "if __name__ == \"__main__\":",
+    "why": "The code needs this line on some systems, but the text does not say why."
+   }
+  ],
+  "teach_back": "A process is a running program with its own private memory; a thread is a line of execution inside a process, and threads of one process share its memory. Processes are isolated, so a crash in one does not hurt others, but they must talk through OS channels. Threads share data easily and cheaply but can cause race conditions.",
+  "violations": [
+   {
+    "dim": "D2",
+    "quote": "This is fast. It also causes bugs.",
+    "fix": "This is fast, but it can also cause bugs."
+   },
+   {
+    "dim": "D8",
+    "quote": "memory address space",
+    "fix": "its own range of memory that no other process can use"
+   },
+   {
+    "dim": "D8",
+    "quote": "its own stack and its own CPU register values",
+    "fix": "its own record of where it is in the code and its own local variables"
+   },
+   {
+    "dim": "D8",
+    "quote": "without a lock",
+    "fix": "without a lock (a tool that lets only one thread change the variable at a time)"
+   }
+  ],
+  "note": "The main idea is clear, but the text uses many operating-system terms (stack, heap, address space, kernel) that a beginner does not know."
+ },
+ {
+  "id": "s024",
+  "scores": {
+   "D1": 2,
+   "D2": 3,
+   "D3": 4,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 2
+  },
+  "stuck_points": [
+   {
+    "quote": "Setting entries, stop-losses, and profit targets",
+    "why": "The reader knows stocks and index funds but not stop-losses or entries."
+   },
+   {
+    "quote": "reacting to news or gaps at the open",
+    "why": "'Gaps at the open' is not explained."
+   },
+   {
+    "quote": "Spreads, slippage, and possibly fees add up",
+    "why": "'Spreads' and 'slippage' are not explained."
+   },
+   {
+    "quote": "Choosing an asset allocation",
+    "why": "'Asset allocation' is not explained."
+   },
+   {
+    "quote": "Rebalancing once or twice a year",
+    "why": "'Rebalancing' is not explained."
+   },
+   {
+    "quote": "your stop may fill at a much worse price",
+    "why": "'Stop' and 'fill' are trading jargon the reader does not know."
+   }
+  ],
+  "teach_back": "For most people with a full-time job, long-term investing in low-cost index funds is the better choice. Swing trading takes hours each week, needs fast reactions during work, is taxed more, and most retail traders do worse than the index. If you want to try it, keep it to a small share of your money and compare the results with an index fund.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "the odds are stacked against most retail traders",
+    "fix": "most retail traders do worse than the index"
+   },
+   {
+    "dim": "D1",
+    "quote": "Tax drag.",
+    "fix": "Higher taxes."
+   },
+   {
+    "dim": "D1",
+    "quote": "which eats into returns",
+    "fix": "which lowers returns"
+   },
+   {
+    "dim": "D1",
+    "quote": "Time in the market works for you.",
+    "fix": "Returns compound over many years if you stay invested."
+   },
+   {
+    "dim": "D1",
+    "quote": "use a small, separate pot for swing trading",
+    "fix": "use a small, separate account for swing trading"
+   },
+   {
+    "dim": "D2",
+    "quote": "Here's the reasoning.",
+    "fix": "Delete."
+   },
+   {
+    "dim": "D2",
+    "quote": "## Bottom line",
+    "fix": "Delete the section; the first paragraph already gives the answer."
+   },
+   {
+    "dim": "D3",
+    "quote": "Swing trading is better treated as an optional, small-scale side activity, not the main plan.",
+    "fix": "Treat swing trading as a small side activity."
+   },
+   {
+    "dim": "D8",
+    "quote": "Setting entries, stop-losses, and profit targets",
+    "fix": "Deciding the price to buy at, the price to sell at for a loss (a stop-loss), and the price to sell at for a profit"
+   }
+  ],
+  "note": "Sound advice, but trading jargon is used without explanation and idioms appear in many sections."
+ },
+ {
+  "id": "s025",
+  "scores": {
+   "D1": 2,
+   "D2": 3,
+   "D3": 4,
+   "D4": 5,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 2
+  },
+  "stuck_points": [
+   {
+    "quote": "measure momentum",
+    "why": "'Momentum' is used throughout but never defined for this reader."
+   },
+   {
+    "quote": "It smooths out the MACD and acts as a trigger.",
+    "why": "The reader does not know what it triggers until later."
+   },
+   {
+    "quote": "bullish signal / bearish signal",
+    "why": "'Bullish' and 'bearish' are trading jargon the reader does not know."
+   },
+   {
+    "quote": "This is the same thing as a classic moving average crossover, which you may already know.",
+    "why": "The reader may not know crossovers; the text assumes it."
+   },
+   {
+    "quote": "MACD makes a **lower high**",
+    "why": "'Lower high' and 'higher low' are not explained."
+   },
+   {
+    "quote": "Unlike RSI (which runs 0 to 100)",
+    "why": "RSI is not explained."
+   }
+  ],
+  "teach_back": "MACD is the 12-period EMA minus the 26-period EMA, where an EMA is a moving average that weights recent prices more. A 9-period EMA of the MACD is the signal line, and the histogram is MACD minus the signal line. Traders read crossovers of these lines and of zero as signs that upward or downward movement is starting or fading.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "MACD will click quickly",
+    "fix": "MACD will be easy to learn"
+   },
+   {
+    "dim": "D1",
+    "quote": "It's just a clever way of comparing two moving averages",
+    "fix": "MACD compares two moving averages"
+   },
+   {
+    "dim": "D1",
+    "quote": "the upward move is losing steam",
+    "fix": "the upward move is slowing"
+   },
+   {
+    "dim": "D1",
+    "quote": "It whipsaws in sideways markets.",
+    "fix": "It gives many false signals when the price moves sideways."
+   },
+   {
+    "dim": "D2",
+    "quote": "Since you already know moving averages, MACD will click quickly.",
+    "fix": "Delete; start with the definition."
+   },
+   {
+    "dim": "D3",
+    "quote": "**12/26/9 is a convention, not a rule.**",
+    "fix": "12, 26 and 9 are the usual settings; some traders change them."
+   },
+   {
+    "dim": "D8",
+    "quote": "bullish signal",
+    "fix": "a signal that the price may rise (traders call this bullish)"
+   },
+   {
+    "dim": "D8",
+    "quote": "measure momentum",
+    "fix": "measure momentum, which is how fast the price is moving in one direction"
+   }
+  ],
+  "note": "Good structure, but it uses trading jargon (momentum, bullish, lower high, RSI) that this reader does not know, plus several idioms."
+ },
+ {
+  "id": "s026",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "for example by using the entity ID as the Kafka message key",
+    "why": "The text skips why a message key keeps events in order (same key goes to the same partition)."
+   },
+   {
+    "quote": "aggregate_id",
+    "why": "The column name 'aggregate_id' is not explained."
+   }
+  ],
+  "teach_back": "A service that must both save data and publish an event can lose one of them if it crashes between the two writes. The outbox pattern writes the event into an outbox table in the same database transaction, and a separate relay later publishes the rows to the broker. Delivery is at least once, so consumers must handle duplicates.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "by using the entity ID as the Kafka message key",
+    "fix": "by using the entity ID as the Kafka message key, so that all events for one entity go to the same partition, which Kafka keeps in order"
+   }
+  ],
+  "note": "Clear and correct; one step on ordering by message key is skipped."
+ },
+ {
+  "id": "s027",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "For these numbers, the p-value is about 0.05.",
+    "why": "The example lands exactly on the 0.05 cutoff, and the text never says whether this result counts as significant."
+   },
+   {
+    "quote": "The probability that B really works depends also on how likely the change was to work before the test.",
+    "why": "The step from prior likelihood to the final probability is skipped, so the reader cannot use the idea."
+   },
+   {
+    "quote": "such as a sequential test",
+    "why": "A sequential test is named but not described."
+   }
+  ],
+  "teach_back": "A p-value is the chance of seeing a difference at least as big as the one you measured if A and B truly performed the same. A small p-value means such a gap would be rare by chance, so teams usually call results below 0.05 significant. It does not give the chance that B works or the size of the effect, and checking results daily or testing many metrics produces false winners.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "For these numbers, the p-value is about 0.05.",
+    "fix": "Choose numbers with a clear result, or say whether 0.05 itself counts as significant."
+   },
+   {
+    "dim": "D8",
+    "quote": "depends also on how likely the change was to work before the test",
+    "fix": "Add an example: if most changes your team tests have no effect, a p-value of 0.05 is weaker evidence."
+   }
+  ],
+  "note": "Clear and accurate, but the worked example sits exactly on the cutoff and leaves the reader unsure how to classify it."
+ },
+ {
+  "id": "s028",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 4,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "It does not give the probability that the hypothesis is true.",
+    "why": "'The hypothesis' has not been introduced; the reader must guess it means 'B is no better than A'."
+   }
+  ],
+  "teach_back": "A p-value tells you how often random chance alone would produce a difference at least as large as the one measured, if the two versions were really the same. In the example, a 0.6-point gap gives p of about 0.06, just above the usual 0.05 cutoff, so it is not significant. A p-value is not the chance that B works, and it does not show how big the effect is.",
+  "violations": [
+   {
+    "dim": "D3",
+    "quote": "That range tells you more than one number.",
+    "fix": "The range shows both how large the effect may be and how uncertain it is."
+   },
+   {
+    "dim": "D8",
+    "quote": "the probability that the hypothesis is true",
+    "fix": "the probability that A and B are really the same"
+   }
+  ],
+  "note": "Clear and accurate; one undefined use of 'the hypothesis'."
+ },
+ {
+  "id": "s029",
+  "scores": {
+   "D1": 3,
+   "D2": 3,
+   "D3": 3,
+   "D4": 5,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "though maybe not for the reasons people usually give",
+    "why": "The text never says what the usual reasons are, so the reader cannot see the contrast."
+   }
+  ],
+  "teach_back": "Writing technical posts is usually worth it for a backend engineer. It improves your understanding, gives you a public record of invisible work, can bring job offers, and builds writing skills, but it takes 5 to 15 hours a post and most posts get little traffic. Write about specific problems you solved, at a pace you can keep.",
+  "violations": [
+   {
+    "dim": "D3",
+    "quote": "though maybe not for the reasons people usually give",
+    "fix": "Delete, or name the usual reasons."
+   },
+   {
+    "dim": "D3",
+    "quote": "Writing forces you to explain why something works, not just that it works.",
+    "fix": "Writing makes you explain why something works."
+   },
+   {
+    "dim": "D1",
+    "quote": "The payoff is real, but it's slow and uneven",
+    "fix": "The benefits come slowly and vary from post to post"
+   },
+   {
+    "dim": "D1",
+    "quote": "go in with the right expectations",
+    "fix": "know what to expect"
+   },
+   {
+    "dim": "D1",
+    "quote": "beats a burst of ten posts followed by silence",
+    "fix": "is better than ten posts in one month and then none"
+   },
+   {
+    "dim": "D2",
+    "quote": "This alone justifies the effort for many people.",
+    "fix": "Delete."
+   },
+   {
+    "dim": "D2",
+    "quote": "Bottom line: if you're even a little curious",
+    "fix": "If you are curious,"
+   },
+   {
+    "dim": "D8",
+    "quote": "though maybe not for the reasons people usually give",
+    "fix": "Delete."
+   }
+  ],
+  "note": "Useful advice, but it opens with a contrast it never explains and uses several idioms and punchlines."
+ },
+ {
+  "id": "s030",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "The site's DNS settings point to the CDN",
+    "why": "A reader with no networking background does not know what DNS is."
+   },
+   {
+    "quote": "by DNS answers or by a routing method called anycast",
+    "why": "Anycast is named without explanation."
+   },
+   {
+    "quote": "open a TCP connection, set up encryption with TLS",
+    "why": "TCP and TLS are unknown to this reader."
+   },
+   {
+    "quote": "support newer protocols such as HTTP/2 and HTTP/3",
+    "why": "'Protocols' and HTTP versions are not explained."
+   },
+   {
+    "quote": "with HTTP headers",
+    "why": "HTTP headers are not explained."
+   }
+  ],
+  "teach_back": "A CDN is a network of servers in many cities that keep copies of a website's files. When you visit the site, a nearby server sends you the files, so the data travels less distance and the page loads faster. It also takes load off the site's main server, though pages that differ per user still come from the main server.",
+  "violations": [
+   {
+    "dim": "D4",
+    "quote": "It does this by DNS answers or by a routing method called anycast.",
+    "fix": "Delete this sentence for this reader, or explain DNS first."
+   },
+   {
+    "dim": "D8",
+    "quote": "The site's DNS settings point to the CDN",
+    "fix": "The internet's address book (DNS) sends you to the CDN"
+   },
+   {
+    "dim": "D8",
+    "quote": "with HTTP headers",
+    "fix": "with short labels that it sends along with each file (HTTP headers)"
+   }
+  ],
+  "note": "Good main explanation with numbers, but many networking terms (DNS, TCP, TLS, anycast, headers) are used without explanation for a non-technical reader."
+ },
+ {
+  "id": "s031",
+  "scores": {
+   "D1": 3,
+   "D2": 3,
+   "D3": 4,
+   "D4": 4,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "Here's a way to explain it that should land with a product manager.",
+    "why": "The reader is the product manager, but the text speaks to someone who will explain it to the PM, so the reader is unsure who is addressed."
+   },
+   {
+    "quote": "route *their* next reads to the primary copy",
+    "why": "'Primary copy' was never introduced."
+   },
+   {
+    "quote": "Optimistic UI: Update the balance on screen right away ... then reconcile with the server.",
+    "why": "'Reconcile' is not explained."
+   },
+   {
+    "quote": "Distributed systems theory (the CAP theorem, if anyone asks)",
+    "why": "The CAP theorem is named but not needed, and the sentence is hard to parse."
+   },
+   {
+    "quote": "the backend should already be reading from the authoritative source",
+    "why": "'Authoritative source' and 'system of record' are new terms."
+   }
+  ],
+  "teach_back": "The system keeps copies of the balance in several places, and a new transaction reaches one copy first and the others a second or two later. If the app reads a copy that is behind, the user sees an old balance for a moment. The company chose this for speed and uptime, and can fix the confusing cases, for example by showing users their own recent payments right away.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "should land with a product manager",
+    "fix": "a product manager can follow"
+   },
+   {
+    "dim": "D2",
+    "quote": "Here's a way to explain it that should land with a product manager.",
+    "fix": "Delete; address the PM directly."
+   },
+   {
+    "dim": "D2",
+    "quote": "The app feels faster.",
+    "fix": "Merge: 'Users read from a nearby copy, so the app responds faster.'"
+   },
+   {
+    "dim": "D2",
+    "quote": "The app stays up.",
+    "fix": "Merge into the previous sentence."
+   },
+   {
+    "dim": "D3",
+    "quote": "It's a deliberate trade-off, not a bug:",
+    "fix": "We chose this design on purpose, for these reasons:"
+   },
+   {
+    "dim": "D4",
+    "quote": "Nobody lost the sale; the news just hasn't arrived yet.",
+    "fix": "Nobody lost the sale. The update has not reached Chicago yet."
+   },
+   {
+    "dim": "D8",
+    "quote": "route *their* next reads to the primary copy",
+    "fix": "route their next reads to the copy that is updated first (the primary copy)"
+   }
+  ],
+  "note": "The text addresses a go-between instead of the PM and uses backend terms (primary copy, system of record, CAP theorem) without explanation."
+ }
+]
