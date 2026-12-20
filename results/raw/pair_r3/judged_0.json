@@ -1,0 +1,18 @@
+[
+{"id":"p000","winner":"B","strength":2,"reason":"B states the core two-of-three claim and the CP/AP choice in a smoother paragraph, while A is choppy and omits the headline idea."},
+{"id":"p001","winner":"B","strength":1,"reason":"B gives concrete cost numbers and a clear comparison table, making the recommendation easier to act on."},
+{"id":"p002","winner":"A","strength":2,"reason":"A uses concrete examples and plain statements, while B leans on framing rhetoric and stock phrases like 'pays for itself many times over'."},
+{"id":"p003","winner":"B","strength":1,"reason":"Both are accurate; B reads slightly plainer and avoids idioms like 'nowhere to hide'."},
+{"id":"p004","winner":"B","strength":1,"reason":"B's rewrite flows a bit more naturally and its notes explain the changes clearly with a concrete example."},
+{"id":"p005","winner":"B","strength":1,"reason":"B is equally clear with concrete names and covers a couple more practical pitfalls like updating manifests after rollback."},
+{"id":"p006","winner":"B","strength":2,"reason":"B explains the mechanism step by step with a worked numeric example, while A is denser and more jargon-heavy."},
+{"id":"p007","winner":"B","strength":1,"reason":"B is more inspiring as requested and reads as ready to use, though A's specifics are also good."},
+{"id":"p008","winner":"A","strength":1,"reason":"A is kind and gives concrete test cases and an example file, making the expectation clearer for a junior engineer."},
+{"id":"p009","winner":"A","strength":1,"reason":"A is short and complete as requested, while B repeats the cause across sections."},
+{"id":"p010","winner":"B","strength":2,"reason":"B gives concrete thresholds, a scan example, and a position-sizing calculation that make the routine directly usable."},
+{"id":"p011","winner":"B","strength":1,"reason":"B is easier to scan with clear formulas and reading rules, though A's numeric example is also helpful."},
+{"id":"p012","winner":"B","strength":1,"reason":"B's pitch is more persuasive and catchy as requested, while A reads more like a feature description."},
+{"id":"p013","winner":"B","strength":1,"reason":"B's side-by-side code and plain explanation of why each model works make the choice clearer."},
+{"id":"p014","winner":"B","strength":1,"reason":"B is plainer and adds a concrete cost example, while A uses more stock phrases; both give the same sound advice."},
+{"id":"p015","winner":"A","strength":1,"reason":"B is punchier but invents specific facts about the user's project, while A gives a clear post with placeholders the user can fill in truthfully."}
+]

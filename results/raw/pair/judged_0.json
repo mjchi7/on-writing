@@ -1,0 +1,18 @@
+[
+{"id":"p000","winner":"tie","strength":1,"reason":"Both emails are clear, short, and say the same thing in a natural tone."},
+{"id":"p001","winner":"B","strength":1,"reason":"B makes the core case in less space with concrete examples, while A is thorough but long for a request for a view."},
+{"id":"p002","winner":"A","strength":1,"reason":"Both are clear, but A adds accurate, useful caveats such as resuming a paused rollout before undo and recording the change cause."},
+{"id":"p003","winner":"A","strength":2,"reason":"A explains the mechanism plainly and compactly, while B repeats points and stretches into a longer listicle."},
+{"id":"p004","winner":"A","strength":1,"reason":"A reads as a more engaging blog intro that names the business cost, while B is accurate but flatter."},
+{"id":"p005","winner":"B","strength":1,"reason":"B is equally complete and clarifies the key point with a concrete numeric example."},
+{"id":"p006","winner":"B","strength":1,"reason":"B gives more specific, practical advice, such as concrete post topics and a try-three-posts suggestion, while staying readable."},
+{"id":"p007","winner":"A","strength":1,"reason":"A includes concrete SQL for both approaches and valuable tips such as atomic updates and SKIP LOCKED, though B is cleaner."},
+{"id":"p008","winner":"B","strength":1,"reason":"B's code samples and comparison table make the problem and the fix easier to grasp, though A is also clear."},
+{"id":"p009","winner":"A","strength":2,"reason":"A uses concrete examples and a memorable vacation test in readable prose, while B is a long bullet list of generic qualities."},
+{"id":"p010","winner":"A","strength":1,"reason":"A is tighter and ends with a useful end-to-end summary that includes the Cluster Autoscaler, while B is clear but wordier."},
+{"id":"p011","winner":"B","strength":1,"reason":"B makes concrete points plainly, while A leans on rhetorical framing like 'undersells it' and 'pays for itself many times over'."},
+{"id":"p012","winner":"A","strength":1,"reason":"A's worked example and explicit divergence explanations suit a newcomer better, even though B is more compact."},
+{"id":"p013","winner":"A","strength":1,"reason":"A sounds more human and takes ownership of the communication gap, while B is a bit stiff."},
+{"id":"p014","winner":"A","strength":2,"reason":"A's tagline is catchier and its pitch is more persuasive, which is what the request asked for."},
+{"id":"p015","winner":"B","strength":1,"reason":"B covers practical checks an internal tool really needs, such as SSO and VPC access, though A is more concise."}
+]

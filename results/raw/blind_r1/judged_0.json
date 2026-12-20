@@ -1,0 +1,141 @@
+[
+  {
+    "id": "r000",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 4, "D7": 4},
+    "violations": [
+      {"dim": "D7", "quote": "I ask that the team spend the next two weeks", "fix": "I would like the team to spend the next two weeks"},
+      {"dim": "D6", "quote": "If we do not do this work now, the incidents and the slow delivery will continue.", "fix": "Tie the cost of waiting to a concrete date or roadmap item so the argument persuades more strongly."}
+    ],
+    "note": "The memo is plain and clear, but the tone is slightly stiff and the persuasive case depends heavily on placeholders."
+  },
+  {
+    "id": "r001",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 4, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D4", "quote": "A consumer does not call `poll()` again within `max.poll.interval.ms`. This happens when the consumer takes too long to process one batch of records. The coordinator then removes the consumer from the group.", "fix": "If a consumer takes too long to process a batch, it does not call `poll()` within `max.poll.interval.ms`, and the coordinator removes it from the group."},
+      {"dim": "D6", "quote": "On Kafka 3.7 and later, consider the new consumer group protocol from KIP-848", "fix": "The KIP-848 protocol was early access in Kafka 3.7 and became generally available in Kafka 4.0."}
+    ],
+    "note": "This is a clear and accurate explanation, with a slightly choppy run of short sentences in the trigger list."
+  },
+  {
+    "id": "r002",
+    "scores": {"D1": 5, "D2": 4, "D3": 5, "D4": 4, "D5": 4, "D6": 5, "D7": 5},
+    "violations": [
+      {"dim": "D2", "quote": "Here's the full process.", "fix": "Follow these steps."},
+      {"dim": "D4", "quote": "In that case, roll back through that tool instead: for example, `helm rollback <release> <revision>`, or revert the commit in Git and let Argo CD or Flux apply it.", "fix": "In that case, roll back through that tool. For example, run `helm rollback <release> <revision>`. With Argo CD or Flux, revert the commit in Git and let the tool apply it."},
+      {"dim": "D5", "quote": "ConfigMaps, Secrets, and database migrations are not reverted.", "fix": "The rollback does not revert ConfigMaps, Secrets, or database migrations."}
+    ],
+    "note": "The answer is useful and easy to follow, with one set-up line and one overloaded sentence."
+  },
+  {
+    "id": "r003",
+    "scores": {"D1": 3, "D2": 3, "D3": 5, "D4": 3, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "network blip", "fix": "a short network failure"},
+      {"dim": "D1", "quote": "no one downstream ever hears about it", "fix": "the other services never receive the event"},
+      {"dim": "D1", "quote": "The mirror image on the consumer side", "fix": "The matching pattern on the consumer side"},
+      {"dim": "D4", "quote": "The **transactional outbox pattern** is a way to reliably update your database *and* publish a message (to Kafka, RabbitMQ, SNS, etc.) as a single atomic operation, without needing distributed transactions.", "fix": "The transactional outbox pattern lets you update your database and publish a message to a broker such as Kafka as one atomic step. It does this without distributed transactions."},
+      {"dim": "D4", "quote": "the consumer records processed message IDs in its own database, in the same transaction as its business update, so duplicate deliveries are detected and ignored.", "fix": "The consumer stores the ID of each processed message in its own database. It does this in the same transaction as its business update. As a result, it can detect and ignore duplicate messages."},
+      {"dim": "D2", "quote": "In short, the outbox pattern solves the dual-write problem by turning \"update DB and publish message\" into \"update DB\" (one atomic transaction), and then publishing reliably from the database afterward.", "fix": "Delete the closing line, because the summary table already repeats the main point."}
+    ],
+    "note": "The content is strong, but the opening and closing sentences are dense and the text ends with two summaries that repeat the body."
+  },
+  {
+    "id": "r004",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D7", "quote": "Open the chart of each candidate. Keep only the stocks with a clear setup.", "fix": "Open the chart of each candidate and keep only the stocks with a clear setup."}
+    ],
+    "note": "The routine is plain, concrete, and complete, though some steps read as a string of short commands."
+  },
+  {
+    "id": "r005",
+    "scores": {"D1": 2, "D2": 3, "D3": 4, "D4": 3, "D5": 4, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "Where event sourcing shines", "fix": "When event sourcing works well"},
+      {"dim": "D1", "quote": "Where it hurts", "fix": "Costs of event sourcing"},
+      {"dim": "D1", "quote": "Event sourcing adds a significant up-front and ongoing tax, and a small team feels that tax heavily.", "fix": "Event sourcing adds work at the start and during maintenance, and a small team has little time for that work."},
+      {"dim": "D1", "quote": "old events live forever", "fix": "old events stay in the store permanently"},
+      {"dim": "D1", "quote": "More moving parts.", "fix": "More components to run."},
+      {"dim": "D2", "quote": "The history is the business.", "fix": "The business needs a full history of changes."},
+      {"dim": "D2", "quote": "The reasons:", "fix": "There are four reasons for this."},
+      {"dim": "D3", "quote": "You can't simply edit a row; you write compensating events.", "fix": "To fix bad data, you write compensating events that correct the earlier events."},
+      {"dim": "D4", "quote": "Ubiquitous; every ORM and framework", "fix": "Supported by every ORM and framework"},
+      {"dim": "D5", "quote": "The current state is derived by replaying those events", "fix": "The application computes the current state by replaying those events"}
+    ],
+    "note": "The advice is sound and well organized, but decorative metaphors and slogan headings appear throughout."
+  },
+  {
+    "id": "r006",
+    "scores": {"D1": 4, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5},
+    "violations": [
+      {"dim": "D1", "quote": "the job fell further and further behind", "fix": "the job's lag kept growing"}
+    ],
+    "note": "This is a clear, active rewrite that keeps the meaning, with one mild idiom."
+  },
+  {
+    "id": "r007",
+    "scores": {"D1": 3, "D2": 4, "D3": 5, "D4": 3, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "A few tips for making it land:", "fix": "A few tips to make the memo more persuasive:"},
+      {"dim": "D1", "quote": "building it on the current foundation", "fix": "building it on the current code"},
+      {"dim": "D1", "quote": "lower our compliance exposure", "fix": "reduce our compliance risks"},
+      {"dim": "D2", "quote": "The goal is to reduce incident risk, speed up future feature work, and lower our compliance exposure.", "fix": "The goal is to cause fewer incidents and to make future feature work faster."},
+      {"dim": "D4", "quote": "I believe this is a good trade, because [upcoming payment feature] depends on the same code we'd be cleaning up, and building it on the current foundation would likely take longer than the two weeks we'd be spending.", "fix": "I believe this trade is worth it. [Upcoming payment feature] depends on the code we would clean up. If we build it on the current code, the delay will probably be longer than two weeks."},
+      {"dim": "D4", "quote": "We've had [X] production incidents in the payment service in the last [period], with [Y] hours of engineering time spent on response and follow-up.", "fix": "We had [X] production incidents in the payment service in the last [period]. Engineers spent [Y] hours on response and follow-up."}
+    ],
+    "note": "The memo is persuasive and complete, but a few idioms and long multi-clause sentences slow the reader."
+  },
+  {
+    "id": "r008",
+    "scores": {"D1": 3, "D2": 4, "D3": 4, "D4": 5, "D5": 5, "D6": 5, "D7": 5},
+    "violations": [
+      {"dim": "D1", "quote": "become the bottleneck for the team", "fix": "slow the team down because others wait for their code"},
+      {"dim": "D1", "quote": "lose touch with the codebase", "fix": "stop knowing how the codebase works today"},
+      {"dim": "D1", "quote": "Their coding keeps them in touch with the real state of the codebase.", "fix": "Because they still write code, they know the current state of the codebase."},
+      {"dim": "D2", "quote": "They listen.", "fix": "They ask for the team's opinions before they decide."},
+      {"dim": "D3", "quote": "A good tech lead measures their success by what the team delivers, more than by the code they write themselves.", "fix": "A good tech lead measures their success mainly by what the team delivers."}
+    ],
+    "note": "The answer is clear and helpful, with a few idioms and one short sentence used for effect."
+  },
+  {
+    "id": "r009",
+    "scores": {"D1": 2, "D2": 3, "D3": 3, "D4": 4, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "the odds are stacked against most retail traders", "fix": "most retail traders lose money or earn less than an index fund"},
+      {"dim": "D1", "quote": "Time in the market works for you.", "fix": "The longer you hold, the more your returns compound."},
+      {"dim": "D1", "quote": "which eats into returns", "fix": "which reduces returns"},
+      {"dim": "D1", "quote": "Tax drag.", "fix": "Higher taxes."},
+      {"dim": "D1", "quote": "let it run", "fix": "leave the contributions in place"},
+      {"dim": "D2", "quote": "Here's the reasoning.", "fix": "Delete this line."},
+      {"dim": "D2", "quote": "If you're not beating it after a year or two, that's useful information.", "fix": "If you do not beat the index after a year or two, move that money to the index fund."},
+      {"dim": "D2", "quote": "Doing it well means a lot of evenings spent on charts, and doing it poorly means losing money.", "fix": "To do it well, you must spend many evenings on charts."},
+      {"dim": "D3", "quote": "Swing trading is better treated as an optional, small-scale side activity, not the main plan.", "fix": "Treat swing trading as an optional, small side activity."}
+    ],
+    "note": "The advice is sound and well structured, but idioms, slogans, and a closing empty contrast appear across many sections."
+  },
+  {
+    "id": "r010",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 4, "D6": 5, "D7": 5},
+    "violations": [
+      {"dim": "D5", "quote": "No locks are held between the read and the write.", "fix": "The database holds no locks between the read and the write."}
+    ],
+    "note": "This is a plain, accurate, and well-ordered answer with only one minor passive sentence."
+  },
+  {
+    "id": "r011",
+    "scores": {"D1": 2, "D2": 3, "D3": 5, "D4": 3, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "to cool down spending in the economy", "fix": "to reduce spending in the economy"},
+      {"dim": "D1", "quote": "That can help anchor expectations and break the cycle.", "fix": "This can make people expect lower inflation, so they stop raising prices and wages in advance."},
+      {"dim": "D1", "quote": "rate hikes can tip the economy into recession", "fix": "rate hikes can cause a recession"},
+      {"dim": "D1", "quote": "so it's a balancing act between controlling inflation and avoiding unnecessary damage to jobs and growth", "fix": "so the central bank must weigh lower inflation against job losses and slower growth"},
+      {"dim": "D2", "quote": "Here's how it works, step by step.", "fix": "Delete this line."},
+      {"dim": "D2", "quote": "There's also a psychological side.", "fix": "Expectations also affect inflation."},
+      {"dim": "D2", "quote": "Raising interest rates makes borrowing more expensive and saving more rewarding. That reduces spending, which eases pressure on prices.", "fix": "Delete the closing summary, because it repeats the sections above."},
+      {"dim": "D4", "quote": "They may also hire more slowly, which eases wage growth, and wage growth is a significant driver of prices in service-heavy economies.", "fix": "They may also hire more slowly, so wages grow more slowly. In economies with many service businesses, wages strongly affect prices."},
+      {"dim": "D4", "quote": "If people expect inflation to stay high, they ask for bigger raises and businesses raise prices pre-emptively, which can make inflation self-reinforcing.", "fix": "If people expect inflation to stay high, workers ask for bigger raises and businesses raise prices early. These actions then push inflation higher."}
+    ],
+    "note": "The explanation is accurate and complete, but idioms and metaphors appear in many paragraphs and the ending repeats the body."
+  }
+]

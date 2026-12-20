@@ -1,0 +1,18 @@
+[
+{"id":"p100","winner":"B","strength":1,"reason":"Both rewrites are clear, but B stays faithful to the original without assuming that large customers cause the skew."},
+{"id":"p101","winner":"B","strength":1,"reason":"B reads more naturally and covers the key points, including divergence, while A is a bit stilted despite its useful worked example."},
+{"id":"p102","winner":"B","strength":1,"reason":"B's structure and options are easier to scan and cover more paths, though A's concrete next step is good."},
+{"id":"p103","winner":"B","strength":2,"reason":"B's concrete double-charge scenario is far more persuasive and readable than A's dense run-on paragraph."},
+{"id":"p104","winner":"A","strength":2,"reason":"A gives concrete examples of each quality, while B is a long list of generic bullet points."},
+{"id":"p105","winner":"B","strength":1,"reason":"B makes a sharper case for the cost of batch delays and works better as a blog hook, while A is clear but flatter."},
+{"id":"p106","winner":"B","strength":1,"reason":"B leads with a crisp definition and gives clear step-by-step mechanics and practical caveats, though A is also strong."},
+{"id":"p107","winner":"A","strength":1,"reason":"A is shorter and just as complete, while B's extra justification adds little."},
+{"id":"p108","winner":"B","strength":1,"reason":"B answers the question up front and its comparison table makes the trade-offs easy to see."},
+{"id":"p109","winner":"A","strength":1,"reason":"A's concrete mortgage example and plain explanations make the mechanism clearer than B's more generic steps."},
+{"id":"p110","winner":"B","strength":1,"reason":"B's memo is tighter and plainer to read, and its tips are just as useful as A's."},
+{"id":"p111","winner":"A","strength":1,"reason":"A is warmer and owns the communication gap, while B asserts details like the absence of a fee that may not be true."},
+{"id":"p112","winner":"A","strength":2,"reason":"A states a clear view and backs it with concrete examples, while B leans on buzzwords and generic points."},
+{"id":"p113","winner":"B","strength":1,"reason":"B explains each rule with worked numbers and adds practical pitfalls, so it is easier to follow."},
+{"id":"p114","winner":"A","strength":1,"reason":"A answers the small-team question first and explains it concretely, while B is thorough but takes longer to reach the answer."},
+{"id":"p115","winner":"B","strength":1,"reason":"B's concrete examples and realistic numbers make its advice more useful than A's similar but vaguer points."}
+]

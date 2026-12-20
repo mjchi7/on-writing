@@ -1,0 +1,112 @@
+[
+  {
+    "id": "r100",
+    "scores": {"D1": 4, "D2": 5, "D3": 4, "D4": 5, "D5": 5, "D6": 5, "D7": 5},
+    "violations": [
+      {"dim": "D1", "quote": "focus on the areas where money is flowing", "fix": "focus on the sectors that investors are buying"},
+      {"dim": "D3", "quote": "This is a general process, not financial advice.", "fix": "This is a general process. It does not account for your personal finances."}
+    ],
+    "note": "Clear and well-ordered; only a stock idiom and a boilerplate contrast at the end."
+  },
+  {
+    "id": "r101",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [],
+    "note": "Plain and accurate, but some paragraphs read as a run of short sentences that feel slightly choppy."
+  },
+  {
+    "id": "r102",
+    "scores": {"D1": 3, "D2": 3, "D3": 2, "D4": 3, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D3", "quote": "including interesting and challenging problems, not just the leftovers", "fix": "including interesting and challenging problems"},
+      {"dim": "D3", "quote": "help people develop their judgment rather than just handing them answers", "fix": "help people develop their own judgment"},
+      {"dim": "D3", "quote": "they focus on fixing it and learning from it, not on blame", "fix": "they focus on fixing it and learning from it"},
+      {"dim": "D3", "quote": "A good tech lead is measured less by the code they write and more by what the team accomplishes.", "fix": "Judge a tech lead mainly by what the team accomplishes."},
+      {"dim": "D1", "quote": "which erodes technical credibility and judgment", "fix": "so the team trusts their technical judgment less"},
+      {"dim": "D1", "quote": "shielding the team from unnecessary interruptions", "fix": "keeping unnecessary interruptions away from the team"},
+      {"dim": "D1", "quote": "rather than letting debates drag on", "fix": "so that debates end in a decision"},
+      {"dim": "D2", "quote": "## In short\n\nA good tech lead is measured less by the code they write and more by what the team accomplishes. They set technical direction, make the team faster and more capable, communicate clearly with everyone involved, and take ownership of the results.", "fix": "Remove the summary section; the list already covers these points."},
+      {"dim": "D4", "quote": "**Stays hands-on enough to stay credible**, reviewing code, writing some of it, and understanding the system's real pain points.", "fix": "Stays hands-on. They review code, write some code, and know where the system causes problems. This keeps their technical opinions credible."},
+      {"dim": "D4", "quote": "and taking on all the hard problems, which creates a bottleneck and leaves others without growth opportunities", "fix": "and taking on all the hard problems. Then work waits on one person, and others have no chance to learn."}
+    ],
+    "note": "Repeated empty contrasts (not just, rather than, less X more Y) and stock metaphors run through the bullet points."
+  },
+  {
+    "id": "r103",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [],
+    "note": "Accurate and literal; the run of short sentences is slightly choppy for one paragraph."
+  },
+  {
+    "id": "r104",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5},
+    "violations": [],
+    "note": "Clear, complete incident summary with no style problems."
+  },
+  {
+    "id": "r105",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [],
+    "note": "Answer first, accurate and plain; a few passages read slightly stiff."
+  },
+  {
+    "id": "r106",
+    "scores": {"D1": 3, "D2": 5, "D3": 3, "D4": 4, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "MACD will click quickly. It's just a clever way of comparing two moving averages", "fix": "MACD will be easy to learn. It compares two moving averages to measure momentum."},
+      {"dim": "D1", "quote": "the upward move is losing steam", "fix": "the upward move is getting weaker"},
+      {"dim": "D1", "quote": "It won't call exact tops or bottoms.", "fix": "It does not show the exact high or low point of a move."},
+      {"dim": "D3", "quote": "12/26/9 is a convention, not a rule.", "fix": "12/26/9 is the usual setting."},
+      {"dim": "D3", "quote": "rather than as a stand-alone buy/sell system", "fix": "Delete the phrase; the sentence already says MACD is one input among several."},
+      {"dim": "D4", "quote": "When the rally starts to slow, the 12 EMA's lead shrinks, the histogram bars get shorter, and eventually the MACD line dips below its signal line.", "fix": "When the rally slows, the gap between the 12 EMA and the 26 EMA shrinks. Then the histogram bars get shorter. Eventually the MACD line falls below the signal line."}
+    ],
+    "note": "Helpful and well structured, but uses several idioms and two empty contrasts."
+  },
+  {
+    "id": "r107",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [],
+    "note": "Good plain rewrite; the last sentence of the rewrite repeats the compliance point a little awkwardly."
+  },
+  {
+    "id": "r108",
+    "scores": {"D1": 3, "D2": 3, "D3": 3, "D4": 4, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "one of the highest-leverage habits an engineering team can have", "fix": "one of the most useful habits an engineering team can have"},
+      {"dim": "D1", "quote": "it saves future engineers from re-litigating the same decision", "fix": "future engineers do not need to argue about the same decision again"},
+      {"dim": "D2", "quote": "Here's why I think they're worth it.", "fix": "Delete the set-up line and start with the first reason."},
+      {"dim": "D2", "quote": "## Bottom line\n\nI'd argue for writing design docs because they move the hardest thinking and the most valuable feedback to the point where changes are cheapest.", "fix": "Remove the closing section or keep only the new point about proportion."},
+      {"dim": "D3", "quote": "Code shows *what* the system does; it rarely shows *why*.", "fix": "Code rarely records why the system works the way it does."},
+      {"dim": "D3", "quote": "treat them as a tool for thinking and collaboration rather than bureaucracy", "fix": "use them to think through the design and collect feedback"},
+      {"dim": "D3", "quote": "A design doc should cover the key decisions and risks, not every function signature.", "fix": "A design doc should cover the key decisions and risks. Leave details such as function signatures to the code."},
+      {"dim": "D4", "quote": "My view is that design documents are one of the highest-leverage habits an engineering team can have, as long as they're used for the right-sized problems and kept lightweight.", "fix": "I think design documents are very useful. Teams should use them for large problems and keep them short."}
+    ],
+    "note": "Solid content, but decorative words, a set-up line, a summary close, and several contrasts weaken the plain style."
+  },
+  {
+    "id": "r109",
+    "scores": {"D1": 4, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5},
+    "violations": [
+      {"dim": "D1", "quote": "the answer often leaves the company when the author leaves", "fix": "nobody can answer the question after the author leaves the company"}
+    ],
+    "note": "Clear, concrete, and well organized; one small personification."
+  },
+  {
+    "id": "r110",
+    "scores": {"D1": 3, "D2": 4, "D3": 5, "D4": 3, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "a bank that we're building with AI at its core", "fix": "a bank that uses AI in most of its work"},
+      {"dim": "D1", "quote": "we can't wait to see what you build", "fix": "we look forward to working with you"},
+      {"dim": "D2", "quote": "We're glad you're here, and we can't wait to see what you build.", "fix": "We're glad you're here."},
+      {"dim": "D4", "quote": "You're joining a bank that we're building with AI at its core, from how we detect fraud to how we answer customers and how we write and ship our own code.", "fix": "We use AI across the bank. It helps us detect fraud, answer customers, and write and ship our own code."},
+      {"dim": "D4", "quote": "Ask a lot of questions, share your ideas early, and don't hesitate to challenge how we do things: some of our best improvements came from people who had just joined.", "fix": "Ask a lot of questions and share your ideas early. Feel free to challenge how we do things, because some of our best improvements came from people who had just joined."}
+    ],
+    "note": "Warm and fitting, but long joined sentences and stock phrases like 'at its core' and 'can't wait' reduce clarity."
+  },
+  {
+    "id": "r111",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 4, "D7": 3},
+    "violations": [],
+    "note": "Plain and literal, but the many short sentences feel stiff and choppy, and the message is less inspiring than the request asked for."
+  }
+]

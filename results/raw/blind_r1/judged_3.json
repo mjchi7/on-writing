@@ -1,0 +1,136 @@
+[
+  {
+    "id": "r300",
+    "scores": {"D1": 3, "D2": 4, "D3": 5, "D4": 3, "D5": 4, "D6": 4, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "so one sluggish consumer stalls the whole group", "fix": "so if one consumer is slow to rejoin, the whole group waits for it"},
+      {"dim": "D1", "quote": "so the coordinator kicks it out", "fix": "so the coordinator removes it from the group"},
+      {"dim": "D1", "quote": "the group can sit idle for a long time", "fix": "the group can stop consuming for a long time"},
+      {"dim": "D1", "quote": "throughput stays depressed for a while", "fix": "throughput stays lower than normal for a while"},
+      {"dim": "D1", "quote": "so that brief hiccups don't cause evictions", "fix": "so that short delays don't cause evictions"},
+      {"dim": "D2", "quote": "In short, a rebalance is Kafka's way of keeping partition ownership consistent, but with older protocols it pauses consumption across the group", "fix": "Remove the closing summary; the sections above already state this."},
+      {"dim": "D4", "quote": "Possibly rebuild local state (common in Kafka Streams, where a state store may need restoring from a changelog topic, which can take minutes).", "fix": "Possibly rebuild local state. This is common in Kafka Streams. A state store may need to be restored from a changelog topic, and this can take minutes."},
+      {"dim": "D4", "quote": "and the after-effects (state restoration, reprocessing, cascading rebalances) can stretch that pause into a noticeable latency spike", "fix": "After the rebalance, state restoration, reprocessing, and further rebalances can make the pause longer. The result is a noticeable latency spike."},
+      {"dim": "D5", "quote": "or is presumed dead (missed heartbeats past `session.timeout.ms`)", "fix": "or the coordinator decides it is dead because it missed heartbeats for longer than `session.timeout.ms`"},
+      {"dim": "D6", "quote": "and the default `StickyAssignor` in older clients", "fix": "StickyAssignor was never the default; older clients defaulted to RangeAssignor. Remove the word 'default'."}
+    ],
+    "note": "Strong, complete answer, but it uses casual figurative phrases, has a few overloaded parenthetical sentences, and wrongly calls StickyAssignor the default."
+  },
+  {
+    "id": "r301",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D7", "quote": "With only 5 connections, the service could not handle all requests. As a result, some requests failed.", "fix": "With only 5 connections, the service could not handle all requests, so some of them failed."}
+    ],
+    "note": "Clear and complete; the cause section is slightly choppy and repetitive."
+  },
+  {
+    "id": "r302",
+    "scores": {"D1": 4, "D2": 5, "D3": 5, "D4": 5, "D5": 4, "D6": 5, "D7": 3},
+    "violations": [
+      {"dim": "D1", "quote": "the short EMA is pulling away from the long EMA", "fix": "the gap between the short EMA and the long EMA is growing"},
+      {"dim": "D5", "quote": "A cross below the signal line is read as a sell signal.", "fix": "Many traders read a cross below the signal line as a sell signal."},
+      {"dim": "D7", "quote": "An EMA gives more weight to recent prices than a simple moving average does. So an EMA reacts faster to new prices.", "fix": "An EMA gives more weight to recent prices than a simple moving average does, so it reacts faster to new prices."},
+      {"dim": "D7", "quote": "Tall bars mean the MACD line is moving fast. Bars that shrink mean the MACD line is slowing down. Shrinking bars often appear before a crossover.", "fix": "Tall bars mean the MACD line is moving away from the signal line quickly. When the bars shrink, the MACD line is slowing down, and a crossover often follows."},
+      {"dim": "D7", "quote": "MACD also has no fixed upper or lower bound. So you cannot compare MACD values between two stocks with different prices.", "fix": "MACD also has no fixed upper or lower bound, so you cannot compare MACD values between two stocks with different prices."}
+    ],
+    "note": "Accurate and literal, but many very short sentences make it read choppy and mechanical."
+  },
+  {
+    "id": "r303",
+    "scores": {"D1": 4, "D2": 5, "D3": 4, "D4": 4, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "Your attention splits between the job and the trades.", "fix": "You have to divide your attention between the job and the trades."},
+      {"dim": "D3", "quote": "This is general information, not personal financial advice.", "fix": "This is general information. It does not consider your personal financial situation."},
+      {"dim": "D4", "quote": "but it needs time, skill, and discipline that a full-time job makes hard to supply", "fix": "but it needs time, skill, and discipline. A full-time job leaves little time for it."},
+      {"dim": "D7", "quote": "It needs only a few hours a year. It also has lower costs and, in many countries, lower taxes. Research also shows", "fix": "It needs only a few hours a year, and it has lower costs and, in many countries, lower taxes. In addition, research shows"}
+    ],
+    "note": "Helpful and well organized; the opening paragraph is choppy and ends with an awkward clause."
+  },
+  {
+    "id": "r304",
+    "scores": {"D1": 5, "D2": 4, "D3": 3, "D4": 5, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D3", "quote": "The title matters less than the way you would spend each day.", "fix": "Choose based on how you would spend each day in the role."},
+      {"dim": "D3", "quote": "Burnout can feel like a career problem, but it may need rest more than a new job.", "fix": "If you are burned out, rest may help more than a new job."},
+      {"dim": "D2", "quote": "**What can you test cheaply?**", "fix": "**Test a path before you commit**"}
+    ],
+    "note": "Useful and plain, but it uses two 'less X than Y' contrasts and question headings that the text answers."
+  },
+  {
+    "id": "r305",
+    "scores": {"D1": 2, "D2": 3, "D3": 3, "D4": 4, "D5": 4, "D6": 4, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "Code review is often treated as a gate: a box to check before merging.", "fix": "Many teams see code review only as a required step before merging."},
+      {"dim": "D3", "quote": "That framing undersells it.", "fix": "Remove; state the benefits directly."},
+      {"dim": "D1", "quote": "Authors are often too close to their own code to see these problems", "fix": "Authors often miss these problems because they know what the code is supposed to do"},
+      {"dim": "D3", "quote": "But bug-finding is only part of the value.", "fix": "Code review also spreads knowledge through a team."},
+      {"dim": "D2", "quote": "for improving quality, spreading knowledge, and building shared standards", "fix": "Keep the list but drop the matching triplets elsewhere, or state the benefits as separate sentences."},
+      {"dim": "D2", "quote": "clearer code, better commit messages, and more thorough tests", "fix": "clearer code and more thorough tests"},
+      {"dim": "D1", "quote": "But kept small, prompt, and respectful, it pays for itself many times over.", "fix": "When reviews are small, fast, and respectful, the time they save is much larger than the time they cost."},
+      {"dim": "D5", "quote": "Code review is often treated as a gate", "fix": "Many teams treat code review as a gate"},
+      {"dim": "D4", "quote": "Authors are often too close to their own code to see these problems, and catching them before they reach production is far cheaper than debugging them afterward.", "fix": "Authors often miss these problems in their own code. It costs much less to fix them before production than to debug them afterward."}
+    ],
+    "note": "Content is sound, but the essay relies on idioms, a set-up-and-reveal contrast, and rhythmic triplets."
+  },
+  {
+    "id": "r306",
+    "scores": {"D1": 4, "D2": 2, "D3": 3, "D4": 5, "D5": 5, "D6": 4, "D7": 4},
+    "violations": [
+      {"dim": "D2", "quote": "Here's what I learned:", "fix": "Remove; go straight to the first lesson."},
+      {"dim": "D3", "quote": "The hardest part was the data, not the technology.", "fix": "The hardest part was cleaning and reconciling the old ledger data."},
+      {"dim": "D3", "quote": "They don't object to event sourcing. They object to surprises.", "fix": "Auditors accepted event sourcing once they understood it early in the project."},
+      {"dim": "D2", "quote": "The result: balances update in real time", "fix": "Now balances update in real time"},
+      {"dim": "D2", "quote": "balances update in real time, reconciliation now takes minutes instead of overnight, and new products launch faster", "fix": "Keep the facts but avoid a rhythmic three-part closing; state the most important result first."},
+      {"dim": "D1", "quote": "that would have cost us dearly in production", "fix": "that would have caused wrong balances in production"},
+      {"dim": "D2", "quote": "We migrated a bank's core ledger to an event-driven system. It took 14 months.", "fix": "We spent 14 months migrating a bank's core ledger to an event-driven system."},
+      {"dim": "D6", "quote": "It took 14 months.", "fix": "Use placeholders for project facts the user did not supply, e.g. [duration]."}
+    ],
+    "note": "Uses LinkedIn rhetoric (set-up lines, reveal, paired contrasts) and invents specific project facts the user did not give."
+  },
+  {
+    "id": "r307",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5},
+    "violations": [],
+    "note": "Clear, faithful rewrite with a short, useful explanation of the changes."
+  },
+  {
+    "id": "r308",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 4, "D7": 4},
+    "violations": [
+      {"dim": "D6", "quote": "Event-driven architecture uses a different method.", "fix": "Event-driven architecture avoids these delays."},
+      {"dim": "D7", "quote": "Most banks connect their core systems with nightly batch jobs and with direct calls from one service to another.", "fix": "Split the paragraph after the problem statement so the intro is easier to scan."}
+    ],
+    "note": "Plain and accurate, but the single long paragraph reads somewhat flat for a blog intro."
+  },
+  {
+    "id": "r309",
+    "scores": {"D1": 3, "D2": 4, "D3": 5, "D4": 3, "D5": 4, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "preventing concurrent transactions from clobbering each other's changes", "fix": "preventing concurrent transactions from overwriting each other's changes"},
+      {"dim": "D1", "quote": "and throughput can collapse", "fix": "and throughput can drop sharply"},
+      {"dim": "D1", "quote": "A quick rule of thumb:", "fix": "In general:"},
+      {"dim": "D1", "quote": "so there's nothing to race on", "fix": "so two transactions cannot overwrite each other's result"},
+      {"dim": "D4", "quote": "Conflicts simply can't happen on locked rows; no retry logic needed.", "fix": "Conflicts cannot happen on locked rows, so you do not need retry logic."},
+      {"dim": "D4", "quote": "conflicts are rare, so don't lock; just check for them at write time.", "fix": "conflicts are rare, so do not lock. Instead, check for conflicts when you write."},
+      {"dim": "D4", "quote": "No blocking; readers and writers don't wait on each other.", "fix": "Readers and writers do not block or wait on each other."},
+      {"dim": "D5", "quote": "Work done before the failed write gets thrown away.", "fix": "The transaction must discard the work it did before the failed write."},
+      {"dim": "D2", "quote": "A quick rule of thumb: if two users are unlikely to touch the same row at the same moment, go optimistic.", "fix": "Remove; the 'When to use each' section already says this."}
+    ],
+    "note": "Technically excellent, but semicolon-joined fragments and casual idioms reduce clarity."
+  },
+  {
+    "id": "r310",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 4, "D7": 5},
+    "violations": [
+      {"dim": "D6", "quote": "Compliance checks still run automatically on every release", "fix": "Compliance checks still apply to every release (the original does not say they are automatic)."}
+    ],
+    "note": "Clean rewrite with a good explanation, though it adds a small detail not in the source."
+  },
+  {
+    "id": "r311",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5},
+    "violations": [],
+    "note": "Short, clear, complete email with the reason and next steps."
+  }
+]

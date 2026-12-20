@@ -1,0 +1,62 @@
+[
+  {"id": "r200", "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5}, "violations": [], "note": "Clear, complete incident summary with no notable problems."},
+  {"id": "r201", "scores": {"D1": 5, "D2": 4, "D3": 5, "D4": 5, "D5": 5, "D6": 4, "D7": 4}, "violations": [
+    {"dim": "D2", "quote": "how fast we approve a loan, catch a fraudulent payment, or answer a customer's question", "fix": "how fast we approve loans and catch fraudulent payments"}
+  ], "note": "Plain and warm, but only mildly inspiring and leans on a rhythmic list of three."},
+  {"id": "r202", "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 4, "D7": 4}, "violations": [], "note": "Clear and well organized, but runs about 300 words against a 250-word request and repeats 'the author'/'the reviewer' stiffly."},
+  {"id": "r203", "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5}, "violations": [], "note": "Concrete, well-timed routine with a worked sizing example and no style problems."},
+  {"id": "r204", "scores": {"D1": 4, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 4, "D7": 4}, "violations": [
+    {"dim": "D1", "quote": "the stock held up better than the market during a pullback", "fix": "the stock fell less than the market during a pullback"},
+    {"dim": "D6", "quote": "A rising line means that investors buy this stock more than the average stock.", "fix": "A rising line means that the stock's price has risen more, or fallen less, than the index."}
+  ], "note": "Accurate and thorough, but one loose causal claim about investor buying and a stray RS Rating paragraph after the Limits section."},
+  {"id": "r205", "scores": {"D1": 4, "D2": 5, "D3": 4, "D4": 5, "D5": 5, "D6": 5, "D7": 5}, "violations": [
+    {"dim": "D1", "quote": "The controller does not apply the formula blindly.", "fix": "Several rules adjust the result of the formula."},
+    {"dim": "D3", "quote": "The controller does not apply the formula blindly. Several rules adjust the result:", "fix": "Several rules adjust the result of the formula:"}
+  ], "note": "Accurate and well structured; one idiomatic negation sets up a section."},
+  {"id": "r206", "scores": {"D1": 5, "D2": 3, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 4}, "violations": [
+    {"dim": "D2", "quote": "Picture a customer who taps \"Pay $80\" on your checkout page", "fix": "Suppose a customer taps \"Pay $80\" on your checkout page"},
+    {"dim": "D2", "quote": "a refund, a support ticket, and a customer who trusts your product less", "fix": "a refund and a support ticket, and the customer may trust your product less"},
+    {"dim": "D2", "quote": "Then ask your team one question before launch: \"What happens if this request is sent twice?\"", "fix": "Before launch, check with your team that a repeated request does not charge the customer twice."}
+  ], "note": "Persuasive and concrete, but uses a staged scenario, a rhythmic triple, and a slogan-like closing question."},
+  {"id": "r207", "scores": {"D1": 3, "D2": 4, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 4}, "violations": [
+    {"dim": "D1", "quote": "the parts that drain your energy", "fix": "the parts that tire you"},
+    {"dim": "D1", "quote": "Your answer points you toward a direction.", "fix": "Your answer helps you choose a path."},
+    {"dim": "D1", "quote": "check whether the experiment gave you more energy", "fix": "check whether you enjoyed the work more"},
+    {"dim": "D2", "quote": "**What do you want more of?**", "fix": "**Decide what you want more of.**"}
+  ], "note": "Helpful and well organized, but uses several energy and direction idioms."},
+  {"id": "r208", "scores": {"D1": 4, "D2": 5, "D3": 5, "D4": 4, "D5": 5, "D6": 5, "D7": 4}, "violations": [
+    {"dim": "D4", "quote": "RSI uses only the stock's own price, so people often confuse the two.", "fix": "RSI uses only the stock's own price. People often confuse the two because the names are similar."},
+    {"dim": "D1", "quote": "the stock moves in step with the index", "fix": "the stock moves by the same percentage as the index"}
+  ], "note": "Accurate and clear, but the opening sentence pair has a broken 'so' that confuses the reader."},
+  {"id": "r209", "scores": {"D1": 5, "D2": 4, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5}, "violations": [
+    {"dim": "D2", "quote": "and that person is often us, six months later", "fix": "and that person is often one of us."}
+  ], "note": "Kind, clear, and actionable; one small rhetorical flourish."},
+  {"id": "r210", "scores": {"D1": 4, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5}, "violations": [
+    {"dim": "D1", "quote": "each person may have a different picture of the result", "fix": "each person may expect a different result"}
+  ], "note": "Clear opinion with concrete reasons and a proportionate scope; one mild figurative phrase."},
+  {"id": "r211", "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 4, "D5": 5, "D6": 5, "D7": 5}, "violations": [
+    {"dim": "D4", "quote": "You need streaming features, such as server-sent events, WebSockets, or long-lived connections, with backpressure.", "fix": "You need streaming features with backpressure. Examples are server-sent events, WebSockets, and long-lived connections."}
+  ], "note": "Accurate, well-reasoned recommendation; one sentence buries its key qualifier at the end."},
+  {"id": "r212", "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5}, "violations": [], "note": "Clear, accurate explanation with no notable problems."},
+  {"id": "r213", "scores": {"D1": 5, "D2": 5, "D3": 4, "D4": 4, "D5": 5, "D6": 5, "D7": 4}, "violations": [
+    {"dim": "D3", "quote": "This is general information, not personal financial advice.", "fix": "This is general information and does not consider your personal finances."},
+    {"dim": "D4", "quote": "Frequent trades add up these costs.", "fix": "If you trade often, these costs add up."}
+  ], "note": "Direct, correct answer; one awkward sentence and a reflexive contrast in the disclaimer."},
+  {"id": "r214", "scores": {"D1": 5, "D2": 4, "D3": 5, "D4": 5, "D5": 5, "D6": 4, "D7": 4}, "violations": [
+    {"dim": "D2", "quote": "move real money for real customers", "fix": "move customers' money"}
+  ], "note": "Plain and friendly, but flat for a request that asked for an inspiring message."},
+  {"id": "r215", "scores": {"D1": 4, "D2": 5, "D3": 5, "D4": 4, "D5": 5, "D6": 5, "D7": 4}, "violations": [
+    {"dim": "D1", "quote": "which makes payments more reliable without any risk of double charges", "fix": "which makes payments more reliable and prevents double charges"},
+    {"dim": "D4", "quote": "Retries happen every day because of mobile networks, timeouts, and impatient users who tap twice, so this is a normal case that we must design for.", "fix": "Retries happen every day because of mobile networks, timeouts, and users who tap twice. We must design for this normal case."}
+  ], "note": "Strong business case, but a few long sentences make the paragraph dense."},
+  {"id": "r216", "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5}, "violations": [], "note": "Accurate, clear, short summary with no notable problems."},
+  {"id": "r217", "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 4, "D7": 5}, "violations": [
+    {"dim": "D6", "quote": "Product teams can now ship features faster and with less manual work.", "fix": "Product teams can now ship features faster."}
+  ], "note": "Good plain rewrite, but it adds a claim ('less manual work') that the original does not state."},
+  {"id": "r218", "scores": {"D1": 4, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5}, "violations": [
+    {"dim": "D1", "quote": "so you can see whether the work paid off", "fix": "so you can see whether the work reduced incidents and delays"}
+  ], "note": "Well-structured, concrete memo; one small idiom."},
+  {"id": "r219", "scores": {"D1": 5, "D2": 4, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5}, "violations": [
+    {"dim": "D2", "quote": "What was the hardest part of yours?", "fix": "If you have done a similar migration, I'd like to hear what was hardest for you."}
+  ], "note": "Concrete, readable post that suits the genre; ends on an engagement question."}
+]

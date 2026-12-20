@@ -1,0 +1,18 @@
+[
+{"id":"p100","winner":"A","strength":2,"reason":"A is warm and actually inspiring as requested, while B reads flat and includes a placeholder."},
+{"id":"p101","winner":"B","strength":1,"reason":"B flows logically from market to stocks and briefly explains why each check matters, though A's time estimates are also useful."},
+{"id":"p102","winner":"B","strength":1,"reason":"B explains the reasoning in clear prose and ends with a practical decision procedure, while A is denser."},
+{"id":"p103","winner":"A","strength":1,"reason":"A's rewrite keeps the technical meaning more precisely and its short change notes are helpful."},
+{"id":"p104","winner":"B","strength":1,"reason":"B covers the essentials clearly and with less bulk, though A has a bit more depth."},
+{"id":"p105","winner":"A","strength":1,"reason":"A gives the answer upfront and stays concise, while B is thorough but longer than needed."},
+{"id":"p106","winner":"A","strength":1,"reason":"A is concise and practical, while B covers similar ground at greater length."},
+{"id":"p107","winner":"B","strength":2,"reason":"B is punchier and has more specific, memorable lessons, which fits the LinkedIn request better."},
+{"id":"p108","winner":"B","strength":1,"reason":"B is a tighter, more concrete memo that better fits 'short', although it assumes the PM has already agreed."},
+{"id":"p109","winner":"B","strength":2,"reason":"B stays faithful to the original, while A invents facts about splitting services."},
+{"id":"p110","winner":"B","strength":1,"reason":"B answers fully and clearly in far fewer words than A."},
+{"id":"p111","winner":"B","strength":1,"reason":"B adds a root cause section and owners for the action items, which makes it a more useful incident summary."},
+{"id":"p112","winner":"A","strength":2,"reason":"A is short as requested, accurate, and adds the nuance about healthy networks."},
+{"id":"p113","winner":"A","strength":1,"reason":"A builds its case in clear, concrete steps, while B leans on rhetorical flourishes."},
+{"id":"p114","winner":"A","strength":1,"reason":"The two are nearly identical, but A's note that the rule applies to everyone adds kindness."},
+{"id":"p115","winner":"B","strength":1,"reason":"B is clearly organized, gives the peak-to-trough decline, and avoids A's idioms."}
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "r200",
+    "scores": {"D1": 3, "D2": 4, "D3": 5, "D4": 4, "D5": 4, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "These are often the sweet spot.", "fix": "These are often the best choice for a tool like this."},
+      {"dim": "D1", "quote": "deploying to the existing cluster is a well-trodden path", "fix": "other teams already deploy to the existing cluster in a standard way"},
+      {"dim": "D1", "quote": "because the operational cost has already been paid", "fix": "because another team already runs and maintains the cluster"},
+      {"dim": "D2", "quote": "Here's how I'd think about it.", "fix": "(delete the sentence)"},
+      {"dim": "D4", "quote": "Cluster upgrades (managed services like EKS, GKE, or AKS help, but you still own node pools, add-ons, and version bumps)", "fix": "Cluster upgrades. Managed services like EKS, GKE, or AKS help, but your team still manages node pools, add-ons, and version upgrades."},
+      {"dim": "D5", "quote": "most of that is handled for you", "fix": "the provider handles most of that work"}
+    ],
+    "note": "Mostly clear and helpful, but a few idioms (sweet spot, well-trodden path) add decoration."
+  },
+  {
+    "id": "r201",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5},
+    "violations": [],
+    "note": "Clear, warm, and complete reply with no notable problems."
+  },
+  {
+    "id": "r202",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D7", "quote": "The load is small. Fifty users may send a few requests per second at the busiest time. One small instance can handle this.", "fix": "The load is small: fifty users may send a few requests per second at the busiest time, which one small instance can handle."}
+    ],
+    "note": "Plain and accurate, but many short sentences in a row make some sections read as choppy."
+  },
+  {
+    "id": "r203",
+    "scores": {"D1": 5, "D2": 4, "D3": 5, "D4": 5, "D5": 5, "D6": 4, "D7": 3},
+    "violations": [
+      {"dim": "D7", "quote": "I understand that this caused you trouble.", "fix": "I understand how frustrating it is to wait longer than expected for your money."},
+      {"dim": "D7", "quote": "While the maintenance ran, the receiving bank could not accept incoming transfers. It processed your transfer after the maintenance ended. As a result, the money reached the account later than usual.", "fix": "The receiving bank could not accept incoming transfers during the maintenance, so it processed your transfer only after the maintenance ended."},
+      {"dim": "D2", "quote": "We are sorry again for the delay.", "fix": "(delete, since the apology is already given at the start)"}
+    ],
+    "note": "Correct content, but the short, stiff sentences make the email sound robotic rather than warm."
+  },
+  {
+    "id": "r204",
+    "scores": {"D1": 3, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5},
+    "violations": [
+      {"dim": "D1", "quote": "join the sync with the outcome in hand", "fix": "join the sync after the release results are known"},
+      {"dim": "D1", "quote": "Wednesday gives everyone room to focus on the release on Monday", "fix": "With the sync on Wednesday, everyone can focus on the release on Monday"},
+      {"dim": "D1", "quote": "we'll figure something out", "fix": "we'll find another option"}
+    ],
+    "note": "Short and helpful email, but it uses a few idioms where literal wording would work."
+  },
+  {
+    "id": "r205",
+    "scores": {"D1": 4, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "can put stress on banks and heavily indebted borrowers", "fix": "can cause losses or payment problems for banks and heavily indebted borrowers"},
+      {"dim": "D7", "quote": "Savings accounts and bonds pay more interest. So some people save more of their income and spend less of it.", "fix": "Because savings accounts and bonds pay more interest, some people save more of their income and spend less of it."}
+    ],
+    "note": "Accurate and well organized, though repeated sentence-initial 'So' makes parts slightly choppy."
+  },
+  {
+    "id": "r206",
+    "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5},
+    "violations": [],
+    "note": "Direct, correct, and complete answer with useful caveats and no style problems."
+  },
+  {
+    "id": "r207",
+    "scores": {"D1": 4, "D2": 5, "D3": 5, "D4": 4, "D5": 5, "D6": 5, "D7": 5},
+    "violations": [
+      {"dim": "D4", "quote": "The CAP theorem says that a distributed data system can guarantee at most two of three properties at the same time: consistency (every read sees the most recent write), availability (every request gets a response), and partition tolerance (the system keeps working when the network splits nodes apart).", "fix": "The CAP theorem says that a distributed data system can guarantee at most two of three properties at the same time. Consistency means every read sees the most recent write. Availability means every request gets a response. Partition tolerance means the system keeps working when the network cuts off some nodes from others."},
+      {"dim": "D1", "quote": "When the network is healthy", "fix": "When the network has no partition"}
+    ],
+    "note": "Accurate summary, but the first sentence packs three definitions into one long sentence."
+  },
+  {
+    "id": "r208",
+    "scores": {"D1": 2, "D2": 3, "D3": 4, "D4": 3, "D5": 5, "D6": 5, "D7": 4},
+    "violations": [
+      {"dim": "D1", "quote": "may not hear about it until hours later", "fix": "may not receive the payment data until hours later"},
+      {"dim": "D1", "quote": "fraud slips through before anyone flags it", "fix": "fraudulent payments complete before the fraud model checks them"},
+      {"dim": "D1", "quote": "Event-driven architecture closes the gap.", "fix": "Event-driven architecture removes this delay."},
+      {"dim": "D1", "quote": "what that shift looks like in practice", "fix": "how this change works in practice"},
+      {"dim": "D2", "quote": "the bank stops waiting on schedules and starts working in real time", "fix": "each system receives changes within seconds instead of after the nightly batch"},
+      {"dim": "D2", "quote": "what that shift looks like in practice, why it matters more for banks than for most industries, and how to start", "fix": "I'll explain how the change works and how a bank can start it without rewriting the core banking platform."},
+      {"dim": "D4", "quote": "That gap costs money: fraud slips through before anyone flags it, customers see balances that don't match their spending, and every new product needs another point-to-point integration that someone has to maintain.", "fix": "This delay costs money in three ways. Fraud checks run too late. Customers see balances that do not match their spending. Each new product also needs another point-to-point integration that someone has to maintain."},
+      {"dim": "D4", "quote": "When each system publishes what happened (a payment authorized, an account opened, a limit changed) and every interested system can react the moment it happens, the bank stops waiting", "fix": "In this design, each system publishes an event when something happens, such as an authorized payment. Other systems can then act on that event immediately."}
+    ],
+    "note": "Strong content, but figurative phrases (closes the gap, slips through, hear about it) and rhythmic triads fill the paragraph."
+  },
+  {
+    "id": "r209",
+    "scores": {"D1": 4, "D2": 5, "D3": 5, "D4": 5, "D5": 5, "D6": 5, "D7": 5},
+    "violations": [
+      {"dim": "D1", "quote": "the other services never hear about it", "fix": "the other services never receive the event"}
+    ],
+    "note": "Clear, accurate, and well structured; only one minor personification."
+  },
+  {
+    "id": "r210",
+    "scores": {"D1": 5, "D2": 4, "D3": 5, "D4": 5, "D5": 5, "D6": 4, "D7": 4},
+    "violations": [
+      {"dim": "D2", "quote": "Here is what I learned.", "fix": "I learned five lessons."},
+      {"dim": "D6", "quote": "Last year, my team moved a bank's ledger to an event-driven system.", "fix": "Open with the most surprising result, for example: \"We moved a bank's ledger to events in 14 months with no data loss and no downtime.\""}
+    ],
+    "note": "Plain and useful, but it is less punchy than the user asked for and uses a set-up line."
+  },
+  {
+    "id": "r211",
+    "scores": {"D1": 4, "D2": 5, "D3": 3, "D4": 4, "D5": 5, "D6": 5, "D7": 5},
+    "violations": [
+      {"dim": "D3", "quote": "which of these you would find energizing, not just which one comes next", "fix": "which of these you would enjoy doing every day"},
+      {"dim": "D3", "quote": "the obstacle may be the company, not you", "fix": "the company may not offer a way for you to grow"},
+      {"dim": "D1", "quote": "the path forward becomes less clear", "fix": "it becomes less clear how to get promoted"},
+      {"dim": "D4", "quote": "This involves more writing, alignment, and influence, and less time writing code.", "fix": "In this role, you spend more time writing documents and aligning teams, and less time writing code."}
+    ],
+    "note": "Helpful and well organized, but it uses two contrastive 'not X' phrasings and a path metaphor."
+  }
+]
