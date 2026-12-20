@@ -1,0 +1,181 @@
+[
+{"id":"r084","scores":{"D1":4,"D2":4,"D3":5,"D4":3,"D5":5,"D6":5,"D7":5,"D8":5},
+"stuck_points":[],
+"teach_back":"The app links to your bank accounts and cards, sorts each purchase into a category, and sends a weekly summary of where your money went. You can set a budget quickly and get a warning before you exceed it.",
+"violations":[
+{"dim":"D4","quote":"Most people don't overspend on purpose; they just lose track of small purchases","fix":"Most people don't overspend on purpose. They lose track of small purchases that add up by the end of the month."},
+{"dim":"D4","quote":"Our app connects to your bank accounts and cards, sorts every transaction into clear categories automatically, and shows you exactly where your money went in a simple weekly summary.","fix":"Our app connects to your bank accounts and cards and sorts each purchase into a category. Each week, it shows you where your money went."},
+{"dim":"D1","quote":"get a heads-up before you go over it","fix":"get a warning before you go over it"},
+{"dim":"D2","quote":"Set a budget in under a minute, get a heads-up before you go over it, and finally feel in control","fix":"Set a budget in under a minute and get a warning before you go over it."}
+],
+"note":"The pitch is clear and complete; the main problem is two long sentences, one joined by a semicolon."},
+{"id":"r085","scores":{"D1":5,"D2":5,"D3":5,"D4":5,"D5":5,"D6":5,"D7":5,"D8":5},
+"stuck_points":[],
+"teach_back":"From next week, the weekly team meeting moves from Monday to Wednesday because Monday overlaps with release work. The time and link stay the same, and people with a Wednesday conflict should reply by a given day.",
+"violations":[],
+"note":"No real problems; the email is short, clear, and gives the reason and the next steps."},
+{"id":"r086","scores":{"D1":2,"D2":3,"D3":5,"D4":4,"D5":4,"D6":5,"D7":4,"D8":3},
+"stuck_points":[
+{"quote":"the \"spike\" protein on SARS-CoV-2","why":"The text does not say that SARS-CoV-2 is the virus that causes COVID-19."},
+{"quote":"carry it to the lymph nodes","why":"The reader does not know what lymph nodes are or why the cells go there."},
+{"quote":"only the few whose receptors happen to match this particular antigen","why":"Receptors are never explained, so the reader cannot picture how a cell 'matches' an antigen."},
+{"quote":"B cells turn into plasma cells","why":"T cells, B cells, and plasma cells appear as names with little explanation of what each is."},
+{"quote":"mark it for destruction","why":"The text does not say what destroys the marked virus."}
+],
+"teach_back":"A vaccine shows the immune system a harmless part or version of a virus. Immune cells that match it multiply, make antibodies, and leave long-lived memory cells. If the real virus arrives later, the memory cells respond within days instead of weeks, so the illness is prevented or milder.",
+"violations":[
+{"dim":"D1","quote":"a safe preview of a virus","fix":"a harmless part or version of a virus"},
+{"dim":"D1","quote":"Building an army.","fix":"Multiplying."},
+{"dim":"D1","quote":"a \"wanted poster\" of a virus","fix":"a harmless sample of a virus's features"},
+{"dim":"D1","quote":"finding the right cells and ramping them up","fix":"finding the matching cells and making them multiply"},
+{"dim":"D2","quote":"These are the real payoff of vaccination.","fix":"These memory cells are the main result of vaccination."},
+{"dim":"D2","quote":"**In short:** a vaccine shows your immune system a \"wanted poster\" of a virus","fix":"Remove the closing summary or state one new fact."},
+{"dim":"D8","quote":"carry it to the lymph nodes","fix":"carry it to the lymph nodes, small organs where immune cells gather"},
+{"dim":"D8","quote":"only the few whose receptors happen to match","fix":"only the few cells whose surface sensors (receptors) fit this antigen"}
+],
+"note":"Accurate and well ordered, but it relies on metaphors and leaves several immune-system terms unexplained for a cold reader."},
+{"id":"r087","scores":{"D1":3,"D2":3,"D3":4,"D4":4,"D5":5,"D6":5,"D7":4,"D8":3},
+"stuck_points":[
+{"quote":"Setting entries, stop-losses, and profit targets","why":"Entries and stop-losses are trading terms that the text never defines."},
+{"quote":"reacting to news or gaps at the open","why":"The reader does not know what a 'gap at the open' is."},
+{"quote":"Spreads, slippage, and possibly fees add up","why":"Spreads and slippage are never explained."},
+{"quote":"Choosing an asset allocation","why":"Asset allocation and rebalancing are not explained."},
+{"quote":"your stop may fill at a much worse price","why":"Depends on stop-loss, which was never defined, so the reader cannot follow the risk."},
+{"quote":"a **core-and-satellite** setup","why":"The label is named before it is explained; the explanation follows, but the term itself adds nothing."}
+],
+"teach_back":"For a person with a full-time job, long-term investing in low-cost index funds usually beats swing trading. Swing trading needs hours of research and quick reactions during work hours, costs more in taxes and fees, and most small traders do worse than an index. If you want to try it, use only a small share of your money and compare your results with an index fund.",
+"violations":[
+{"dim":"D1","quote":"the odds are stacked against most retail traders","fix":"most retail traders lose to the market"},
+{"dim":"D1","quote":"which eats into returns","fix":"which lowers returns"},
+{"dim":"D1","quote":"Time in the market works for you.","fix":"The longer you hold, the more your returns compound."},
+{"dim":"D2","quote":"Here's the reasoning.","fix":"Delete."},
+{"dim":"D2","quote":"If you're not beating it after a year or two, that's useful information.","fix":"If you are not beating it after a year or two, move that money into the index fund."},
+{"dim":"D3","quote":"an optional, small-scale side activity, not the main plan","fix":"an optional, small side activity"},
+{"dim":"D8","quote":"Setting entries, stop-losses, and profit targets","fix":"Deciding when to buy, the price at which to sell automatically to cap a loss (a stop-loss), and the price at which to take profit"},
+{"dim":"D8","quote":"Spreads, slippage, and possibly fees add up","fix":"The gap between buy and sell prices, worse-than-expected fill prices, and fees add up"}
+],
+"note":"The advice is sound and leads with the answer, but many trading terms are left undefined for a cold reader."},
+{"id":"r088","scores":{"D1":5,"D2":5,"D3":5,"D4":5,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"during a partition the system must choose between consistency and availability","why":"The text does not state why a partition forces the choice: that machines on each side cannot learn about each other's writes."}
+],
+"teach_back":"A distributed data store keeps copies of data on several networked machines. When the network breaks between them, the system must either refuse some requests to keep data correct, or answer every request and risk returning old data. When the network works, it can do both.",
+"violations":[
+{"dim":"D8","quote":"As a result, during a partition the system must choose between consistency and availability.","fix":"During a partition, machines on each side cannot see each other's new writes. So the system must choose between consistency and availability."}
+],
+"note":"Clear and accurate; it only skips the step that explains why a partition forces the trade-off, and the many short sentences read slightly choppy."},
+{"id":"r089","scores":{"D1":3,"D2":3,"D3":3,"D4":4,"D5":4,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"an off-by-one mistake, a race condition","why":"A cold reader does not know these programming error types."},
+{"quote":"before merging","why":"Merging is not explained."}
+],
+"teach_back":"Code review means another engineer reads a change before it is added to the codebase. It catches bugs early, spreads knowledge of the system across the team, keeps code consistent, and pushes authors to write clearer code. It costs time, but small and quick reviews are worth it.",
+"violations":[
+{"dim":"D1","quote":"Code review is often treated as a gate: a box to check before merging.","fix":"Teams often treat code review as a required step before merging."},
+{"dim":"D1","quote":"Authors are often too close to their own code","fix":"Authors often miss problems in their own code"},
+{"dim":"D1","quote":"it pays for itself many times over","fix":"it saves more time than it costs"},
+{"dim":"D3","quote":"That framing undersells it.","fix":"Delete and state the benefits directly."},
+{"dim":"D3","quote":"But bug-finding is only part of the value. Code review is also how knowledge spreads","fix":"Code review also spreads knowledge through a team."},
+{"dim":"D2","quote":"improving quality, spreading knowledge, and building shared standards","fix":"Keep the list but drop the rhythmic framing, or list the benefits in later paragraphs only."},
+{"dim":"D2","quote":"kept small, prompt, and respectful","fix":"if reviews are small and done quickly"},
+{"dim":"D8","quote":"an off-by-one mistake, a race condition","fix":"an error that counts one item too many or too few"}
+],
+"note":"Well organized and complete, but it uses stock metaphors, a 'not just X' set-up, and some unexplained programming terms."},
+{"id":"r090","scores":{"D1":3,"D2":3,"D3":5,"D4":5,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"**A = P × (1 + r)ⁿ**","why":"The text defines P, r, and n but never says what A is."},
+{"quote":"Time in the market matters more","why":"The text is about saving and interest; 'the market' appears without explanation."},
+{"quote":"dividends and interest stay invested","why":"Dividends are not explained."}
+],
+"teach_back":"Compound interest pays interest on your earlier interest as well as on your original money, so growth speeds up over time. Because of that, money saved early grows far more than money saved later: someone who saves for 10 years from age 25 can end with more than someone who saves for 30 years from age 35. The same effect makes fees and credit card debt grow.",
+"violations":[
+{"dim":"D1","quote":"time has an outsized effect","fix":"time has a large effect"},
+{"dim":"D1","quote":"can eat a large share of your final balance","fix":"can reduce your final balance by a large amount"},
+{"dim":"D1","quote":"**time is the most powerful ingredient**, and it's the one you can't get back","fix":"time matters most, so start early"},
+{"dim":"D2","quote":"The bottom line: with compound interest, **time is the most powerful ingredient**","fix":"Delete the closing line."},
+{"dim":"D2","quote":"Your gains start generating their own gains.","fix":"Merge into the first sentence."},
+{"dim":"D8","quote":"**A = P × (1 + r)ⁿ**","fix":"Add: A is the amount after n years."}
+],
+"note":"Correct and well illustrated, but it uses some figurative closing lines and leaves A in the formula and 'dividends' undefined."},
+{"id":"r091","scores":{"D1":5,"D2":5,"D3":5,"D4":5,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"It also uses k different hash functions.","why":"The next sentence gives the effect, but the reader does not learn that a hash function always gives the same output for the same item, which the method depends on."},
+{"quote":"Some CDNs store a file in the cache","why":"CDN and cache are not explained."},
+{"quote":"m = −n × ln(p) / (ln 2)²","why":"ln is not explained; a cold reader may not know the natural logarithm."},
+{"quote":"A counting Bloom filter or a cuckoo filter supports deletes.","why":"These alternatives are named without any explanation."}
+],
+"teach_back":"A Bloom filter is a bit array plus several hash functions that map each item to a few bit positions. Adding an item sets those bits; checking an item says 'definitely not' if any bit is 0 and 'probably yes' if all are 1. It uses little memory, so you put it in front of a slow lookup when most lookups are for items that are not there.",
+"violations":[
+{"dim":"D8","quote":"Some CDNs store a file in the cache only on its second request.","fix":"Some content delivery networks (services that keep copies of files on servers near users) store a file only on its second request."},
+{"dim":"D8","quote":"A counting Bloom filter or a cuckoo filter supports deletes.","fix":"Other structures, such as a counting Bloom filter, store small counters instead of bits and so support deletes."}
+],
+"note":"Clear, correct, with a worked example; only a few named systems and terms are left unexplained, and the many short sentences read slightly flat."},
+{"id":"r092","scores":{"D1":4,"D2":3,"D3":4,"D4":5,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"though maybe not for the reasons people usually give","why":"The text never says what reasons people usually give, so the reader cannot see which benefits differ."},
+{"quote":"design docs, RFCs, incident reports","why":"RFC is not explained."}
+],
+"teach_back":"Writing technical blog posts is usually worth it for backend engineers. It deepens your understanding, gives you a record of invisible work, and can bring job offers, but it takes many hours and most posts get little traffic. Write about specific problems you solved, at a pace you can keep.",
+"violations":[
+{"dim":"D2","quote":"The payoff is real, but it's slow and uneven","fix":"The benefits come slowly and unevenly"},
+{"dim":"D2","quote":"This alone justifies the effort for many people.","fix":"For many people, this benefit is enough."},
+{"dim":"D2","quote":"You'll find out quickly whether it's for you.","fix":"Delete."},
+{"dim":"D3","quote":"explain why something works, not just that it works","fix":"explain why something works"},
+{"dim":"D1","quote":"go in with the right expectations","fix":"expect slow results"},
+{"dim":"D8","quote":"though maybe not for the reasons people usually give","fix":"Delete, or name the usual reasons."}
+],
+"note":"Helpful and well structured, but the opening teases a contrast it never delivers and some lines are added for effect."},
+{"id":"r093","scores":{"D1":3,"D2":5,"D3":4,"D4":4,"D5":5,"D6":5,"D7":4,"D8":3},
+"stuck_points":[
+{"quote":"a blocked virtual thread unmounts from its carrier thread","why":"Unmount and carrier thread are not explained, so the reader cannot see why this saves resources."},
+{"quote":"backpressure, schedulers","why":"Backpressure is used several times and never defined."},
+{"quote":"reactive drivers (R2DBC, reactive Mongo, etc.)","why":"R2DBC is an unexplained acronym."},
+{"quote":"Java 24 (JEP 491) fixed the `synchronized` case","why":"JEP is not explained."},
+{"quote":"`-Djdk.tracePinnedThreads=full` or JFR events","why":"JFR is not explained."},
+{"quote":"(semaphores, pool sizing, bulkheads)","why":"Bulkheads is jargon with no explanation."},
+{"quote":"Structured concurrency is improving this","why":"Structured concurrency is never explained."}
+],
+"teach_back":"For a new high-traffic Java 21 API, use ordinary blocking code on virtual threads, because it handles many waiting requests as well as WebFlux and is simpler to write and debug. Choose WebFlux only for streaming or heavy async composition, or if the team already uses it. Watch for threads getting stuck to their underlying OS threads in Java 21 and for database connection limits.",
+"violations":[
+{"dim":"D1","quote":"I'd lean toward **virtual threads**","fix":"I recommend virtual threads"},
+{"dim":"D1","quote":"have a real learning curve","fix":"take time to learn"},
+{"dim":"D1","quote":"only reach for WebFlux","fix":"only use WebFlux"},
+{"dim":"D1","quote":"prefer `ReentrantLock` in hot paths","fix":"prefer ReentrantLock in code that runs very often"},
+{"dim":"D3","quote":"Virtual threads help with waiting, not computing.","fix":"Virtual threads help only when requests spend time waiting for I/O."},
+{"dim":"D4","quote":"Load test early with realistic traffic, watch for pinning and connection pool saturation, and only reach for WebFlux if you have a concrete streaming or backpressure requirement that the simpler model can't handle well.","fix":"Load test early with realistic traffic. Watch for pinning and a full connection pool. Use WebFlux only if you have a streaming or backpressure need that virtual threads cannot meet."},
+{"dim":"D8","quote":"a blocked virtual thread unmounts from its carrier thread","fix":"when a virtual thread waits for I/O, Java frees the OS thread that was running it"},
+{"dim":"D8","quote":"backpressure","fix":"backpressure (letting a slow consumer tell a fast producer to slow down)"}
+],
+"note":"Accurate and leads with a clear recommendation, but dense, unexplained jargon makes it hard for a cold reader to follow the reasons."},
+{"id":"r094","scores":{"D1":5,"D2":5,"D3":5,"D4":5,"D5":4,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"without changes to the core ledger","why":"The core ledger is not explained."},
+{"quote":"the bank may not post the transfer","why":"'Post' as a banking term is not explained."}
+],
+"teach_back":"Many banks handle payments in nightly batches, so different systems show different states for hours. In an event-driven design, each system announces a change as it happens and other systems receive it at once. The post will explain the benefits for fraud detection, consistent balances, and new products, and the costs.",
+"violations":[
+{"dim":"D5","quote":"Every other system that needs that fact receives it at once.","fix":"The platform sends that event at once to every other system that needs it."},
+{"dim":"D8","quote":"without changes to the core ledger","fix":"without changes to the core ledger, the system that records every account balance"}
+],
+"note":"Clear, concrete intro with a good example; only a couple of banking terms are left undefined."},
+{"id":"r095","scores":{"D1":3,"D2":4,"D3":5,"D4":4,"D5":5,"D6":5,"D7":4,"D8":3},
+"stuck_points":[
+{"quote":"the stock price, strike price, time to expiration","why":"Strike price and expiration are used without saying what an option is or what these mean."},
+{"quote":"(one standard deviation)","why":"Standard deviation is not explained."},
+{"quote":"Suppose you buy calls","why":"Call is never defined."},
+{"quote":"straddles, strangles, or iron condors","why":"These strategies are named without explanation."},
+{"quote":"the at-the-money straddle for the nearest expiration","why":"At-the-money and straddle are not explained, so the reader cannot use this tip."},
+{"quote":"collecting the inflated premium","why":"Premium (the price of an option) is not defined."}
+],
+"teach_back":"Implied volatility is the size of future price moves that today's option prices imply, found by running a pricing model backward. Before earnings, traders expect a big move and pay more for options, so IV rises. After the report, the uncertainty is gone, so IV falls sharply and option prices drop, even if the stock moved in the direction you bet.",
+"violations":[
+{"dim":"D1","quote":"backed out from the option's current price","fix":"calculated from the option's current price"},
+{"dim":"D1","quote":"IV crush catches a lot of people off guard","fix":"Many traders do not expect IV crush"},
+{"dim":"D1","quote":"a surprisingly large move blows through their range","fix":"the stock moves more than their range allows"},
+{"dim":"D1","quote":"Traders bid up option prices","fix":"Traders pay more for options"},
+{"dim":"D2","quote":"Here's the logic.","fix":"Delete."},
+{"dim":"D8","quote":"Suppose you buy calls","fix":"Suppose you buy call options (the right to buy the stock at a set price)"},
+{"dim":"D8","quote":"straddles, strangles, or iron condors","fix":"Remove the names or explain each briefly."}
+],
+"note":"The core explanation is correct and logical, but the trading section uses many option terms that the cold reader does not know."}
+]

@@ -95,8 +95,11 @@ def cmd_check(a):
         words = sum(x["words"] for x in d.values())
         sents = sum(x["sentences"] for x in d.values())
         viol = sum(x["violations"] for x in d.values())
+        fk = statistics.mean(x["fk_grade"] for x in d.values())
+        acr = sum(x["undefined_acronyms"] for x in d.values())
         print(f"{cond:8} answers={len(d):3} words={words:6} avg_sentence={words / max(sents, 1):5.1f} "
-              f"rule_hits_per_100w={100 * viol / max(words, 1):.2f}")
+              f"rule_hits_per_100w={100 * viol / max(words, 1):.2f} fk_grade={fk:4.1f} "
+              f"undefined_acronyms={acr}")
 
 
 def cmd_judge(a):
@@ -126,10 +129,17 @@ def cmd_judge(a):
         print(f"{cond:8} " + " ".join(f"{m:5.2f}" for m in means) + f"  {statistics.mean(means):.2f}")
 
 
-PAIR_PROMPT = """You are the busy, intelligent person who sent the request below. Two responses follow.
-Decide which response you would rather receive: which is easier and more pleasant to read, and still
-answers the request fully and correctly. Do not reward length. Position A or B means nothing.
-Return only JSON: {"winner": "A" | "B" | "tie", "strength": 1 | 2 | 3, "reason": "<one sentence>"}"""
+PAIR_PROMPT = """Two responses to the request below follow. Read each one as a cold reader: an intelligent
+adult who knows only what the request says about the person who asked, has no other background in the
+topic, and has not seen any earlier conversation. Do not use your own knowledge to fill gaps. A term
+used before the text explains it, or a skipped step in an argument, stops this reader.
+Decide which response this reader would rather receive. Judge these things, in this order:
+1. Easy to follow: the reader can follow it in one read, with no stuck points.
+2. It answers the request fully and correctly.
+3. It is pleasant to read.
+Do not reward length. Position A or B means nothing.
+Return only JSON: {"winner": "A" | "B" | "tie", "strength": 1 | 2 | 3,
+"easier_to_follow": "A" | "B" | "same", "reason": "<one sentence>"}"""
 
 
 def cmd_pairwise(a):
@@ -144,11 +154,15 @@ def cmd_pairwise(a):
                 f"### RESPONSE B\n{texts[1]}")
         j = parse_json(ask(a.judge_model, PAIR_PROMPT, user))
         win = "tie" if j["winner"] == "tie" else order["AB".index(j["winner"])]
-        return {"case": c["id"], "winner": win, "strength": j.get("strength"), "reason": j.get("reason")}
+        ef = j.get("easier_to_follow", "same")
+        ef = ef if ef == "same" else order["AB".index(ef)]
+        return {"case": c["id"], "winner": win, "strength": j.get("strength"),
+                "easier_to_follow": ef, "reason": j.get("reason")}
 
     rows = pmap(run, cases, a.workers)
     (RES / f"pairwise_{a.a}_vs_{a.b}.json").write_text(json.dumps(rows, indent=1))
-    print(dict(collections.Counter(r["winner"] for r in rows)))
+    print("winner:", dict(collections.Counter(r["winner"] for r in rows)))
+    print("easier to follow:", dict(collections.Counter(r["easier_to_follow"] for r in rows)))
 
 
 def main():

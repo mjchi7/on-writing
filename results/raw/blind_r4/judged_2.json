@@ -1,0 +1,183 @@
+[
+{"id":"r024","scores":{"D1":3,"D2":3,"D3":4,"D4":4,"D5":4,"D6":4,"D7":4,"D8":2},
+"stuck_points":[
+{"quote":"Event versioning and upcasting; old events live forever","why":"'upcasting' is never explained."},
+{"quote":"Read models often eventually consistent","why":"'eventually consistent' is used in the table before any explanation; the later UI bullet only partly explains it."},
+{"quote":"Concepts like aggregates, projections, snapshots, and eventual consistency","why":"'aggregates' and 'snapshots' are never explained."},
+{"quote":"you write compensating events","why":"'compensating events' is not explained, so the reader cannot see how bad data gets fixed."},
+{"quote":"crypto-shredding, for instance","why":"Named as a workaround with no explanation."},
+{"quote":"for example with the transactional outbox pattern","why":"Pattern named with no explanation."},
+{"quote":"apply it to **one bounded context**","why":"'bounded context' is never explained, and the reader needs it to act on the advice."},
+{"quote":"temporal tables (SQL Server, MariaDB, or Postgres extensions), or a change data capture tool","why":"'temporal tables' and 'change data capture' are offered as alternatives with no explanation of what they do."}],
+"teach_back":"A CRUD database keeps only the current state and overwrites rows when data changes. Event sourcing keeps every change as an event and rebuilds the state from those events, which gives a full history but adds complexity. A small team should usually use CRUD, add history tables where needed, and use event sourcing only for one part of the system that really needs a full history.",
+"violations":[
+{"dim":"D1","quote":"Where event sourcing shines","fix":"When event sourcing helps"},
+{"dim":"D1","quote":"Where it hurts","fix":"Drawbacks of event sourcing"},
+{"dim":"D1","quote":"adds a significant up-front and ongoing tax, and a small team feels that tax heavily","fix":"adds a lot of work at the start and later, and a small team has little time for that work."},
+{"dim":"D2","quote":"**The history is the business.**","fix":"Domains where you must record every change:"},
+{"dim":"D2","quote":"The reasons:","fix":"Remove the line and start the list."},
+{"dim":"D2","quote":"This gives you most of the practical benefits (auditability, integration) without committing the whole team to the complexity of event sourcing from day one.","fix":"Remove, or state one concrete benefit not stated above."},
+{"dim":"D8","quote":"apply it to **one bounded context**","fix":"apply it to one separate part of the system, such as billing"},
+{"dim":"D8","quote":"Event versioning and upcasting","fix":"Event versioning: code that converts old event formats into the new format when it reads them"},
+{"dim":"D4","quote":"You can't just run a migration. Events written two years ago must still be readable, so you need versioning and upcasters.","fix":"You cannot change old events with a migration. Your code must still read events written two years ago, so it must convert old formats when it reads them."}],
+"note":"The text uses many specialist terms (upcasting, bounded context, compensating events, aggregates) that the cold reader cannot follow."},
+
+{"id":"r025","scores":{"D1":5,"D2":5,"D3":5,"D4":5,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"The site's DNS settings point to the CDN","why":"DNS is never explained, so the reader does not see how a name lookup sends them to a nearby server."},
+{"quote":"a routing method called anycast","why":"Named with no explanation; the reader can skip it but must guess."},
+{"quote":"support newer protocols such as HTTP/2 and HTTP/3","why":"The reader does not know what these protocols are or why they are faster."}],
+"teach_back":"A CDN is a network of servers in many cities that keep copies of a website's files. Your browser gets files from a nearby copy, so data travels a shorter distance and fewer requests reach the site's main server. If the nearby server has no copy, it fetches the file from the main server once and keeps it for later visitors.",
+"violations":[
+{"dim":"D8","quote":"The site's DNS settings point to the CDN","fix":"The site's DNS settings (the system that turns a website name into a server address) point to the CDN"},
+{"dim":"D7","quote":"You type the website's address. The site's DNS settings point to the CDN, so the CDN directs you to a nearby edge server. It does this by DNS answers or by a routing method called anycast.","fix":"When you type the website's address, the address lookup points to the CDN, which sends you to a nearby edge server."}],
+"note":"Clear and complete; a few network terms (DNS, anycast, HTTP/2) appear without explanation."},
+
+{"id":"r026","scores":{"D1":3,"D2":3,"D3":4,"D4":4,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"with SHA-256","why":"Not explained as the name of one common hash function; the reader can guess."},
+{"quote":"store the salt alongside the hash","why":"The text does not say how login works with a salt (the server adds the stored salt to the typed password before hashing), so the reader must infer the step."},
+{"quote":"makes brute-forcing millions of guesses enormously expensive","why":"'brute-forcing' is not explained; also 'GPU' is not explained."}],
+"teach_back":"A hash function turns any input into a fixed-length code, always the same for the same input, and you cannot work back from the code to the input. Login systems store the hash of a password and compare it with the hash of what you type, so a stolen database does not reveal passwords. Real systems add a random salt to each password and use deliberately slow hash functions so attackers cannot guess quickly.",
+"violations":[
+{"dim":"D1","quote":"they get a pile of hashes","fix":"they get only the hashes"},
+{"dim":"D1","quote":"would unlock users' email, bank, and other accounts too","fix":"would let attackers log in to users' email, bank, and other accounts too"},
+{"dim":"D1","quote":"because attackers have tricks","fix":"because attackers have methods to guess passwords from hashes"},
+{"dim":"D1","quote":"A hash function is a one-way fingerprint for data.","fix":"A hash function turns data into a short code that cannot be turned back into the data."},
+{"dim":"D2","quote":"The payoff comes when something goes wrong:","fix":"Storing hashes protects users in these cases:"},
+{"dim":"D2","quote":"Here's how it works:","fix":"Remove the line."},
+{"dim":"D2","quote":"## Summary","fix":"Remove the summary, which repeats the text."},
+{"dim":"D4","quote":"General-purpose hashes like SHA-256 are designed to be *fast*, which is bad here: an attacker with a GPU can try billions of guesses per second.","fix":"General-purpose hashes like SHA-256 are fast. This helps attackers, because a graphics card can try billions of guesses per second."},
+{"dim":"D8","quote":"store the salt alongside the hash","fix":"store the salt with the hash. At login, the server adds the stored salt to the typed password and hashes the result."}],
+"note":"Accurate and easy to follow, but it uses several decorative words and set-up lines, and it skips how login works with a salt."},
+
+{"id":"r027","scores":{"D1":4,"D2":5,"D3":5,"D4":4,"D5":5,"D6":4,"D7":4,"D8":2},
+"stuck_points":[
+{"quote":"a momentum oscillator that only looks at the stock's own price","why":"'momentum oscillator' is not explained, so the contrast with RSI does not help."},
+{"quote":"William O'Neil's CAN SLIM approach and Investor's Business Daily","why":"Named with no explanation of who or what they are."},
+{"quote":"often while the stock is still in a base or consolidation","why":"'base' and 'consolidation' are trading terms the reader does not know."},
+{"quote":"may be ready to break out","why":"'break out' and 'chart pattern' are never explained, but the next two points depend on them."},
+{"quote":"compute RS against a sector ETF","why":"'sector ETF' is not explained."},
+{"quote":"A small-cap stock compared to the S&P 500 may give a different picture than one compared to the Russell 2000","why":"'small-cap' and 'Russell 2000' are not explained, so the reader cannot see why the benchmark matters."},
+{"quote":"`AAPL/SPY`","why":"The reader does not know that these are ticker symbols for Apple and an S&P 500 fund."}],
+"teach_back":"A relative strength line is a stock's price divided by a benchmark index's price, plotted over time. If the line rises, the stock does better than the market; if it falls, the stock does worse, whatever the price does. Traders use it to find stocks that lead the market and to confirm or doubt price moves.",
+"violations":[
+{"dim":"D1","quote":"it may be riding the market rather than showing its own strength","fix":"its rise may come from the whole market rising, not from the stock itself"},
+{"dim":"D1","quote":"stocks whose RS lines hold up or rise","fix":"stocks whose RS lines stay level or rise"},
+{"dim":"D8","quote":"while the stock is still in a base or consolidation","fix":"while the stock price still moves sideways in a narrow range"},
+{"dim":"D8","quote":"may be ready to break out","fix":"may be ready to rise above its recent highest price"},
+{"dim":"D8","quote":"a momentum oscillator","fix":"an indicator that measures how fast the stock's own price has changed recently"},
+{"dim":"D4","quote":"The absolute value doesn't matter much; what matters is the **direction**:","fix":"The number itself matters little. The direction of the line matters:"}],
+"note":"The core definition is clear, but most of the usage section relies on trading terms (base, breakout, ETF, small-cap) that the cold reader does not know."},
+
+{"id":"r028","scores":{"D1":5,"D2":5,"D3":5,"D4":5,"D5":5,"D6":4,"D7":4,"D8":5},
+"stuck_points":[],
+"teach_back":"The bank apologizes because a transfer took 3 days. The bank sent it on time, but the receiving bank was in scheduled maintenance and could not accept payments, so the money arrived late but in full and with no extra fee. The customer can check transfer status in the app.",
+"violations":[
+{"dim":"D6","quote":"and we did not charge any extra fee for the delay","fix":"Keep only if true; mark as a placeholder for the agent to confirm."},
+{"dim":"D6","quote":"If a transfer is delayed again, the status will show the reason.","fix":"Remove unless the app has this feature, or mark it for the agent to confirm."},
+{"dim":"D7","quote":"You expected the money sooner, and the delay may have caused problems for you.","fix":"I know you expected the money sooner, and I understand the delay may have caused problems."}],
+"note":"Clear and complete; it states some facts (no fee, status shows the reason) that the writer cannot know and should mark for confirmation."},
+
+{"id":"r029","scores":{"D1":5,"D2":4,"D3":5,"D4":5,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"A central bank sets a short-term policy rate.","why":"The text does not say what the policy rate is the rate of until the next sentences; the reader must hold the term briefly."},
+{"quote":"Rates work best against demand-driven inflation.","why":"'demand-driven inflation' is only implied by the earlier section; the reader must connect it."}],
+"teach_back":"A central bank raises its main interest rate, so banks charge more for loans and pay more on savings. People and companies then borrow and spend less, so sellers raise prices less and wage growth slows, which lowers inflation over one to two years. The cost is slower growth and more unemployment, and the method works poorly when inflation comes from a supply shortage.",
+"violations":[
+{"dim":"D2","quote":"**The cost is real.**","fix":"**Lower spending costs jobs.**"},
+{"dim":"D8","quote":"Rates work best against demand-driven inflation.","fix":"Rates work best when inflation comes from too much spending."}],
+"note":"Clear causal chain with a correct worked example; one punchline-style heading."},
+
+{"id":"r030","scores":{"D1":5,"D2":5,"D3":5,"D4":5,"D5":5,"D6":4,"D7":4,"D8":2},
+"stuck_points":[
+{"quote":"Kafka reassigns the partitions of a topic among the consumers in a group","why":"'Kafka', 'topic', 'partition', and 'consumer' are never explained, and the whole text depends on them."},
+{"quote":"One broker acts as the group coordinator","why":"'broker' is not explained."},
+{"quote":"Each consumer commits its offsets","why":"'offsets' and 'commit' are never explained, so the reader cannot follow steps 2 and 6 or the duplicate-work point."},
+{"quote":"stops sending heartbeats for longer than `session.timeout.ms`","why":"'heartbeats' is not explained."},
+{"quote":"a Kafka Streams app may need to restore a state store from its changelog topic","why":"'Kafka Streams', 'state store', and 'changelog topic' are not explained."},
+{"quote":"Use the cooperative sticky assignor","why":"'assignor' is not explained."},
+{"quote":"consider the new consumer group protocol (KIP-848","why":"'KIP-848' is not explained."},
+{"quote":"Watch the consumer lag metric for the group.","why":"'consumer lag' is not explained."}],
+"teach_back":"A group of consumers shares the work of reading a stream of messages, and each part of the stream goes to one consumer. When a consumer joins, leaves, or stops responding, the group pauses and redistributes the parts, and during that pause no messages are read. Messages pile up, so they wait longer, which shows up as a latency spike; newer settings let only the moved parts pause.",
+"violations":[
+{"dim":"D8","quote":"Kafka reassigns the partitions of a topic among the consumers in a group","fix":"Add first: Kafka stores messages in named streams called topics. Each topic is split into partitions. A consumer is a program that reads messages."},
+{"dim":"D8","quote":"Each consumer commits its offsets","fix":"Each consumer saves its offsets (its position in each partition)"},
+{"dim":"D8","quote":"One broker acts as the group coordinator","fix":"One Kafka server (a broker) acts as the group coordinator"},
+{"dim":"D8","quote":"stops sending heartbeats","fix":"stops sending its regular 'I am alive' messages (heartbeats)"},
+{"dim":"D8","quote":"restore a state store from its changelog topic","fix":"rebuild its local data from a backup stored in Kafka"},
+{"dim":"D8","quote":"Watch the consumer lag metric for the group.","fix":"Watch consumer lag, the number of messages that wait to be read."}],
+"note":"The text is plain and well ordered but never explains Kafka's basic terms (topic, partition, broker, offset), so the cold reader cannot follow it."},
+
+{"id":"r031","scores":{"D1":5,"D2":5,"D3":5,"D4":5,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"A large buffer causes long garbage-collection pauses","why":"'garbage-collection pauses' is not explained, so the reader cannot see why a large buffer slows health checks."},
+{"quote":"a load balancer or orchestrator may restart it","why":"'orchestrator' is not explained."},
+{"quote":"for example more consumer instances or more partitions","why":"'partitions' is not explained."}],
+"teach_back":"Backpressure lets a slow step in a data pipeline tell the faster step before it to slow down. Without it, unprocessed records pile up in a buffer, so delays grow, memory runs out and the program crashes, or a full buffer silently drops data. Systems apply backpressure by blocking the sender, letting the receiver pull data, dropping data on purpose, buffering on disk, or rejecting requests.",
+"violations":[
+{"dim":"D8","quote":"A large buffer causes long garbage-collection pauses","fix":"A large buffer makes the program pause often to free unused memory"},
+{"dim":"D8","quote":"a load balancer or orchestrator may restart it","fix":"the system that manages the instances may restart it"}],
+"note":"Clear, with a correct worked example and code; a few infrastructure terms appear without explanation."},
+
+{"id":"r032","scores":{"D1":5,"D2":5,"D3":5,"D4":5,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"such as an event to Kafka","why":"'Kafka' and 'broker' are not explained, though context lets the reader guess a message system."},
+{"quote":"an event for an order that the database rolled back","why":"'rolled back' is not explained."},
+{"quote":"by using the entity ID as the Kafka message key","why":"The reader does not know what a message key does or why it keeps order."}],
+"teach_back":"A service often must save data in its database and also send a message to other services, but a crash between the two steps can lose one of them. The outbox pattern saves the message in a database table in the same transaction as the data, so both are saved or neither is. A separate process then reads that table and sends the messages, which can cause duplicates, so receivers must skip messages they already handled.",
+"violations":[
+{"dim":"D8","quote":"for an order that the database rolled back","fix":"for an order that the database cancelled because the transaction failed"},
+{"dim":"D8","quote":"by using the entity ID as the Kafka message key","fix":"by using the entity ID as the message key, because Kafka keeps messages with the same key in order"}],
+"note":"Clear problem-then-solution order with good examples; a few Kafka and database terms are left unexplained."},
+
+{"id":"r033","scores":{"D1":3,"D2":4,"D3":4,"D4":5,"D5":5,"D6":4,"D7":4,"D8":3},
+"stuck_points":[
+{"quote":"are **weighted by market cap**","why":"'market cap' and weighting are not explained, but the main argument for breadth depends on them."},
+{"quote":"above their 50-day or 200-day moving average","why":"'moving average' is not explained."},
+{"quote":"**McClellan Oscillator and Summation Index:** Smoothed, momentum-based versions","why":"'Smoothed' and 'momentum-based' are not explained."},
+{"quote":"can indicate overbought or oversold conditions","why":"'overbought' and 'oversold' are not explained."},
+{"quote":"Comparing, say, the equal-weight S&P 500 with the regular S&P 500","why":"The reader does not know what an equal-weight index is."}],
+"teach_back":"Market breadth counts how many stocks take part in a market move, for example how many rose and how many fell. Big indexes can rise because of a few large companies while most stocks fall, so breadth shows whether a rise is broad. Traders use it to confirm trends and to warn when an index rises on only a few stocks.",
+"violations":[
+{"dim":"D1","quote":"the rally may be running out of steam","fix":"the rise may soon stop"},
+{"dim":"D1","quote":"if the few leaders stumble, there's little support from the rest","fix":"if the few large stocks fall, the other stocks will not hold the index up"},
+{"dim":"D1","quote":"fewer stocks are carrying the market","fix":"fewer stocks cause the index's rise"},
+{"dim":"D1","quote":"generally seen as more durable","fix":"generally expected to last longer"},
+{"dim":"D3","quote":"Breadth is a **context tool, not a timing tool**.","fix":"Breadth shows the condition of the market, but it does not tell you when a trend will end."},
+{"dim":"D2","quote":"The most-watched signal:","fix":"Traders watch this signal most:"},
+{"dim":"D8","quote":"are **weighted by market cap**","fix":"give more weight to companies with a higher total stock value (market cap)"}],
+"note":"The main idea is clear, but several trading terms are unexplained and the text uses many figurative phrases."},
+
+{"id":"r034","scores":{"D1":3,"D2":3,"D3":3,"D4":4,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"a quick spike first","why":"'spike' (a short trial implementation) is not explained."},
+{"quote":"Goals and non-goals","why":"'non-goals' is used without explanation, here and in section 6."},
+{"quote":"Reviews should be time-boxed.","why":"'time-boxed' is not explained."}],
+"teach_back":"Engineers should write design documents before large or hard-to-reverse work, because writing exposes gaps and mistakes are cheaper to fix on paper than in code. A document also brings in feedback early, records why decisions were made, and helps plan the work. Documents should stay short and should not be used for small changes or as a fixed contract.",
+"violations":[
+{"dim":"D1","quote":"one of the highest-leverage habits","fix":"one of the most useful habits"},
+{"dim":"D1","quote":"re-litigating the same decision","fix":"arguing about the same decision again"},
+{"dim":"D1","quote":"route around them","fix":"skip them"},
+{"dim":"D2","quote":"Here's why I think they're worth it.","fix":"Remove the line."},
+{"dim":"D2","quote":"## Bottom line","fix":"Remove the closing section, which repeats the points above."},
+{"dim":"D3","quote":"Code shows *what* the system does; it rarely shows *why*.","fix":"Code rarely records why the team chose its design."},
+{"dim":"D3","quote":"treat them as a tool for thinking and collaboration rather than bureaucracy","fix":"use them to think through the design and to get feedback"},
+{"dim":"D3","quote":"should cover the key decisions and risks, not every function signature","fix":"should cover the key decisions and risks; leave details such as function signatures to the code"},
+{"dim":"D8","quote":"a quick spike first","fix":"a quick trial implementation first"}],
+"note":"Well argued and complete, but it uses figurative words, contrasts, and a closing section that repeats the text."},
+
+{"id":"r035","scores":{"D1":5,"D2":5,"D3":5,"D4":5,"D5":5,"D6":5,"D7":4,"D8":3},
+"stuck_points":[
+{"quote":"you usually set a stop-loss order for each trade","why":"'stop-loss order' is used here and only partly explained later ('limits the loss')."},
+{"quote":"rebalance once or twice a year","why":"'rebalance' is not explained."},
+{"quote":"a price gap at the market open can skip past your stop","why":"'price gap' is not explained, so the reader cannot see how a stop can fail."},
+{"quote":"each trade costs 0.2% in spread and slippage","why":"'spread' and 'slippage' are not explained, though the worked example depends on them."},
+{"quote":"often broad index funds","why":"'index fund' is not explained, though the whole recommendation rests on it."}],
+"teach_back":"For someone with a full-time job, long-term investing in low-cost funds is usually better than swing trading. Swing trading needs hours each week and attention during work hours, costs more in fees and taxes, and most people who try it earn less than the market. If you still want to try it, use a small amount and compare your results with an index fund after a year.",
+"violations":[
+{"dim":"D8","quote":"each trade costs 0.2% in spread and slippage","fix":"each trade costs 0.2% because you buy slightly above and sell slightly below the market price"},
+{"dim":"D8","quote":"rebalance once or twice a year","fix":"once or twice a year, sell some of what grew and buy what fell, to return to your planned mix"},
+{"dim":"D8","quote":"a price gap at the market open can skip past your stop","fix":"if the price opens far below your stop price, the sale happens at that lower price"}],
+"note":"A direct, well-supported answer, but several trading terms (stop-loss, rebalance, spread, slippage, index fund) are not explained for a cold reader."}
+]

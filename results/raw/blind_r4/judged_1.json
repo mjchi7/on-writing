@@ -1,0 +1,671 @@
+[
+ {
+  "id": "r012",
+  "scores": {
+   "D1": 3,
+   "D2": 3,
+   "D3": 4,
+   "D4": 3,
+   "D5": 4,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "signal upstream producers",
+    "why": "The reader does not know what a producer, consumer, or 'upstream' stage is; the text uses them before saying what a pipeline stage is."
+   },
+   {
+    "quote": "Reactive Streams (`request(n)`), used by RxJava, Project Reactor, and Akka Streams",
+    "why": "A string of library names with no explanation; the reader cannot use them."
+   },
+   {
+    "quote": "The receiver grants \"credits\" to the sender",
+    "why": "Credits are named but the reader is not told what happens when credits run out or how new ones are granted."
+   },
+   {
+    "quote": "The receive window naturally slows a sender",
+    "why": "'Receive window' is never explained."
+   },
+   {
+    "quote": "backpressure shows up as growing consumer lag",
+    "why": "'Consumer lag' and 'broker' are not defined."
+   },
+   {
+    "quote": "GC pressure and degraded throughput. In managed runtimes",
+    "why": "'GC' and 'managed runtimes' are never explained."
+   }
+  ],
+  "teach_back": "Backpressure is a signal that a slow stage in a data pipeline sends back to the faster stage before it, telling it to slow down. Without it, unprocessed data piles up in memory until the program crashes, data gets old or dropped, and failures can spread. If the source cannot slow down, you must choose on purpose to store, drop, sample, or add capacity.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "The extra 8,000 events per second have to go *somewhere*.",
+    "fix": "The system must store or drop the extra 8,000 events per second."
+   },
+   {
+    "dim": "D1",
+    "quote": "makes the backlog worse, a vicious cycle",
+    "fix": "which makes the backlog larger, so the pauses get longer again."
+   },
+   {
+    "dim": "D1",
+    "quote": "One slow component can take down the whole pipeline.",
+    "fix": "One slow component can make the whole pipeline fail."
+   },
+   {
+    "dim": "D1",
+    "quote": "then fall over during a traffic spike",
+    "fix": "then fail when traffic suddenly rises"
+   },
+   {
+    "dim": "D2",
+    "quote": "ignoring it means the decision is made for you, usually by an out-of-memory crash.",
+    "fix": "If you ignore it, the system usually runs out of memory and crashes."
+   },
+   {
+    "dim": "D4",
+    "quote": "Backpressure is the feedback loop that flows the opposite direction from the data: the consumer says \"I'm full, wait,\" and the producer responds by pausing, slowing down, or otherwise adjusting.",
+    "fix": "The consumer sends a signal back to the producer when it is full. The producer then pauses or slows down."
+   },
+   {
+    "dim": "D4",
+    "quote": "In systems like Kafka, consumers pull at their own pace, so the broker acts as a large durable buffer and backpressure shows up as growing consumer lag rather than a blocked producer.",
+    "fix": "In Kafka, consumers read at their own pace. Kafka stores unread messages on disk, so the number of unread messages grows instead of the producer stopping."
+   },
+   {
+    "dim": "D8",
+    "quote": "GC pressure and degraded throughput. In managed runtimes",
+    "fix": "Long pauses in memory cleanup. In languages that free memory automatically (such as Java)..."
+   }
+  ],
+  "note": "The core idea is clear, but the implementation list depends on many unexplained terms and library names."
+ },
+ {
+  "id": "r013",
+  "scores": {
+   "D1": 3,
+   "D2": 4,
+   "D3": 4,
+   "D4": 3,
+   "D5": 4,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "without needing distributed transactions",
+    "why": "'Distributed transactions' is used in the first sentence and never explained."
+   },
+   {
+    "quote": "Two-phase commit (XA) across them exists in theory",
+    "why": "'Two-phase commit' and 'XA' are named without explanation."
+   },
+   {
+    "quote": "one ACID transaction",
+    "why": "'ACID' is never explained, though the next clause gives the practical meaning."
+   },
+   {
+    "quote": "aggregate_id",
+    "why": "'Aggregate' is used in the SQL and later ('per aggregate') with no explanation."
+   },
+   {
+    "quote": "tails the database's transaction log (the Postgres WAL or MySQL binlog)",
+    "why": "'Tails', 'WAL', and 'binlog' are unexplained jargon."
+   },
+   {
+    "quote": "At-most-once (or inconsistent)",
+    "why": "'At-most-once' appears only in the table and is never defined."
+   }
+  ],
+  "teach_back": "If a service saves data to its database and then sends a message to a broker, a crash between the two steps leaves them disagreeing. The outbox pattern writes the message into an outbox table in the same database transaction as the data, so both are saved or neither is. A separate relay process then reads the outbox and sends the messages, which may send some twice, so receivers must ignore duplicates.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "broker down, network blip, process crashes in between",
+    "fix": "the broker is down, the network briefly fails, or the process crashes between the two steps"
+   },
+   {
+    "dim": "D1",
+    "quote": "tails the database's transaction log",
+    "fix": "reads new entries from the database's transaction log as they are written"
+   },
+   {
+    "dim": "D1",
+    "quote": "The mirror image on the consumer side",
+    "fix": "The matching pattern on the consumer side"
+   },
+   {
+    "dim": "D2",
+    "quote": "In short, the outbox pattern solves the dual-write problem by turning \"update DB and publish message\" into \"update DB\" (one atomic transaction), and then publishing reliably from the database afterward.",
+    "fix": "Delete; the summary table already repeats this."
+   },
+   {
+    "dim": "D4",
+    "quote": "Two-phase commit (XA) across them exists in theory, but it's slow, complex, and many brokers (like Kafka) don't support it.",
+    "fix": "A protocol called two-phase commit can join both writes. It is slow and complex, and many brokers, such as Kafka, do not support it."
+   },
+   {
+    "dim": "D4",
+    "quote": "The mirror image on the consumer side is the **inbox pattern** (or idempotent consumer): the consumer records processed message IDs in its own database, in the same transaction as its business update, so duplicate deliveries are detected and ignored.",
+    "fix": "The consumer side has a matching inbox pattern. The consumer saves the ID of each message it processes, in the same transaction as its own update. It then ignores any message whose ID it has already saved."
+   },
+   {
+    "dim": "D8",
+    "quote": "aggregate_id",
+    "fix": "order_id (or explain that an aggregate is the business object the event is about)"
+   }
+  ],
+  "note": "The explanation of the problem and solution is strong, but several terms (ACID, XA, aggregate, WAL, at-most-once) are used without explanation."
+ },
+ {
+  "id": "r014",
+  "scores": {
+   "D1": 3,
+   "D2": 3,
+   "D3": 4,
+   "D4": 4,
+   "D5": 4,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "usually a UUID",
+    "why": "'UUID' is not explained; a new engineer may not know it is a random unique ID."
+   },
+   {
+    "quote": "get a `409 Conflict`",
+    "why": "The status code is named without saying what it means to the client."
+   },
+   {
+    "quote": "Use a unique constraint or a lock on the key",
+    "why": "Unique constraint and lock are assumed knowledge for the server-side section."
+   }
+  ],
+  "teach_back": "When a payment request times out, the client cannot tell whether the charge happened, so a retry might charge twice. The client attaches a unique key to each payment and reuses it on retries; the server stores the result for each key and returns the stored result instead of charging again. The client must create and save the key once per payment, before the first request.",
+  "violations": [
+   {
+    "dim": "D2",
+    "quote": "You send the request, and then... the connection times out.",
+    "fix": "You send the request, and the connection times out before you get a response."
+   },
+   {
+    "dim": "D2",
+    "quote": "What happened? There are two possibilities:",
+    "fix": "There are two possible explanations:"
+   },
+   {
+    "dim": "D2",
+    "quote": "Neither is acceptable when real money is involved.",
+    "fix": "Both outcomes harm the customer or the business."
+   },
+   {
+    "dim": "D1",
+    "quote": "load balancer hiccups",
+    "fix": "brief load balancer failures"
+   },
+   {
+    "dim": "D1",
+    "quote": "Generating a new key on each retry defeats the whole purpose.",
+    "fix": "If you generate a new key on each retry, the server treats each retry as a new charge."
+   },
+   {
+    "dim": "D1",
+    "quote": "A few things that trip people up:",
+    "fix": "Engineers often get these points wrong:"
+   },
+   {
+    "dim": "D4",
+    "quote": "Use a unique constraint or a lock on the key so only one gets processed; the other should wait or get a `409 Conflict`.",
+    "fix": "Use a unique constraint or a lock on the key so that only one request is processed. The other request should wait, or the server should return 409 Conflict."
+   },
+   {
+    "dim": "D8",
+    "quote": "usually a UUID",
+    "fix": "usually a UUID (a random 128-bit ID that is almost certainly unique)"
+   }
+  ],
+  "note": "A clear, well-ordered explanation weakened by a dramatic opening and a few idioms."
+ },
+ {
+  "id": "r015",
+  "scores": {
+   "D1": 5,
+   "D2": 4,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "the goals and non-goals",
+    "why": "'Non-goals' is not explained; a reader may not know it means things the project deliberately will not do."
+   }
+  ],
+  "teach_back": "Engineers should write a design document before coding when the work is large, hard to undo, or affects other teams. Writing reveals gaps, reviewers catch problems while changes are cheap, and the document records why choices were made and lets people work in parallel. For small, easily reverted changes, skip it.",
+  "violations": [
+   {
+    "dim": "D2",
+    "quote": "I'd skip it there.",
+    "fix": "Delete, or merge: 'For small changes, a design document costs more time than it saves, so I would skip it.'"
+   },
+   {
+    "dim": "D7",
+    "quote": "It lets people work in parallel. When the API contracts and data models are written down, the frontend and backend engineers can start at the same time. They do not have to wait for the first version of the code.",
+    "fix": "When the API contracts and data models are written down, frontend and backend engineers can start at the same time instead of waiting for the first version of the code."
+   },
+   {
+    "dim": "D8",
+    "quote": "the goals and non-goals",
+    "fix": "the goals, and the things the project will not do"
+   }
+  ],
+  "note": "Plain and useful; the prose is slightly stiff in places and 'non-goals' is unexplained."
+ },
+ {
+  "id": "r016",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The memo asks the manager for two weeks without feature work to fix the payment service's worst technical debt. It argues from the current cost in incidents and slow changes, lists specific tasks, states the cost as one delayed feature, and promises to report measured results.",
+  "violations": [
+   {
+    "dim": "D7",
+    "quote": "We will not start a rewrite. Each task is small enough to finish and release within the two weeks.",
+    "fix": "We will not rewrite the service; each task is small enough to finish and release within the two weeks."
+   }
+  ],
+  "note": "A clear, well-structured memo; a few sentences are slightly choppy."
+ },
+ {
+  "id": "r017",
+  "scores": {
+   "D1": 4,
+   "D2": 4,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "space-efficient probabilistic data structure",
+    "why": "Dense opening phrase; 'probabilistic data structure' is not explained before the reader meets it."
+   },
+   {
+    "quote": "**k different hash functions**, each mapping an item to a position in the array",
+    "why": "The reader does not know what a hash function is; the text only says it maps an item to a position."
+   },
+   {
+    "quote": "O(k), essentially constant time",
+    "why": "Big-O notation is not explained."
+   },
+   {
+    "quote": "Avoid caching \"one-hit wonders\"",
+    "why": "The idiom is not explained, and the reader cannot see how the filter does this."
+   },
+   {
+    "quote": "**cuckoo filters**, and **xor filters**",
+    "why": "Named with no explanation."
+   }
+  ],
+  "teach_back": "A Bloom filter is a row of bits plus several hash functions that turn each item into a few positions. Adding an item sets those bits; checking an item looks at them, so a 0 means the item was never added and all 1s means it probably was. It uses little memory, so you put it in front of a slow lookup to skip lookups for items that are definitely absent.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "Avoid caching \"one-hit wonders\"",
+    "fix": "Avoid caching items that are requested only once"
+   },
+   {
+    "dim": "D2",
+    "quote": "The key trade-off: it can give",
+    "fix": "It can give"
+   },
+   {
+    "dim": "D4",
+    "quote": "A **Bloom filter** is a space-efficient probabilistic data structure that tells you whether an item is **definitely not** in a set or **possibly** in a set.",
+    "fix": "A Bloom filter is a small data structure that answers one question about a set. It tells you that an item is definitely not in the set, or that it might be."
+   },
+   {
+    "dim": "D8",
+    "quote": "**k different hash functions**",
+    "fix": "k different hash functions (functions that turn an item into a number, always the same number for the same item)"
+   },
+   {
+    "dim": "D8",
+    "quote": "O(k), essentially constant time",
+    "fix": "Each add or check takes k steps, so the time does not grow with the number of items."
+   }
+  ],
+  "note": "The worked example is excellent, but hash functions, Big-O, and several named alternatives are not explained."
+ },
+ {
+  "id": "r018",
+  "scores": {
+   "D1": 3,
+   "D2": 4,
+   "D3": 4,
+   "D4": 3,
+   "D5": 4,
+   "D6": 4,
+   "D7": 3,
+   "D8": 2
+  },
+  "stuck_points": [
+   {
+    "quote": "redistribute topic partitions among the consumers in a group",
+    "why": "'Topic', 'partition', and 'consumer group' are never defined; the whole answer depends on them."
+   },
+   {
+    "quote": "preserving per-partition ordering",
+    "why": "The reader does not know why order within a partition matters."
+   },
+   {
+    "quote": "missed heartbeats past `session.timeout.ms`",
+    "why": "'Heartbeats' and the config names are not explained."
+   },
+   {
+    "quote": "using the configured assignor",
+    "why": "'Assignor' is never explained."
+   },
+   {
+    "quote": "Commit offsets for them.",
+    "why": "'Offsets' and 'committing' them are never defined."
+   },
+   {
+    "quote": "Long GC pauses can cause missed heartbeats",
+    "why": "'GC' is not explained."
+   },
+   {
+    "quote": "where a state store may need restoring from a changelog topic",
+    "why": "'State store' and 'changelog topic' are unexplained."
+   },
+   {
+    "quote": "KIP-848, `group.protocol=consumer`, GA in Kafka 4.0",
+    "why": "'KIP' and 'GA' are unexplained."
+   },
+   {
+    "quote": "Consumer lag builds up",
+    "why": "'Consumer lag' is not defined."
+   }
+  ],
+  "teach_back": "Kafka splits data into partitions and gives each partition to one consumer in a group. When a consumer joins or leaves, the group reassigns partitions, and with the older protocol all consumers stop reading until the reassignment finishes. Messages that arrive during that pause are delayed, which shows up as a latency spike.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "Stop-the-world pauses",
+    "fix": "Pauses that stop all consumers"
+   },
+   {
+    "dim": "D1",
+    "quote": "so the coordinator kicks it out",
+    "fix": "so the coordinator removes it from the group"
+   },
+   {
+    "dim": "D1",
+    "quote": "one sluggish consumer stalls the whole group",
+    "fix": "one slow consumer stops the whole group"
+   },
+   {
+    "dim": "D2",
+    "quote": "In short, a rebalance is Kafka's way of keeping partition ownership consistent, but with older protocols it pauses consumption across the group, and the after-effects (state restoration, reprocessing, cascading rebalances) can stretch that pause into a noticeable latency spike.",
+    "fix": "Delete, or move a short version to the top as the main point."
+   },
+   {
+    "dim": "D4",
+    "quote": "With the classic **eager** protocol (used by `RangeAssignor`, `RoundRobinAssignor`, and the default `StickyAssignor` in older clients), every consumer must:",
+    "fix": "With the older eager protocol, every consumer must:"
+   },
+   {
+    "dim": "D4",
+    "quote": "The coordinator waits for all known members to rejoin, up to the rebalance timeout (which is tied to `max.poll.interval.ms`).",
+    "fix": "The coordinator waits until all members rejoin or until the rebalance timeout ends. This timeout depends on the max.poll.interval.ms setting."
+   },
+   {
+    "dim": "D8",
+    "quote": "redistribute topic partitions among the consumers in a group",
+    "fix": "Define first: Kafka splits each topic (a named stream of messages) into partitions, and a consumer group is a set of programs that share the work of reading them."
+   },
+   {
+    "dim": "D8",
+    "quote": "Commit offsets for them.",
+    "fix": "Save their reading position (the offset) for each partition."
+   }
+  ],
+  "note": "Accurate and thorough for a Kafka user, but a cold reader is lost because partitions, offsets, heartbeats, and many config names are never explained."
+ },
+ {
+  "id": "r019",
+  "scores": {
+   "D1": 5,
+   "D2": 4,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The app's balance screen reads from a copy of the account data, and a new payment reaches that copy a moment after the main database records it. Keeping copies makes the app faster and more reliable, at the cost of a short delay. The money is correct; only the displayed number is late, and the product can show pending payments or an 'updated' time to hide the delay.",
+  "violations": [
+   {
+    "dim": "D2",
+    "quote": "The money has moved correctly. Only the number on the screen is late.",
+    "fix": "The money has moved correctly; only the screen shows the old number for a short time."
+   }
+  ],
+  "note": "Clear and well-targeted for a product manager; only one short punchline pair."
+ },
+ {
+  "id": "r020",
+  "scores": {
+   "D1": 3,
+   "D2": 3,
+   "D3": 3,
+   "D4": 4,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "look at the **effect size** and **confidence interval** alongside the p-value",
+    "why": "Both terms are used here before the text explains them; the confidence interval is only explained near the end, and effect size never is."
+   },
+   {
+    "quote": "use a method designed for continuous monitoring (sequential testing",
+    "why": "'Sequential testing' is named without explanation."
+   },
+   {
+    "quote": "or apply a correction",
+    "why": "The reader does not know what correction is meant."
+   },
+   {
+    "quote": "**The p-value:** how confident can we be that this isn't just noise?",
+    "why": "This wording conflicts with misreading 1, which said the p-value is not the probability that the result is real; the reader is unsure which to believe."
+   }
+  ],
+  "teach_back": "A p-value is the chance of seeing a difference at least this large if A and B were really the same. Teams usually call p below 0.05 significant, but a p-value is not the chance that B is better, and a small p-value does not mean a large effect. Also look at the size of the lift and its range, and do not stop tests early or test many metrics without adjusting.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "The 0.05 cutoff is a convention, not a law of nature.",
+    "fix": "The 0.05 cutoff is a convention."
+   },
+   {
+    "dim": "D1",
+    "quote": "P-values naturally bounce around early on.",
+    "fix": "P-values change a lot early in a test."
+   },
+   {
+    "dim": "D1",
+    "quote": "more chances for a fluke",
+    "fix": "more chances that a difference appears by chance"
+   },
+   {
+    "dim": "D2",
+    "quote": "Not quite. The p-value assumes",
+    "fix": "The p-value assumes"
+   },
+   {
+    "dim": "D2",
+    "quote": "No, it means you *didn't find enough evidence* of one.",
+    "fix": "It means that you did not find enough evidence of a difference."
+   },
+   {
+    "dim": "D3",
+    "quote": "Statistical significance and practical significance are different things.",
+    "fix": "A significant result can still be too small to matter for the business."
+   },
+   {
+    "dim": "D6",
+    "quote": "**The p-value:** how confident can we be that this isn't just noise?",
+    "fix": "The p-value: how surprising the result would be if there were no real difference."
+   },
+   {
+    "dim": "D8",
+    "quote": "look at the **effect size** and **confidence interval** alongside the p-value",
+    "fix": "look at the size of the lift and the range of plausible values for it (the confidence interval)"
+   }
+  ],
+  "note": "Strong core definition and misreadings section, but terms used before they are explained and a final line that repeats the misreading it warned against."
+ },
+ {
+  "id": "r021",
+  "scores": {
+   "D1": 3,
+   "D2": 4,
+   "D3": 3,
+   "D4": 4,
+   "D5": 4,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "across different maturities",
+    "why": "'Maturities' is not explained (it means how long until the bond pays back)."
+   },
+   {
+    "quote": "10-year minus 2-year** Treasury spread",
+    "why": "'Treasury' and 'spread' are not explained."
+   },
+   {
+    "quote": "including at the Fed",
+    "why": "'The Fed' is used without saying it is the U.S. central bank; later 'central bank' and 'Fed' appear as if the link is obvious."
+   },
+   {
+    "quote": "Investors also pile into long-term bonds to lock in yields before they fall, which pushes long-term yields down even further.",
+    "why": "The reader is not told why buying bonds lowers their yield; the step is skipped."
+   },
+   {
+    "quote": "Fed balance-sheet policy",
+    "why": "Unexplained jargon in the caveats."
+   }
+  ],
+  "teach_back": "Normally long-term government bonds pay higher interest than short-term ones; an inverted curve is when short-term bonds pay more. This happens when the central bank holds short rates high while investors expect the economy to weaken and rates to fall later. It has come before almost every U.S. recession since the late 1960s, partly because it reflects market expectations and partly because it makes bank lending less profitable, but the timing varies and it failed after 2022.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "Investors also pile into long-term bonds to lock in yields",
+    "fix": "Investors also buy many long-term bonds to keep the current yield"
+   },
+   {
+    "dim": "D1",
+    "quote": "it's best treated as a warning light rather than a precise forecast",
+    "fix": "it signals a higher risk of recession but does not say when"
+   },
+   {
+    "dim": "D3",
+    "quote": "Correlation, not a law.",
+    "fix": "The link is statistical and has exceptions."
+   },
+   {
+    "dim": "D3",
+    "quote": "It tells you a recession *may* be coming, not when.",
+    "fix": "It suggests a recession may come, and the delay has ranged from about 6 to 24 months."
+   },
+   {
+    "dim": "D2",
+    "quote": "**In short:** an inverted yield curve means markets expect tougher times ahead and tighter credit makes those times more likely.",
+    "fix": "Delete; it repeats the earlier sections."
+   },
+   {
+    "dim": "D8",
+    "quote": "across different maturities",
+    "fix": "for bonds that repay after different lengths of time (maturities)"
+   },
+   {
+    "dim": "D8",
+    "quote": "which pushes long-term yields down even further",
+    "fix": "and when many investors buy a bond, its price rises and its yield falls"
+   }
+  ],
+  "note": "A sound explanation, but terms such as maturities, Treasury, spread, and the Fed are assumed, and the bond-price-to-yield step is skipped."
+ },
+ {
+  "id": "r022",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "Yesterday from 14:02 to 14:47, a configuration change cut the card authorization service's database connection pool from 50 to 5, and about 8% of requests failed. The team rolled the change back at 14:45. Next, they will add a validation check for config changes and an alert for pool exhaustion.",
+  "violations": [],
+  "note": "Clear, complete, and correctly ordered; no real problems."
+ },
+ {
+  "id": "r023",
+  "scores": {
+   "D1": 5,
+   "D2": 4,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The message welcomes new engineers to a bank that many people use every day and that builds AI into lending, fraud detection, and support. It tells them what their first weeks look like, why changes are reviewed and tested, and encourages them to ask questions.",
+  "violations": [
+   {
+    "dim": "D2",
+    "quote": "Ask questions often.",
+    "fix": "We want you to ask questions often."
+   },
+   {
+    "dim": "D6",
+    "quote": "We're glad you're here, and we look forward to building with you.",
+    "fix": "End with a concrete hope that is specific to the bank's mission, so the paragraph feels inspiring as requested."
+   }
+  ],
+  "note": "Plain and concrete, but it is more informative than inspiring, which the request asked for."
+ }
+]

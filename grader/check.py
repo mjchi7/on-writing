@@ -131,6 +131,51 @@ def find_words(words, text):
     return hits
 
 
+def syllables(word: str) -> int:
+    """Rough English syllable count: groups of vowels, minus a silent final e."""
+    w = word.lower().strip("'’.-")
+    if not w:
+        return 0
+    n = len(re.findall(r"[aeiouy]+", w))
+    if w.endswith("e") and not w.endswith(("le", "ee")) and n > 1:
+        n -= 1
+    return max(n, 1)
+
+
+def fk_grade(sents) -> float:
+    """Flesch-Kincaid grade level: the US school grade a reader needs.
+    It counts only word and sentence length, so it is a rough guide."""
+    words = [w for s in sents for w in re.findall(r"[A-Za-z][A-Za-z'’-]*", s)]
+    if not words or not sents:
+        return 0.0
+    syl = sum(syllables(w) for w in words)
+    return round(0.39 * len(words) / len(sents) + 11.8 * syl / len(words) - 15.59, 1)
+
+
+ACRONYM = re.compile(r"\b[A-Z][A-Z0-9]{1,5}s?\b")
+COMMON_ACRONYMS = {"US", "UK", "EU", "OK", "AM", "PM", "AI", "API", "APIs", "ID", "IDs", "IT",
+                   "TV", "PC", "CEO", "FAQ", "PDF", "URL", "HTML", "USD", "I", "A",
+                   "KB", "MB", "GB", "TB", "MS", "CODE"}  # CODE replaces code in strip_code
+
+
+def undefined_acronyms(text: str):
+    """Acronyms that a cold reader meets with no expansion. An acronym counts as
+    defined when it sits in brackets right after words, as in "time to live (TTL)",
+    or when brackets with words follow it, as in "TTL (time to live)"."""
+    out = []
+    for m in ACRONYM.finditer(text):
+        a = m.group(0)
+        a = a[:-1] if a.endswith("s") else a  # CDNs -> CDN
+        if a in COMMON_ACRONYMS or a in out:
+            continue
+        first = re.search(r"\b" + a + r"s?\b", text).start()
+        near = text[max(first - 2, 0): first + len(a) + 3]
+        if "(" + a in near or re.match(r"\s*\([a-z]", text[first + len(a):], re.I):
+            continue
+        out.append(a)
+    return out
+
+
 def check(text: str) -> dict:
     body = strip_code(text)
     sents = sentences(body)
@@ -155,6 +200,10 @@ def check(text: str) -> dict:
         "emdash": len(EMDASH.findall(body)),
         "semicolon": len(SEMICOLON.findall(body)),
         "bold_bullets": bold_bullets,
+        # readability signals; these are not counted as violations
+        "fk_grade": fk_grade(sents),
+        "undefined_acronyms": len(undefined_acronyms(body)),
+        "undefined_acronym_list": undefined_acronyms(body),
     }
     n_viol = (len(r["contrast"]) + len(r["rhetoric"]) + len(r["decor"]) + len(r["filler"])
               + len(r["ing_tail"]) + len(r["noun_hide"]) + r["emdash"] + r["semicolon"]
@@ -181,7 +230,7 @@ def main(argv):
         print(json.dumps(out, indent=1, ensure_ascii=False))
         return
     cols = ["words", "avg_sentence_len", "very_long_gt30", "violations_per_100w",
-            "passive_per_100w"]
+            "passive_per_100w", "fk_grade", "undefined_acronyms"]
     print("file".ljust(40), *[c[:12].rjust(12) for c in cols])
     for f, r in out.items():
         print(Path(f).name[:40].ljust(40), *[str(r[c]).rjust(12) for c in cols])

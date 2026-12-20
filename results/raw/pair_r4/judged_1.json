@@ -1,0 +1,14 @@
+[
+{"id":"p012","winner":"B","strength":2,"easier_to_follow":"B","reason":"B first explains what a consumer group and partition assignment are and uses a worked backlog example, while A assumes the reader knows partitions, assignors and protocol names."},
+{"id":"p013","winner":"B","strength":1,"easier_to_follow":"B","reason":"Both are clear, but B's numeric worked example makes the three parts concrete, while A leans on references like RSI that the reader may not know."},
+{"id":"p014","winner":"A","strength":1,"easier_to_follow":"same","reason":"Both are kind and clear, but A tells the engineer exactly which tests are needed and points to an example, so 'done' is unambiguous."},
+{"id":"p015","winner":"A","strength":2,"easier_to_follow":"A","reason":"A explains the steps and quantifies the speedup with a distance and round-trip table, while B uses unexplained terms like PoPs, anycast, Brotli and DDoS."},
+{"id":"p016","winner":"A","strength":2,"easier_to_follow":"A","reason":"A's concrete $80-becomes-$160 story and plain explanation of the idempotency key make the case vivid and easy to follow, while B packs it into long, dense sentences."},
+{"id":"p017","winner":"B","strength":1,"easier_to_follow":"B","reason":"B states its view up front and backs each reason with concrete examples in plain language, while A is good but more generic and uses some idioms like 're-litigating' and 'spike'."},
+{"id":"p018","winner":"B","strength":2,"easier_to_follow":"B","reason":"B walks through scale-up and scale-down with numbers, explains CPU requests and tolerance with examples, and adds practical pitfalls, while A is terser and assumes more Kubernetes background."},
+{"id":"p019","winner":"A","strength":2,"easier_to_follow":"A","reason":"A gives a concrete 2023 example and a worked advance-decline table, while B relies on unexplained terms like market cap, overbought/oversold and price action."},
+{"id":"p020","winner":"B","strength":2,"easier_to_follow":"B","reason":"B's worked checkout-button example shows where a p-value comes from and it defines confidence intervals, while A mentions terms like underpowered without explaining them."},
+{"id":"p021","winner":"A","strength":1,"easier_to_follow":"A","reason":"A defines a distributed data store and each property in plain steps, while B is slightly denser and uses terms like nodes and CP/AP without explaining them."},
+{"id":"p022","winner":"B","strength":1,"easier_to_follow":"B","reason":"Both are helpful, but B uses plainer, concrete prose, handles burnout directly and ends with one specific next step."},
+{"id":"p023","winner":"A","strength":2,"easier_to_follow":"A","reason":"A answers first, explains event sourcing with a simple balance example and avoids most jargon, while B piles up unexplained terms like bounded context, crypto-shredding and compensating events."}
+]

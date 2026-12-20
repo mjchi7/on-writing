@@ -1,0 +1,536 @@
+[
+ {
+  "id": "r048",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "It does not give the probability that the hypothesis is true.",
+    "why": "The text never says which hypothesis it means; the reader must guess it is 'no difference between A and B'."
+   }
+  ],
+  "teach_back": "A p-value is the chance of seeing a gap at least as big as the measured one if the two versions really performed the same. In the example, a 0.6-point gap has a p-value of about 0.06, just above the usual 0.05 cutoff, so it is not called significant. A p-value does not give the chance that B is better, does not measure effect size, and is distorted by peeking and by testing many metrics.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "It does not give the probability that the hypothesis is true.",
+    "fix": "It does not give the probability that A and B truly perform the same."
+   },
+   {
+    "dim": "D2",
+    "quote": "That range tells you more than one number.",
+    "fix": "Delete, or say: The range shows both the likely size of the effect and how uncertain it is."
+   }
+  ],
+  "note": "Clear and correct; the only gap is the undefined word 'hypothesis'."
+ },
+ {
+  "id": "r049",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "Every framework, ORM, and admin tool supports CRUD.",
+    "why": "ORM is never explained."
+   },
+   {
+    "quote": "every event schema change needs an upcaster or a versioned handler",
+    "why": "'Upcaster' is never explained."
+   },
+   {
+    "quote": "Options are an audit table that triggers fill, or temporal tables",
+    "why": "Database triggers and temporal tables are not explained, and the phrase 'that triggers fill' reads as a verb on first pass."
+   },
+   {
+    "quote": "You can also add the transactional outbox pattern to publish events to other services",
+    "why": "The outbox pattern is named but never explained."
+   },
+   {
+    "quote": "Read your own write right away",
+    "why": "The table uses this phrase before the text explains delayed projections in plain words."
+   }
+  ],
+  "teach_back": "CRUD tables store only the current state, while event sourcing stores every change as an event and rebuilds state by replaying events, usually with separate read tables called projections. Event sourcing gives history and past-state rebuilds but costs more to build, change, and query. A small team should use CRUD, with an audit table if needed, unless the business truly requires a full change history.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "ORM",
+    "fix": "object-relational mapper (ORM), a library that maps tables to code objects"
+   },
+   {
+    "dim": "D8",
+    "quote": "upcaster",
+    "fix": "a function that converts old events to the new format (an upcaster)"
+   },
+   {
+    "dim": "D4",
+    "quote": "Options are an audit table that triggers fill, or temporal tables",
+    "fix": "You can add an audit table that database triggers fill automatically, or use temporal tables, which keep old row versions."
+   },
+   {
+    "dim": "D8",
+    "quote": "the transactional outbox pattern",
+    "fix": "the transactional outbox pattern, where the app writes events to a table in the same transaction and a separate process publishes them"
+   }
+  ],
+  "note": "Good structure and answer-first, but several technical terms go unexplained for a cold reader."
+ },
+ {
+  "id": "r050",
+  "scores": {
+   "D1": 3,
+   "D2": 3,
+   "D3": 4,
+   "D4": 3,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "Without idempotency, each of those moments can turn into a duplicate charge",
+    "why": "The term idempotency appears before the text defines it two sentences later."
+   }
+  ],
+  "teach_back": "Payment APIs regularly get the same request twice because of double taps, retries, and timeouts. Idempotency uses a unique key so a repeated request gives the same result and does not charge the customer twice. Product managers should request it explicitly and put it in acceptance criteria because duplicate charges are costly and hurt trust.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "than to bolt on after an incident",
+    "fix": "than to add after an incident"
+   },
+   {
+    "dim": "D1",
+    "quote": "each of those moments can turn into a duplicate charge",
+    "fix": "each of those events can cause a duplicate charge"
+   },
+   {
+    "dim": "D2",
+    "quote": "because the alternative is discovering its absence through your customers' bank accounts",
+    "fix": "because otherwise you will learn about the problem from customers who were charged twice"
+   },
+   {
+    "dim": "D2",
+    "quote": "and it is invisible to users when it works",
+    "fix": "Delete, or state the fact plainly in a separate sentence."
+   },
+   {
+    "dim": "D4",
+    "quote": "Idempotency, which means using a unique key so that repeating the same request produces the same result instead of a second charge, is what lets your engineers retry safely when networks fail, and networks fail constantly at scale.",
+    "fix": "Idempotency means that each request carries a unique key, so a repeated request returns the first result and does not charge again. It lets engineers retry safely when the network fails, which happens often in large systems."
+   },
+   {
+    "dim": "D8",
+    "quote": "Without idempotency, each of those moments",
+    "fix": "Define idempotency before this sentence."
+   }
+  ],
+  "note": "Persuasive and complete, but uses idioms, a dramatic closing line, and long multi-idea sentences."
+ },
+ {
+  "id": "r051",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "the recent gain in momentum is larger than the average gain",
+    "why": "Momentum is never defined, and it is used again later in 'momentum has increased' and in the divergence section."
+   },
+   {
+    "quote": "to tighten a stop-loss",
+    "why": "A stop-loss is not explained."
+   },
+   {
+    "quote": "such as volume or support and resistance levels",
+    "why": "Support and resistance levels are not explained."
+   },
+   {
+    "quote": "When the bars shrink toward zero, a crossover is getting close.",
+    "why": "Shrinking bars could also grow again; the reader is not told this is only a possible sign."
+   }
+  ],
+  "teach_back": "MACD is the 12-period EMA minus the 26-period EMA; its 9-period EMA is the signal line, and the gap between them is the histogram. A positive and rising MACD suggests an uptrend that is getting stronger, and a MACD cross above or below the signal line is read as a buy or sell signal. MACD lags price, gives false signals in sideways markets, and cannot be compared across stocks of very different prices.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "the recent gain in momentum",
+    "fix": "the recent rise in the speed of the price move (momentum)"
+   },
+   {
+    "dim": "D8",
+    "quote": "tighten a stop-loss",
+    "fix": "raise the price of a stop-loss order, an order that sells automatically if the price falls to a set level"
+   },
+   {
+    "dim": "D8",
+    "quote": "support and resistance levels",
+    "fix": "price levels where the stock has often stopped falling (support) or rising (resistance)"
+   }
+  ],
+  "note": "Well-ordered with a good example, but momentum, stop-loss, and support/resistance are used without explanation."
+ },
+ {
+  "id": "r052",
+  "scores": {
+   "D1": 3,
+   "D2": 3,
+   "D3": 2,
+   "D4": 4,
+   "D5": 4,
+   "D6": 4,
+   "D7": 3,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "when they're pulled into meetings",
+    "why": "'critical-path work' just before this is not explained for a reader outside engineering."
+   },
+   {
+    "quote": "A good tech lead knows when to take on technical debt deliberately",
+    "why": "Technical debt is not explained."
+   }
+  ],
+  "teach_back": "A good tech lead makes sound technical decisions and makes the whole team more effective by unblocking, delegating, and mentoring. They communicate clearly with engineers and stakeholders, make timely decisions after listening, and own outcomes. Common failures are hoarding hard work, losing touch with the code, deciding everything alone, and avoiding conflict.",
+  "violations": [
+   {
+    "dim": "D3",
+    "quote": "including interesting and challenging problems, not just the leftovers",
+    "fix": "including interesting and challenging problems"
+   },
+   {
+    "dim": "D3",
+    "quote": "help people develop their judgment rather than just handing them answers",
+    "fix": "help people develop their own judgment"
+   },
+   {
+    "dim": "D3",
+    "quote": "they focus on fixing it and learning from it, not on blame",
+    "fix": "they focus on fixing it and learning from it"
+   },
+   {
+    "dim": "D3",
+    "quote": "A good tech lead is measured less by the code they write and more by what the team accomplishes.",
+    "fix": "Judge a tech lead mainly by what the team accomplishes."
+   },
+   {
+    "dim": "D3",
+    "quote": "rather than letting debates drag on",
+    "fix": "so that debates end on time"
+   },
+   {
+    "dim": "D1",
+    "quote": "The role sits between engineering and leadership",
+    "fix": "The role includes both engineering and leadership work"
+   },
+   {
+    "dim": "D1",
+    "quote": "Multiplying the team",
+    "fix": "Making the team more effective"
+   },
+   {
+    "dim": "D1",
+    "quote": "shielding the team from unnecessary interruptions",
+    "fix": "keeping unnecessary interruptions away from the team"
+   },
+   {
+    "dim": "D2",
+    "quote": "## In short",
+    "fix": "Delete the summary section, which repeats the headings."
+   },
+   {
+    "dim": "D2",
+    "quote": "Here are the qualities I'd consider most important.",
+    "fix": "Delete."
+   }
+  ],
+  "note": "Reasonable content but generic, list-of-fragments structure with many 'not X, but Y' contrasts and a repetitive closing summary."
+ },
+ {
+  "id": "r053",
+  "scores": {
+   "D1": 4,
+   "D2": 3,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The message welcomes new engineers to a bank that uses AI in fraud detection, customer service, and engineering. It says they will make real decisions early, that the team values safety as much as speed, and that new people should ask questions and challenge existing practices.",
+  "violations": [
+   {
+    "dim": "D2",
+    "quote": "from how we detect fraud to how we answer customers and how we write and ship our own code",
+    "fix": "in fraud detection, customer support, and our own engineering work"
+   },
+   {
+    "dim": "D2",
+    "quote": "We're glad you're here, and we can't wait to see what you build.",
+    "fix": "We're glad you're here."
+   },
+   {
+    "dim": "D1",
+    "quote": "will directly shape how millions of people manage their money",
+    "fix": "will affect how our customers manage their money"
+   },
+   {
+    "dim": "D4",
+    "quote": "We move fast, but we take the responsibility of handling people's money seriously, so we care as much about safety, testing, and clear thinking as we do about speed.",
+    "fix": "We move fast. Because we handle people's money, we care as much about safety, testing, and clear thinking as about speed."
+   }
+  ],
+  "note": "Warm and fitting, but leans on stock closing lines, a rhythmic list, and an unsupported 'millions of people' claim."
+ },
+ {
+  "id": "r054",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "For 45 minutes yesterday, the card authorization service failed 8% of requests because a config change cut the database connection pool from 50 to 5. The team rolled back the change at 14:45, and errors stopped by 14:47. The follow-ups are a config validation check and an alert on pool exhaustion.",
+  "violations": [],
+  "note": "Clear, complete, and well structured; '[date]' is left as a placeholder."
+ },
+ {
+  "id": "r055",
+  "scores": {
+   "D1": 4,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 4,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The weekly sync moves from Monday to Wednesday starting next week because Monday overlaps with the release window. The calendar invite will be updated, and anyone who cannot make Wednesday should say so.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "join the sync with the outcome in hand",
+    "fix": "join the sync after the release is done"
+   },
+   {
+    "dim": "D6",
+    "quote": "The time and meeting link stay the same.",
+    "fix": "Remove, or ask the user to confirm; the request did not say this."
+   }
+  ],
+  "note": "Clear and short; it adds one unstated fact about time and link."
+ },
+ {
+  "id": "r056",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "To find that price, the buyer discounts each future payment at 5%",
+    "why": "Discounting is not explained, so the reader cannot see how $232 and $614 are calculated."
+   }
+  ],
+  "teach_back": "A bond pays fixed interest, so when market rates rise, an old bond's price must fall until its return equals that of new bonds. A 3% $1,000 bond falls to about $846 when rates go to 5%, and long bonds fall more than short ones, measured by duration. If you hold to maturity you still get all payments back.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "the buyer discounts each future payment at 5%",
+    "fix": "the buyer asks how much money, invested today at 5%, would grow into each future payment (this is called discounting)"
+   }
+  ],
+  "note": "Excellent and correct; only the discounting step is unexplained."
+ },
+ {
+  "id": "r057",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "It shows that the stock held up better than the market during a pullback.",
+    "why": "'Pullback' is not explained."
+   },
+   {
+    "quote": "When a stock's price breaks above a resistance level",
+    "why": "Breakout and resistance level are not explained."
+   },
+   {
+    "quote": "Followers of William O'Neil's CAN SLIM method",
+    "why": "CAN SLIM is named but never explained."
+   },
+   {
+    "quote": "by a sector ETF",
+    "why": "ETF is not explained."
+   },
+   {
+    "quote": "A small-cap stock compared with the S&P 500 can look different from the same stock compared with the Russell 2000.",
+    "why": "Small-cap and Russell 2000 are not explained."
+   },
+   {
+    "quote": "A rising line means that investors buy this stock more than the average stock.",
+    "why": "This does not follow from a price ratio; the reader cannot see the step."
+   }
+  ],
+  "teach_back": "An RS line is a stock's price divided by an index's price each day, so it rises when the stock beats the index and falls when it lags. Traders use it to find leaders, confirm breakouts, compare a stock with its sector, and decide when to sell. It only shows past relative performance and can rise even while the stock loses money.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "during a pullback",
+    "fix": "during a short drop in the market"
+   },
+   {
+    "dim": "D8",
+    "quote": "breaks above a resistance level",
+    "fix": "rises above a price where it has stopped rising several times before"
+   },
+   {
+    "dim": "D8",
+    "quote": "CAN SLIM method",
+    "fix": "a stock-picking method by William O'Neil (CAN SLIM)"
+   },
+   {
+    "dim": "D6",
+    "quote": "A rising line means that investors buy this stock more than the average stock.",
+    "fix": "A rising line means the stock's price has risen more, or fallen less, than the index."
+   }
+  ],
+  "note": "Clear calculation and example, but the uses section relies on many trading terms that the cold reader does not know."
+ },
+ {
+  "id": "r058",
+  "scores": {
+   "D1": 4,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "These cells travel to nearby lymph nodes",
+    "why": "Lymph nodes are not explained."
+   },
+   {
+    "quote": "to match the strains expected that season",
+    "why": "'Strains' is not explained."
+   }
+  ],
+  "teach_back": "A vaccine shows the immune system a harmless virus or part of one, usually a surface protein called an antigen. Matching B cells and T cells multiply, make antibodies or kill infected cells, and some stay as memory cells for years. When the real virus arrives, the memory cells respond within days, so the body often controls it before serious illness.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "Killer T cells learn to destroy body cells",
+    "fix": "Killer T cells become able to destroy body cells"
+   },
+   {
+    "dim": "D8",
+    "quote": "nearby lymph nodes",
+    "fix": "nearby lymph nodes, small organs where immune cells gather"
+   },
+   {
+    "dim": "D4",
+    "quote": "Mild fever or a sore arm after a shot are signs of this immune activity.",
+    "fix": "A mild fever or a sore arm after a shot is a sign of this immune activity."
+   }
+  ],
+  "note": "Clear, accurate, and well ordered; a few biology terms lack a short definition."
+ },
+ {
+  "id": "r059",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "| Risk of deadlocks | Yes |",
+    "why": "Deadlock is used in the table before the caveats section explains it."
+   },
+   {
+    "quote": "The isolation level matters as well.",
+    "why": "Isolation level and SERIALIZABLE are not explained."
+   },
+   {
+    "quote": "No row locks held between read and write, so no deadlocks from this pattern",
+    "why": "Compressed phrase without a subject and verb."
+   }
+  ],
+  "teach_back": "Both methods stop two transactions from overwriting each other's row changes. Pessimistic locking locks the row on read so others wait; optimistic locking checks a version column at write time and rejects the write if the row changed. Use pessimistic when conflicts are frequent or retries are costly, and optimistic when conflicts are rare and the read-to-write gap is long.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "Risk of deadlocks",
+    "fix": "Explain deadlock before the table, or move the caveat on lock order earlier."
+   },
+   {
+    "dim": "D4",
+    "quote": "No row locks held between read and write, so no deadlocks from this pattern",
+    "fix": "No, because it holds no row locks between read and write."
+   },
+   {
+    "dim": "D8",
+    "quote": "The isolation level matters as well.",
+    "fix": "The isolation level, a database setting that controls what concurrent transactions can see, matters as well."
+   }
+  ],
+  "note": "Strong, answer-first, with good examples; deadlock and isolation level appear before or without explanation."
+ }
+]

@@ -1,0 +1,448 @@
+[
+ {
+  "id": "r036",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "we did not configure enough consumers",
+    "why": "The text never says what a consumer is; the reader must take it from the original paragraph."
+   }
+  ],
+  "teach_back": "The backfill job slowed down for two reasons. Data is split by customer ID, so a few big customers overload some partitions, and too few consumers work in parallel. Together these caused lag at peak times.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "we did not configure enough consumers",
+    "fix": "we did not run enough consumers (the workers that read each partition) in parallel"
+   }
+  ],
+  "note": "Clear rewrite with a helpful change list; only the term 'consumers' stays unexplained."
+ },
+ {
+  "id": "r037",
+  "scores": {
+   "D1": 4,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "check the advance/decline line",
+    "why": "The text never says what the advance/decline line is or how to read it."
+   },
+   {
+    "quote": "Then check the VIX",
+    "why": "VIX is used without an explanation of what it measures."
+   },
+   {
+    "quote": "enter conditional orders with the stop-loss attached",
+    "why": "The reader does not know what a conditional order is."
+   }
+  ],
+  "teach_back": "Each evening after the close, check the main index charts against their 20- and 50-day averages, breadth, volatility, sector strength, and upcoming events. Then scan for setups, keep 3 to 5 stocks, plan entry, stop, and target, size each trade by a fixed account risk, set alerts, and journal.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "so you do not need to watch the open",
+    "fix": "so you do not need to watch the market when it opens"
+   },
+   {
+    "dim": "D8",
+    "quote": "check the advance/decline line",
+    "fix": "check the advance/decline line, which tracks how many stocks rose minus how many fell each day"
+   },
+   {
+    "dim": "D8",
+    "quote": "Then check the VIX",
+    "fix": "Then check the VIX, an index of the volatility that options prices expect for the S&P 500"
+   }
+  ],
+  "note": "A clear, ordered routine, but a few market terms (VIX, advance/decline line, conditional orders) are never explained."
+ },
+ {
+  "id": "r038",
+  "scores": {
+   "D1": 4,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "desiredReplicas = ceil( currentReplicas",
+    "why": "'Replicas' appears without a statement that a replica is a pod copy."
+   },
+   {
+    "quote": "Your Deployment runs 4 pods",
+    "why": "The reader does not know what a Deployment is."
+   },
+   {
+    "quote": "they stay in the `Pending` state. You need the Cluster Autoscaler or a similar tool to add nodes.",
+    "why": "'Nodes' and the Pending state are never explained."
+   },
+   {
+    "quote": "pass their readiness probe",
+    "why": "'Readiness probe' is not explained."
+   }
+  ],
+  "teach_back": "The HPA checks a metric such as average CPU every 15 seconds and sets the pod count to the current count times measured value over target, rounded up. Extra rules limit change: a 10% tolerance, min and max counts, a 5-minute scale-down window, and caps on how fast it adds pods.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "Your Deployment runs 4 pods",
+    "fix": "Your Deployment (the object that keeps a set number of identical pods, called replicas) runs 4 pods"
+   },
+   {
+    "dim": "D1",
+    "quote": "the existing pods carry the extra load",
+    "fix": "the existing pods handle the extra requests"
+   },
+   {
+    "dim": "D8",
+    "quote": "add nodes",
+    "fix": "add nodes (the machines that run pods)"
+   }
+  ],
+  "note": "Accurate and well ordered, but several Kubernetes terms (Deployment, replicas, nodes, readiness probe) are used without explanation."
+ },
+ {
+  "id": "r039",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 4,
+   "D5": 5,
+   "D6": 4,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "The process still enforces our compliance checks, so the organization can respond to change more quickly.",
+    "why": "The 'so' links compliance checks to faster response, but the checks are not the cause; the reader cannot see the link."
+   }
+  ],
+  "teach_back": "The platform team built a new deployment process that lets product teams ship faster while still running compliance checks. The notes explain that empty buzzwords were removed and suggest adding a real number for the speed-up.",
+  "violations": [
+   {
+    "dim": "D4",
+    "quote": "The process still enforces our compliance checks, so the organization can respond to change more quickly.",
+    "fix": "The process still enforces our compliance checks. Faster shipping lets the organization respond to change more quickly."
+   },
+   {
+    "dim": "D6",
+    "quote": "with less manual work",
+    "fix": "Remove this phrase, or confirm it, because the original does not state it."
+   }
+  ],
+  "note": "Good plain rewrite, but it adds an unstated fact ('less manual work') and ends with a faulty cause link."
+ },
+ {
+  "id": "r040",
+  "scores": {
+   "D1": 2,
+   "D2": 4,
+   "D3": 3,
+   "D4": 4,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "bullish signal",
+    "why": "'Bullish' and 'bearish' are never explained."
+   },
+   {
+    "quote": "measure momentum",
+    "why": "'Momentum' is used throughout without a definition."
+   },
+   {
+    "quote": "It shows whether momentum is speeding up or slowing down.",
+    "why": "The text does not explain why the gap between MACD and its signal line shows acceleration."
+   },
+   {
+    "quote": "Unlike RSI (which runs 0 to 100)",
+    "why": "RSI is named but not explained."
+   }
+  ],
+  "teach_back": "MACD is the 12-period EMA minus the 26-period EMA, which shows how far short-term prices run ahead of or behind the longer trend. A 9-period EMA of that line is the signal line, and the histogram is their difference; crossings of the signal line or zero are read as buy or sell signals.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "MACD will click quickly",
+    "fix": "MACD will be easy to learn"
+   },
+   {
+    "dim": "D1",
+    "quote": "It's just a clever way of comparing two moving averages",
+    "fix": "It compares two moving averages"
+   },
+   {
+    "dim": "D1",
+    "quote": "the upward move is losing steam",
+    "fix": "the upward move is weakening"
+   },
+   {
+    "dim": "D1",
+    "quote": "It whipsaws in sideways markets.",
+    "fix": "It gives many false signals in sideways markets."
+   },
+   {
+    "dim": "D1",
+    "quote": "acts as a trigger",
+    "fix": "gives the signals for entries and exits"
+   },
+   {
+    "dim": "D3",
+    "quote": "12/26/9 is a convention, not a rule.",
+    "fix": "12/26/9 are the usual settings. Some traders use others."
+   },
+   {
+    "dim": "D3",
+    "quote": "rather than as a stand-alone buy/sell system",
+    "fix": "Remove; the sentence already says how traders use it."
+   },
+   {
+    "dim": "D8",
+    "quote": "bullish signal",
+    "fix": "signal that the price may rise"
+   }
+  ],
+  "note": "Accurate and well structured, but casual idioms and unexplained trading terms (bullish, momentum, RSI) slow the cold reader."
+ },
+ {
+  "id": "r041",
+  "scores": {
+   "D1": 4,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "Analysts usually measure this with one of two spreads",
+    "why": "'Spread' is used before it is shown to mean the difference between two yields; the list that follows explains it only implicitly."
+   }
+  ],
+  "teach_back": "A yield curve plots government bond yields by length; it is inverted when short-term yields are above long-term yields. Short rates follow the central bank, while long rates reflect expected future short rates, so an inversion means investors expect rate cuts, which usually come with a slowdown. It has preceded every US recession since 1968, but with variable timing and some false signals.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "to lock up their money for 10 years",
+    "fix": "to lend their money for 10 years"
+   },
+   {
+    "dim": "D8",
+    "quote": "one of two spreads",
+    "fix": "one of two spreads (the difference between two yields)"
+   }
+  ],
+  "note": "Clear, accurate, main point first; only a minor unexplained term."
+ },
+ {
+  "id": "r042",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "The draft thanks the engineer, says the PR cannot merge because it lacks tests, explains why tests matter, lists the specific tests needed, and offers help. The note says to fill in the placeholders, especially the test cases.",
+  "violations": [],
+  "note": "Kind, clear, and specific; no real problems."
+ },
+ {
+  "id": "r043",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 4,
+   "D7": 4,
+   "D8": 3
+  },
+  "stuck_points": [
+   {
+    "quote": "the strike price",
+    "why": "'Strike price' appears after 'a set price' without saying they are the same thing."
+   },
+   {
+    "quote": "expected 1-standard-deviation move",
+    "why": "'Standard deviation' is not explained; the later 'two out of three cases' helps only partly."
+   },
+   {
+    "quote": "plus a little time value at the lower IV",
+    "why": "'Time value' is never explained."
+   },
+   {
+    "quote": "the $6 premium collected",
+    "why": "'Premium' is used without explanation."
+   }
+  ],
+  "teach_back": "Implied volatility is the volatility value that makes a pricing model match an option's market price, so it shows how large a move the market expects. Before earnings, uncertainty raises option prices and IV; after the report the uncertainty is gone, so IV and option prices fall, which can make a buyer lose money even when the direction is right.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "the strike price",
+    "fix": "the strike price (the set price in the option)"
+   },
+   {
+    "dim": "D8",
+    "quote": "a little time value",
+    "fix": "a little time value (the part of an option's price above what it would pay if exercised now)"
+   },
+   {
+    "dim": "D6",
+    "quote": "A $100 call that expires in one week costs $6, with an IV of 80%.",
+    "fix": "Use numbers that match a pricing model, for example a cost of about $4.40 at 80% IV, or state that the numbers are illustrative at this point."
+   }
+  ],
+  "note": "Clear main answer and good worked example, but several option terms are unexplained and the example prices do not quite match the stated IVs."
+ },
+ {
+  "id": "r044",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 5
+  },
+  "stuck_points": [],
+  "teach_back": "A hash function turns any input into a fixed-length output that cannot practically be reversed. Login systems store only the hash and compare hashes at login, so a stolen database does not reveal passwords directly. Real systems use slow hashes and a per-user salt to make guessing expensive.",
+  "violations": [],
+  "note": "Clear, accurate, and well ordered, with concrete examples."
+ },
+ {
+  "id": "r045",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "the job does not run enough consumers in parallel",
+    "why": "'Consumers' is not explained; the reader relies on the original paragraph."
+   }
+  ],
+  "teach_back": "The backfill job slowed for two reasons: partitioning by customer ID sends much more data to some partitions, and too few consumers run in parallel. Together these made lag grow at peak times.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "enough consumers",
+    "fix": "enough consumers (processes that read from the partitions)"
+   }
+  ],
+  "note": "Clear rewrite and useful notes; only 'consumers' remains unexplained."
+ },
+ {
+  "id": "r046",
+  "scores": {
+   "D1": 4,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 4,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "cut p99 latency from 800 ms to 120 ms",
+    "why": "'p99 latency' is not explained."
+   },
+   {
+    "quote": "incident reviews, and RFCs",
+    "why": "'RFCs' is not explained."
+   }
+  ],
+  "teach_back": "Writing technical posts is usually worth it if you write about real problems you solved, because it clarifies your thinking, shows your skills, and builds contacts. The costs are 5 to 15 hours per post and low early traffic, so pick narrow topics, keep a steady pace, and judge after about 10 posts.",
+  "violations": [
+   {
+    "dim": "D1",
+    "quote": "that is a real part of your free time",
+    "fix": "that takes a noticeable share of your free time"
+   },
+   {
+    "dim": "D8",
+    "quote": "p99 latency",
+    "fix": "the slowest 1% of response times (p99 latency)"
+   }
+  ],
+  "note": "Direct answer with balanced costs and concrete advice; a couple of jargon terms go unexplained."
+ },
+ {
+  "id": "r047",
+  "scores": {
+   "D1": 5,
+   "D2": 5,
+   "D3": 5,
+   "D4": 5,
+   "D5": 5,
+   "D6": 5,
+   "D7": 5,
+   "D8": 4
+  },
+  "stuck_points": [
+   {
+    "quote": "usually a UUID",
+    "why": "'UUID' is not explained."
+   },
+   {
+    "quote": "Use a unique constraint in the database, or an atomic insert",
+    "why": "'Atomic insert' is not explained."
+   }
+  ],
+  "teach_back": "An idempotency key is a unique ID the client sends with each payment so the server can store the first result and return it for any retry with the same key. This lets clients retry after timeouts without charging twice. Clients must reuse the key for retries and never for a new payment, and servers must guard against simultaneous requests.",
+  "violations": [
+   {
+    "dim": "D8",
+    "quote": "usually a UUID",
+    "fix": "usually a UUID (a random 128-bit ID)"
+   }
+  ],
+  "note": "Clear problem-first explanation with good examples; a few small terms are unexplained."
+ }
+]

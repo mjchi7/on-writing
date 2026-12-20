@@ -1,0 +1,167 @@
+[
+{"id":"r000","scores":{"D1":3,"D2":3,"D3":5,"D4":4,"D5":5,"D6":5,"D7":4,"D8":3},
+"stuck_points":[
+{"quote":"raises its policy rate","why":"The term 'policy rate' is never explained; the reader does not know what rate the central bank sets or how it differs from loan rates."},
+{"quote":"When rates go up, the value of stocks, bonds, and real estate often declines.","why":"The text skips the reason why higher rates lower asset prices, so the reader cannot see why this follows."},
+{"quote":"Higher rates can attract foreign investment","why":"The reader is not told why foreign investors respond to higher rates."},
+{"quote":"help anchor expectations","why":"Figurative phrase; the reader must guess what 'anchor' means for expectations."},
+{"quote":"variable-rate or refinancing debt","why":"Neither term is explained for a reader with no economics background."}],
+"teach_back":"When prices rise because people want to buy more than the economy can make, the central bank raises its rate, which makes loans cost more and saving pay more. People and businesses then borrow and spend less, so sellers cannot raise prices as easily. The cost is slower growth and possibly lost jobs.",
+"violations":[
+{"dim":"D1","quote":"to cool down spending in the economy","fix":"to reduce spending in the economy"},
+{"dim":"D1","quote":"help anchor expectations and break the cycle","fix":"help people expect lower inflation, so they stop asking for large raises and raising prices in advance"},
+{"dim":"D1","quote":"rate hikes can tip the economy into recession","fix":"rate hikes can cause a recession"},
+{"dim":"D1","quote":"so it's a balancing act between controlling inflation and avoiding unnecessary damage","fix":"so the central bank must weigh lower inflation against job losses and slower growth"},
+{"dim":"D2","quote":"Here's how it works, step by step.","fix":"Delete; the numbered headings already show the steps."},
+{"dim":"D2","quote":"This approach has real costs:","fix":"Raising rates also has costs:"},
+{"dim":"D2","quote":"Raising interest rates makes borrowing more expensive and saving more rewarding. That reduces spending, which eases pressure on prices.","fix":"Delete the closing summary; it repeats the opening paragraph."},
+{"dim":"D8","quote":"raises its policy rate","fix":"raises its policy rate (the rate at which banks borrow money from the central bank or from each other)"},
+{"dim":"D8","quote":"When rates go up, the value of stocks, bonds, and real estate often declines.","fix":"When rates go up, new bonds pay more, and loans for houses cost more, so investors pay less for existing stocks, bonds, and houses."}],
+"note":"Clear structure and correct content, but several figurative phrases and two unexplained steps (asset prices, foreign investment) slow the cold reader."},
+
+{"id":"r001","scores":{"D1":3,"D2":3,"D3":5,"D4":3,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"point-to-point integration","why":"Technical term that the reader does not know; the text does not say what it is."},
+{"quote":"When each system publishes what happened","why":"'Publishes' has a technical meaning here that the reader must guess."},
+{"quote":"core banking platform","why":"The reader does not know which system this is."}],
+"teach_back":"Many banks pass data between their internal systems once a night, so systems such as fraud checks learn about a payment hours late. In an event-driven design, each system announces each change as it happens, and the other systems react at once. The post will explain how a bank can make this change.",
+"violations":[
+{"dim":"D1","quote":"fraud slips through before anyone flags it","fix":"fraud goes undetected for hours"},
+{"dim":"D1","quote":"may not hear about it until hours later","fix":"may not receive the payment data until hours later"},
+{"dim":"D1","quote":"Event-driven architecture closes the gap.","fix":"Event-driven architecture removes this delay."},
+{"dim":"D2","quote":"That gap costs money:","fix":"This delay costs money in three ways."},
+{"dim":"D2","quote":"the bank stops waiting on schedules and starts working in real time","fix":"each system gets the data within seconds"},
+{"dim":"D4","quote":"That gap costs money: fraud slips through before anyone flags it, customers see balances that don't match their spending, and every new product needs another point-to-point integration that someone has to maintain.","fix":"Split into separate sentences, one per cost."},
+{"dim":"D4","quote":"When each system publishes what happened (a payment authorized, an account opened, a limit changed) and every interested system can react the moment it happens, the bank stops waiting on schedules and starts working in real time.","fix":"In this design, each system sends a message when something happens, such as an authorized payment. Other systems receive the message and act on it at once."},
+{"dim":"D8","quote":"point-to-point integration","fix":"a direct connection between two systems"}],
+"note":"A strong, concrete opening, but long list-sentences and figurative phrases ('closes the gap', 'slips through') add friction."},
+
+{"id":"r002","scores":{"D1":5,"D2":4,"D3":5,"D4":5,"D5":5,"D6":5,"D7":4,"D8":5},
+"stuck_points":[],
+"teach_back":"First, name exactly what makes you feel stuck, because each cause needs a different fix. Then decide whether you want the technical staff path, management, or a sideways move, find out what the next level requires, and compare staying with leaving. Also check whether the real problem is burnout.",
+"violations":[
+{"dim":"D2","quote":"If your manager can't give a clear answer, that is useful information too.","fix":"If your manager can't give a clear answer, the promotion path at your company may be unclear, and you should weigh that."},
+{"dim":"D7","quote":"You hire, give feedback, and plan the work of a team.","fix":"Several short sentences in a row feel choppy; join some with transitions."}],
+"note":"Clear and practical; the only weakness is a slightly choppy run of very short sentences."},
+
+{"id":"r003","scores":{"D1":4,"D2":4,"D3":5,"D4":5,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"a missing null check, an off-by-one error in a loop, or a query that runs once for every row","why":"The examples are programming jargon; a reader without coding background cannot tell why these are defects."},
+{"quote":"a hotfix","why":"Term not explained."}],
+"teach_back":"In code review, another engineer reads a change before it goes live. This catches mistakes early when they are cheap to fix, spreads knowledge so more than one person understands each part, keeps the code consistent, and makes authors write better code. It slows merging, so teams should keep changes small and respond quickly.",
+"violations":[
+{"dim":"D1","quote":"with fresh eyes","fix":"without the author's assumptions"},
+{"dim":"D2","quote":"Review has costs.","fix":"Review also has costs: it slows down merging, and large changes get shallow reviews."},
+{"dim":"D8","quote":"a missing null check, an off-by-one error in a loop, or a query that runs once for every row","fix":"for example, a loop that stops one step too early, or a database query that runs thousands of times when once would do"}],
+"note":"Plain and well organized; the defect examples use jargon that a non-programmer cannot follow."},
+
+{"id":"r004","scores":{"D1":5,"D2":5,"D3":5,"D4":4,"D5":5,"D6":5,"D7":5,"D8":5},
+"stuck_points":[],
+"teach_back":"The app sorts each card purchase into a category when you pay. Each evening it shows what you spent and what is left in your budget, and it warns you before a category goes over its limit.",
+"violations":[
+{"dim":"D4","quote":"Connect your bank card once, and the app sorts each purchase into a category, such as groceries, rent, or takeout, as soon as you pay.","fix":"Connect your bank card once. As soon as you pay, the app sorts the purchase into a category, such as groceries, rent, or takeout."}],
+"note":"Concrete and easy to read; the first pitch sentence carries an inserted list that slightly slows it."},
+
+{"id":"r005","scores":{"D1":4,"D2":4,"D3":5,"D4":5,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"Look at the VIX to see whether fear is rising or falling.","why":"The VIX is not explained, and the reader cannot see how a number measures fear."},
+{"quote":"XLK, XLF, XLE, XLV","why":"Ticker symbols with no names; the reader must guess which sector each is."},
+{"quote":"a binary event","why":"Term not explained."},
+{"quote":"stocks breaking out of a base","why":"'Base' is chart jargon that the text does not explain."}],
+"teach_back":"Each evening, check the overall market, then which sectors are strongest, then upcoming economic and earnings events. Next, review open positions, scan for new trade candidates in strong sectors, write an entry, stop, target, and size for each, and keep a short journal.",
+"violations":[
+{"dim":"D1","quote":"focus on the areas where money is flowing","fix":"focus on the sectors that investors are buying most"},
+{"dim":"D1","quote":"to see whether fear is rising or falling","fix":"to see whether traders expect larger price swings"},
+{"dim":"D2","quote":"Sitting out is a valid decision.","fix":"Delete; the previous sentence already says this."},
+{"dim":"D8","quote":"Look at the VIX","fix":"Look at the VIX, an index of how much the market expects S&P 500 prices to swing over the next month"},
+{"dim":"D8","quote":"a binary event","fix":"an event, such as an earnings report, that can move the price sharply up or down"}],
+"note":"Well ordered and practical; a few trading terms (VIX, sector tickers, base, binary event) are used without explanation."},
+
+{"id":"r006","scores":{"D1":3,"D2":5,"D3":5,"D4":3,"D5":4,"D6":5,"D7":4,"D8":3},
+"stuck_points":[
+{"quote":"It also began shrinking its balance sheet.","why":"The reader does not know what the Fed's balance sheet is or why shrinking it matters."},
+{"quote":"Higher rates reduce the present value of future earnings","why":"'Present value' is not explained, so the reader cannot follow why tech stocks fell most."},
+{"quote":"so diversified portfolios had nowhere to hide","why":"Idiom; the reader must infer that bonds usually rise when stocks fall."},
+{"quote":"speculative excesses, such as crypto and meme stocks, unwinding","why":"Compressed phrase; 'unwinding' and 'meme stocks' are unexplained."}],
+"teach_back":"Inflation reached about 9% in 2022, so the Fed raised interest rates fast, from near zero to over 4%. Higher rates hurt stocks whose value depends on future profits, such as tech, so the Nasdaq fell about a third and the S&P 500 about a fifth. Bonds fell too.",
+"violations":[
+{"dim":"D1","quote":"diversified portfolios had nowhere to hide","fix":"bonds, which usually rise when stocks fall, also lost value, so investors who held both lost money on both"},
+{"dim":"D1","quote":"speculative excesses, such as crypto and meme stocks, unwinding","fix":"prices of speculative assets, such as cryptocurrencies, also fell sharply"},
+{"dim":"D4","quote":"Fears of a recession and speculative excesses, such as crypto and meme stocks, unwinding added to the decline.","fix":"Fear of a recession added to the decline. Prices of speculative assets, such as cryptocurrencies, also collapsed."},
+{"dim":"D4","quote":"Supply chain disruptions and Russia's invasion of Ukraine, which pushed up energy and food prices, made it worse.","fix":"Supply chain problems made inflation worse. Russia's invasion of Ukraine also pushed up energy and food prices."},
+{"dim":"D5","quote":"The 2022 US bear market was driven mainly by inflation","fix":"Inflation and the Federal Reserve's response to it caused most of the 2022 US bear market."},
+{"dim":"D8","quote":"shrinking its balance sheet","fix":"selling or not replacing the bonds it had bought, which removes money from the financial system"},
+{"dim":"D8","quote":"Higher rates reduce the present value of future earnings","fix":"When safe bonds pay more, investors pay less today for profits that a company will earn only years from now"}],
+"note":"Accurate and well sized, but key mechanisms (balance sheet, present value) are named without explanation, and the last sentence is compressed."},
+
+{"id":"r007","scores":{"D1":4,"D2":5,"D3":5,"D4":4,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"add idempotency keys to the charge endpoint","why":"'Idempotency keys' and 'endpoint' are not explained; a reader cannot see how they prevent duplicate charges."},
+{"quote":"We'll compare cycle time before and after.","why":"'Cycle time' is not defined."}],
+"teach_back":"The memo asks the manager for two weeks of team time to fix the riskiest problems in the payment service. It backs this with incident counts and delays, lists a short set of fixes, admits one feature will slip, and promises progress updates and metrics afterward.",
+"violations":[
+{"dim":"D1","quote":"building it on the current foundation","fix":"building it on the current code"},
+{"dim":"D1","quote":"A few tips for making it land:","fix":"A few tips to make the memo more persuasive:"},
+{"dim":"D4","quote":"I believe this is a good trade, because [upcoming payment feature] depends on the same code we'd be cleaning up, and building it on the current foundation would likely take longer than the two weeks we'd be spending.","fix":"I think this trade is worth it. [Upcoming payment feature] depends on the same code. If we build it on the current code, the extra work would likely take more than two weeks."},
+{"dim":"D8","quote":"add idempotency keys to the charge endpoint","fix":"give each charge request a unique ID, so the service ignores a repeated request"}],
+"note":"A well-structured, persuasive template; a few long sentences and unexplained technical terms are the main friction."},
+
+{"id":"r008","scores":{"D1":5,"D2":5,"D3":5,"D4":3,"D5":4,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"Utilization is measured as a percentage of the pod's **resource requests**","why":"The text does not say what resource requests are, but the CPU calculation depends on them."},
+{"quote":"Pods that are still starting up or have no metrics yet are handled conservatively. When scaling up, missing pods are assumed to be at 0% usage","why":"The reader cannot see at once why assuming 0% is 'conservative' for scale-up; the step is skipped."},
+{"quote":"This prevents flapping","why":"'Flapping' is not defined."},
+{"quote":"you'd need the Cluster Autoscaler (or Karpenter)","why":"Named tools with no explanation."}],
+"teach_back":"Every 15 seconds, the HPA multiplies the current pod count by the ratio of the measured metric to the target, such as 4 pods at 90% CPU with a 60% target giving 6 pods. It takes the highest result across metrics, ignores changes within 10%, waits 5 minutes before scaling down, and keeps the count between the minimum and maximum.",
+"violations":[
+{"dim":"D4","quote":"When scaling up, missing pods are assumed to be at 0% usage; when scaling down, they're assumed to be at 100%.","fix":"When the HPA scales up, it treats these pods as using 0%. When it scales down, it treats them as using 100%."},
+{"dim":"D4","quote":"The HorizontalPodAutoscaler (HPA) runs a control loop, by default every 15 seconds, that compares observed metrics against your targets and computes a desired replica count.","fix":"Every 15 seconds by default, the HorizontalPodAutoscaler (HPA) compares the measured metrics with your targets. From this, it computes how many pods it wants."},
+{"dim":"D4","quote":"Every 15 seconds, the HPA reads metrics, computes `current × (actual / target)` for each metric, takes the maximum, skips the change if it's within tolerance, applies stabilization and rate limits, clamps to min/max, and then updates the Deployment's replica count.","fix":"Break this chain into a short numbered list of steps."},
+{"dim":"D5","quote":"Pods that are still starting up or have no metrics yet are handled conservatively.","fix":"The HPA treats pods that are still starting, or that have no metrics, cautiously."},
+{"dim":"D8","quote":"**resource requests**","fix":"resource requests (the amount of CPU and memory each pod asks for in its spec)"},
+{"dim":"D8","quote":"This prevents flapping","fix":"This prevents the HPA from adding and removing pods back and forth"}],
+"note":"Accurate and complete with a good worked example, but some sentences chain many steps and a few terms (resource requests, flapping) go unexplained."},
+
+{"id":"r009","scores":{"D1":5,"D2":4,"D3":5,"D4":5,"D5":5,"D6":5,"D7":4,"D8":3},
+"stuck_points":[
+{"quote":"Each thread has its own stack and its own CPU register values","why":"'Stack' and 'CPU register' are not explained; the reader cannot see why these let a thread be at a different point in the code."},
+{"quote":"All threads in a process share the heap","why":"'Heap' is not explained."},
+{"quote":"because the CPU must change the memory mapping","why":"'Memory mapping' is not explained."},
+{"quote":"the same system call, `clone()`","why":"'System call' is not explained."}],
+"teach_back":"A process is a running program with its own private memory, so a crash in one does not hurt others. A thread is one line of execution inside a process; threads in the same process share memory, which makes data exchange fast but can cause race conditions. Use threads for shared data and processes for isolation.",
+"violations":[
+{"dim":"D2","quote":"This is fast. It also causes bugs.","fix":"This is fast, but it can also cause bugs."},
+{"dim":"D8","quote":"its own stack and its own CPU register values","fix":"its own record of which function it is in and which instruction it runs next"},
+{"dim":"D8","quote":"share the heap","fix":"share the memory where the program stores its data"},
+{"dim":"D8","quote":"change the memory mapping","fix":"switch to the other process's memory"}],
+"note":"Clear and well illustrated, but low-level terms (stack, registers, heap, memory mapping) appear without explanation."},
+
+{"id":"r010","scores":{"D1":4,"D2":3,"D3":3,"D4":5,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"Kafka worked fine.","why":"Kafka is not explained; the reader must guess it is the messaging software."},
+{"quote":"They don't object to event sourcing.","why":"'Event sourcing' is not explained."},
+{"quote":"Every consumer has to handle duplicates safely.","why":"'Consumer' has a technical meaning here that the text does not give."}],
+"teach_back":"The author moved a bank's ledger to an event-based system over 14 months. The lessons: clean the old data, run old and new systems in parallel, handle duplicate and out-of-order events, involve auditors early, and migrate one product at a time.",
+"violations":[
+{"dim":"D2","quote":"Here's what I learned:","fix":"Delete; the numbered list already shows the lessons."},
+{"dim":"D2","quote":"They don't object to event sourcing. They object to surprises.","fix":"Auditors accepted the new design once they understood it early."},
+{"dim":"D2","quote":"The result:","fix":"After the migration, balances update in real time."},
+{"dim":"D3","quote":"The hardest part was the data, not the technology.","fix":"The hardest part was cleaning 20 years of old ledger data."},
+{"dim":"D3","quote":"They don't object to event sourcing. They object to surprises.","fix":"They accepted the design because we showed it to them early."},
+{"dim":"D1","quote":"would have cost us dearly in production","fix":"would have caused wrong balances in production"},
+{"dim":"D8","quote":"event sourcing","fix":"event sourcing (storing every change as a record, and computing balances from those records)"}],
+"note":"Concrete lessons, but the post relies on set-ups and 'not X, Y' contrasts for punch, and some terms go unexplained."},
+
+{"id":"r011","scores":{"D1":4,"D2":5,"D3":5,"D4":4,"D5":5,"D6":5,"D7":4,"D8":4},
+"stuck_points":[
+{"quote":"above their 200-day moving average","why":"'Moving average' is not explained for a reader new to markets."},
+{"quote":"McClellan Oscillator | A short-term measure built from moving averages of daily advances minus declines","why":"The description is too compressed to understand."},
+{"quote":"breadth weakened for months before the index peaks in 2000 and 2007","why":"Grammar error ('peaks' as verb or noun) makes the reader reread."}],
+"teach_back":"Market breadth counts how many stocks join a market move. If an index rises because most of its stocks rise, the rise is more likely to last; if only a few large stocks drive it, that is a warning. Traders track it with measures such as the advance-decline line, but it does not tell them when the index will turn.",
+"violations":[
+{"dim":"D1","quote":"read it as a sign that the trend is healthy","fix":"read it as a sign that the rise is likely to continue"},
+{"dim":"D4","quote":"breadth weakened for months before the index peaks in 2000 and 2007","fix":"breadth weakened for months before the index peaked in 2000 and in 2007"},
+{"dim":"D8","quote":"200-day moving average","fix":"200-day moving average (the average closing price over the last 200 trading days)"},
+{"dim":"D8","quote":"A short-term measure built from moving averages of daily advances minus declines","fix":"Drop this row, or explain it in a full sentence."}],
+"note":"A clear, well-ordered explanation with good examples; a few terms (moving average, McClellan) and one grammar slip slow the reader."}
+]

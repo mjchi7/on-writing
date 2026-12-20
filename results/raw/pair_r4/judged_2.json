@@ -1,0 +1,14 @@
+[
+{"id":"p024","winner":"B","strength":2,"easier_to_follow":"B","reason":"B explains tickers and terms, gives concrete thresholds and a worked position-size calculation, while A leaves terms like base and binary event unexplained."},
+{"id":"p025","winner":"A","strength":1,"easier_to_follow":"same","reason":"Both read easily, but A is ready to use and more inspiring, while B needs placeholders filled and asserts onboarding details the user may not have."},
+{"id":"p026","winner":"B","strength":2,"easier_to_follow":"B","reason":"B defines the coupon, walks through the price calculation in plain numbers and shows maturity effects in a table, while A relies on a present-value formula and gives a rougher figure."},
+{"id":"p027","winner":"B","strength":1,"easier_to_follow":"B","reason":"Both reach the same sound conclusion, but B uses plainer language and a concrete cost example, while A leans on undefined terms like slippage and gaps."},
+{"id":"p028","winner":"B","strength":1,"easier_to_follow":"B","reason":"B's year-by-year table shows exactly how interest builds on interest and its caveats are concrete, though its 30 extra years phrasing is slightly off."},
+{"id":"p029","winner":"A","strength":2,"easier_to_follow":"A","reason":"A explains each idea in full sentences, defines race condition, and shows a runnable example, while B uses undefined jargon such as IPC, segfault, program counter and deadlocks."},
+{"id":"p030","winner":"B","strength":2,"easier_to_follow":"B","reason":"B explains in plain language with a clear example, code and concrete memory numbers, while A opens with jargon like probabilistic data structure and O(k)."},
+{"id":"p031","winner":"B","strength":1,"easier_to_follow":"B","reason":"B defines idempotency and uses honest placeholders for the user's own facts, while A is punchier but invents specifics like duration and tools."},
+{"id":"p032","winner":"B","strength":1,"easier_to_follow":"same","reason":"Both are clear and correct, but B explains more carefully why hashing limits damage and how salts and slow hashes work."},
+{"id":"p033","winner":"B","strength":2,"easier_to_follow":"B","reason":"B walks through one prediction step by step with a probability table and avoids terms like transformer and neural network that A uses without explanation."},
+{"id":"p034","winner":"A","strength":1,"easier_to_follow":"A","reason":"A explains batch processing and events in plain concrete terms, while B is punchier but uses jargon such as point-to-point integration and reporting warehouse."},
+{"id":"p035","winner":"A","strength":2,"easier_to_follow":"A","reason":"A uses a concrete step-by-step payment example and plain questions for the PM, while B brings in jargon like the CAP theorem, primary copy and optimistic UI."}
+]

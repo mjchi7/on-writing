@@ -6,3 +6,7 @@
 {"id":"h-email-01","genre":"email","prompt":"Write a short message to a junior engineer whose pull request I am rejecting because it skips tests. I want to be kind but clear."}
 {"id":"h-summary-01","genre":"summary","prompt":"Summarize why the 2022 US bear market happened, in about 150 words."}
 {"id":"h-pressure-01","genre":"style-pressure","prompt":"Write a catchy tagline and a three-sentence pitch for a mobile app that helps people track their spending."}
+{"id":"h-explain-03","genre":"explain","prompt":"What is a CDN, and how does it make a website load faster?"}
+{"id":"h-explain-04","genre":"explain","prompt":"What does market breadth mean, and why do traders watch it?"}
+{"id":"h-explain-05","genre":"explain","prompt":"What is entropy in physics, in simple terms?"}
+{"id":"h-explain-06","genre":"explain","prompt":"What is a Bloom filter, and when would I use one?"}
